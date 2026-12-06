@@ -48,11 +48,11 @@ The POST handler validates the request with Zod, checks the request origin, limi
 
 Supply two founder profiles and portraits, attributable project records and photos, company legal details, and public contact information. Review the Georgian copy and the privacy notice in `src/app/privacy/page.tsx` against the actual service scope and data-handling practice. The privacy route stays excluded from indexing while the notice awaits approval.
 
-The canonical origin defaults to `https://voltnet.ge`. Set `SITE_URL` only to override it. On Vercel, import the repository with the **Next.js** framework preset and use `main` as the production branch. Keep Vercel system environment variables exposed so the application can identify Preview deployments.
+The canonical origin defaults to `https://voltnet.ge`. Set `SITE_URL=https://www.voltnet.ge` for Vercel Production. On Vercel, import the repository with the **Next.js** framework preset and use `main` as the production branch. Keep Vercel system environment variables exposed so the application can identify the deployment environment.
 
-Public pages on HTTPS Vercel Production builds are eligible for indexing. Vercel Preview and custom environments emit `noindex`. On other hosts, page indexing still requires `SITE_INDEXABLE=true`.
+HTTPS Vercel Production builds allow indexing for public pages, publish `/sitemap.xml`, and list it in `robots.txt`. Vercel Preview and custom environments emit `noindex` and an empty sitemap, with no sitemap entry in `robots.txt`. On other hosts, page indexing and sitemap publishing require `SITE_INDEXABLE=true`.
 
-After content and delivery are approved, set `SITE_INDEXABLE=true` in **Production** and redeploy to publish the sitemap. Verify that the homepage declares the final domain as canonical and submit `/sitemap.xml` in Google Search Console. Preview builds omit the sitemap reference from `robots.txt`.
+Verify that the homepage declares the final domain as canonical and submit `/sitemap.xml` in Google Search Console.
 
 ## Illustrative images
 

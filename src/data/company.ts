@@ -37,7 +37,6 @@ if (
   throw new Error("SITE_URL must be an HTTP or HTTPS origin without a path, query string, or fragment.");
 }
 
-const vercelEnvironment = process.env.VERCEL_ENV;
+const vercelTarget = process.env.VERCEL_TARGET_ENV || process.env.VERCEL_ENV;
 export const allowIndexing = siteUrl.protocol === "https:" &&
-  process.env.SITE_INDEXABLE === "true" &&
-  (!vercelEnvironment || vercelEnvironment === "production");
+  (vercelTarget ? vercelTarget === "production" : process.env.SITE_INDEXABLE === "true");

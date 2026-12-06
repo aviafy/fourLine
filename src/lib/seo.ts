@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { allowIndexing, company, siteUrl } from "@/data/company";
 import { imagery, type ImageAsset } from "@/data/images";
 
+const vercelTarget = process.env.VERCEL_TARGET_ENV || process.env.VERCEL_ENV;
+const allowPageIndexing = vercelTarget
+  ? vercelTarget === "production" && siteUrl.protocol === "https:"
+  : allowIndexing;
+
 export function absoluteUrl(path: string) {
   return new URL(path, siteUrl).href;
 }
@@ -20,7 +25,7 @@ export function pageMetadata({
     title: path === "/" ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
-    robots: { index: allowIndexing && indexable, follow: true },
+    robots: { index: allowPageIndexing && indexable, follow: true },
     openGraph: {
       type: "website",
       locale: "ka_GE",

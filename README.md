@@ -50,7 +50,9 @@ Supply two founder profiles and portraits, attributable project records and phot
 
 The canonical origin defaults to `https://voltnet.ge`. Set `SITE_URL` only to override it. On Vercel, import the repository with the **Next.js** framework preset and use `main` as the production branch. Keep Vercel system environment variables exposed so the application can identify Preview deployments.
 
-After content and delivery are approved, set `SITE_INDEXABLE=true` in **Production** and redeploy. Verify that the homepage declares the final domain as canonical and submit `/sitemap.xml` in Google Search Console. Preview builds emit `noindex` and omit the sitemap reference from `robots.txt`.
+Public pages on HTTPS Vercel Production builds are eligible for indexing. Vercel Preview and custom environments emit `noindex`. On other hosts, page indexing still requires `SITE_INDEXABLE=true`.
+
+After content and delivery are approved, set `SITE_INDEXABLE=true` in **Production** and redeploy to publish the sitemap. Verify that the homepage declares the final domain as canonical and submit `/sitemap.xml` in Google Search Console. Preview builds omit the sitemap reference from `robots.txt`.
 
 ## Illustrative images
 

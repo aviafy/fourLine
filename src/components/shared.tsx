@@ -55,9 +55,11 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
-export function PageIntro({ items, label, title, description, image }: { items: Crumb[]; label: string; title: string; description: string; image?: ImageAsset }) {
+export function PageIntro({ items, label, title, description, image, visual }: {
+  items: Crumb[]; label: string; title: string; description: string; image?: ImageAsset; visual?: ReactNode;
+}) {
   return (
-    <section className={`page-intro ${image ? "has-photo" : ""}`}>
+    <section className={`page-intro ${image || visual ? "has-photo" : ""}`}>
       <div className="container">
         <Breadcrumbs items={items} />
         <div className="page-intro-grid">
@@ -66,7 +68,7 @@ export function PageIntro({ items, label, title, description, image }: { items: 
             <h1>{title}</h1>
             <p>{description}</p>
           </div>
-          {image && <Photo image={image} sizes="(max-width: 800px) 94vw, (max-width: 1340px) 43vw, 560px" preload />}
+          {visual ?? (image && <Photo image={image} sizes="(max-width: 800px) 94vw, (max-width: 1340px) 43vw, 560px" preload />)}
         </div>
       </div>
     </section>

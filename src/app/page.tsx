@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Founders } from "@/components/founders";
 import { ProjectCard } from "@/components/projects";
 import { ServiceList } from "@/components/service-list";
-import { JsonLd, Label, Photo, ProposalBanner, ProposalButton, TextLink } from "@/components/shared";
+import { ContactButton, JsonLd, Label, Photo, ProposalBanner, TextLink } from "@/components/shared";
 import { company, siteUrl } from "@/data/company";
 import { imagery } from "@/data/images";
 import { processSteps } from "@/data/process";
@@ -37,7 +37,7 @@ export default function Home() {
           <h1>ელექტრო და <span>საინჟინრო სისტემები</span></h1>
           <p>ელექტრომონტაჟი, ქსელური ინფრასტრუქტურა და სახანძრო სიგნალიზაცია საცხოვრებელი და კომერციული ობიექტებისთვის.</p>
           <div className="hero-actions">
-            <ProposalButton>მოითხოვეთ შეთავაზება</ProposalButton>
+            <ContactButton />
             <Link className="button button-glass" href="/projects">იხილეთ პროექტები <ArrowUpRight size={17} aria-hidden /></Link>
           </div>
         </div>

@@ -1,5 +1,4 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import { ProposalForm } from "@/components/proposal-form";
 import { Label, PageIntro } from "@/components/shared";
 import { company, hasPublicContact } from "@/data/company";
 import { proposalDeliveryReady } from "@/lib/proposal-delivery";
@@ -18,11 +17,11 @@ export default function ContactPage() {
   return (
     <>
       <PageIntro items={[{ href: "/contact", label: "კონტაქტი" }]} label="კონტაქტი"
-        title="მოითხოვეთ კომერციული შეთავაზება" description="მოგვწერეთ, რა ეტაპზეა მშენებლობა და რომელი სამონტაჟო სამუშაოები გჭირდებათ." />
-      <section className="section-pad listing-section" id="proposal">
-        <div className="container contact-grid">
-          <aside className="contact-details">
-            <Label>VoltNet</Label><h2>დაგვიკავშირდით</h2>
+        title="დაგვიკავშირდით" description="დაგვირეკეთ თქვენი პროექტის, სამუშაოების მოცულობისა და ვადების განსახილველად." />
+      <section className="section-pad listing-section" aria-labelledby="contact-details-title">
+        <div className="container">
+          <div className="contact-details" id="proposal">
+            <Label>VoltNet</Label><h2 id="contact-details-title">საკონტაქტო ინფორმაცია</h2>
             <address>
               <p><MapPin size={20} aria-hidden /><span><strong>{company.city}, {company.country}</strong><br />{company.serviceArea}</span></p>
               {company.phones.map(({ label, number }) => (
@@ -31,8 +30,7 @@ export default function ContactPage() {
               {company.email && <a href={`mailto:${company.email}`}><Mail size={19} aria-hidden /><span>{company.email}</span></a>}
               {!hasPublicContact && <p className="contact-pending">ტელეფონი და ელფოსტა დაემატება.</p>}
             </address>
-          </aside>
-          <div><h2 className="form-title">პროექტის მონაცემები</h2><ProposalForm deliveryReady={proposalDeliveryReady()} /></div>
+          </div>
         </div>
       </section>
     </>

@@ -55,7 +55,7 @@ export function SiteHeader({ name, logoPath, phone }: BrandProps & { phone?: { l
         <div className="nav-actions">
           {phone && <a className="nav-phone" href={`tel:${phone.number}`}><Phone size={16} aria-hidden />{phone.label}</a>}
           <Link className="button button-glass nav-cta" href="/contact#proposal">
-            <span className="nav-cta-long">მოითხოვეთ შეთავაზება</span><span className="nav-cta-short">შეთავაზება</span><ArrowUpRight size={16} aria-hidden />
+            დაგვიკავშირდით<ArrowUpRight size={16} aria-hidden />
           </Link>
         </div>
       </div>

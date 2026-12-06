@@ -44,7 +44,7 @@ export default function ShopPage() {
           </div>
           <div className={styles.inquiryActions}>
             {phone && <a className="button button-outline" href={`tel:${phone.number}`}>{phone.label}</a>}
-            <Link href="/contact#proposal" className="button button-accent">საკონტაქტო ფორმა</Link>
+            <Link href="/contact#proposal" className="button button-accent">საკონტაქტო ნომრები</Link>
           </div>
         </div>
       </section>

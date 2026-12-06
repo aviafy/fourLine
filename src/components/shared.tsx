@@ -16,8 +16,8 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
   return <Link className="text-link" href={href}>{children}<ArrowUpRight size={17} aria-hidden /></Link>;
 }
 
-export function ProposalButton({ children = "მოითხოვეთ კომერციული შეთავაზება" }: { children?: ReactNode }) {
-  return <Link className="button button-accent" href="/contact#proposal">{children}<ArrowUpRight size={18} aria-hidden /></Link>;
+export function ContactButton() {
+  return <Link className="button button-accent" href="/contact#proposal">დაგვიკავშირდით<ArrowUpRight size={18} aria-hidden /></Link>;
 }
 
 export function Photo({ image, className = "", sizes, preload = false }: { image: ImageAsset; className?: string; sizes: string; preload?: boolean }) {
@@ -79,7 +79,7 @@ export function ProposalBanner() {
       <div className="container proposal-inner">
         <div><Label>დაგეგმეთ ჩვენთან ერთად</Label><h2>ვისაუბროთ თქვენს პროექტზე</h2>
           <p>გაგვიზიარეთ ობიექტის ტიპი, სამუშაოების მოცულობა და სავარაუდო ვადები.</p></div>
-        <ProposalButton />
+        <ContactButton />
       </div>
     </section>
   );

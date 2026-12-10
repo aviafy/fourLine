@@ -5,6 +5,7 @@ interface Company {
   serviceArea: string;
   phones: { label: string; number: string }[];
   email: string;
+  facebook: string;
   legalName: string;
   logoPath: string;
   description: string;
@@ -19,7 +20,8 @@ export const company: Company = {
   serviceArea: "თბილისი და მსხვილი პროექტები საქართველოს მასშტაბით",
   phones: (phoneLabels?.length ? phoneLabels : ["+995 544 557 444", "+995 544 558 444"])
     .map((label) => ({ label, number: label.replace(/[^+\d]/g, "") })),
-  email: process.env.VOLTNET_EMAIL?.trim() || "",
+  email: process.env.VOLTNET_EMAIL?.trim() || "info@voltnet.ge",
+  facebook: "https://www.facebook.com/Voltnetelectrics",
   // TODO: Add owner-approved registration information.
   legalName: "",
   logoPath: "/images/voltnet-wordmark.svg",

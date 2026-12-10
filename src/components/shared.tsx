@@ -98,6 +98,7 @@ export function SiteFooter() {
             <p>{company.city}, {company.country}</p>
             {company.phones.map(({ label, number }) => <a key={number} href={`tel:${number}`}>{label}</a>)}
             {company.email && <a href={`mailto:${company.email}`}>{company.email}</a>}
+            <a href={company.facebook} target="_blank" rel="noopener">Facebook</a>
             <Link href="/contact#proposal">პროექტის განხილვა <ArrowRight size={14} aria-hidden /></Link>
           </address>
         </div>

@@ -4,6 +4,7 @@ import { company, siteUrl } from "@/data/company";
 import { services } from "@/data/services";
 import { SiteHeader } from "@/components/site-header";
 import { JsonLd, SiteFooter } from "@/components/shared";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const georgian = localFont({
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader name={company.name} logoPath={company.logoPath} phone={company.phones[0]} />
         <main id="main">{children}</main>
         <SiteFooter />
+        <Analytics />
         <JsonLd data={{
           "@context": "https://schema.org",
           "@type": "Electrician",
@@ -48,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           image: new URL("/images/engineering-hero.webp", siteUrl).href,
           ...(company.phones.length && { telephone: company.phones[0].number }),
           ...(company.email && { email: company.email }),
+          sameAs: [company.facebook],
           address: { "@type": "PostalAddress", addressLocality: "Tbilisi", addressCountry: "GE" },
           areaServed: [{ "@type": "City", name: "Tbilisi" }, { "@type": "Country", name: "Georgia" }],
           knowsAbout: services.map(({ title }) => title),

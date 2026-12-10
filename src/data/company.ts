@@ -22,7 +22,7 @@ export const company: Company = {
   email: process.env.VOLTNET_EMAIL?.trim() || "",
   // TODO: Add owner-approved registration information.
   legalName: "",
-  logoPath: "/images/voltnet-wordmark.png",
+  logoPath: "/images/voltnet-wordmark.svg",
   description: "ელექტროსამონტაჟო სამუშაოები და სუსტი დენების სისტემები საცხოვრებელი და კომერციული მშენებლობისთვის თბილისში და საქართველოს მასშტაბით.",
 };
 

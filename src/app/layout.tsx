@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { company, siteUrl } from "@/data/company";
+import { services } from "@/data/services";
 import { SiteHeader } from "@/components/site-header";
 import { JsonLd, SiteFooter } from "@/components/shared";
 import "./globals.css";
@@ -37,15 +38,26 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteFooter />
         <JsonLd data={{
           "@context": "https://schema.org",
-          "@type": "Organization",
+          "@type": "Electrician",
+          "@id": `${siteUrl.href}#business`,
           name: company.name,
           description: company.description,
           ...(company.legalName && { legalName: company.legalName }),
           url: siteUrl.href,
-          logo: new URL(company.logoPath, siteUrl).href,
-          ...(company.phones.length && { telephone: company.phones.map(({ number }) => number) }),
+          logo: new URL("/images/voltnet-icon-512.png", siteUrl).href,
+          image: new URL("/images/engineering-hero.webp", siteUrl).href,
+          ...(company.phones.length && { telephone: company.phones[0].number }),
           ...(company.email && { email: company.email }),
+          address: { "@type": "PostalAddress", addressLocality: "Tbilisi", addressCountry: "GE" },
           areaServed: [{ "@type": "City", name: "Tbilisi" }, { "@type": "Country", name: "Georgia" }],
+          knowsAbout: services.map(({ title }) => title),
+          hasOfferCatalog: {
+            "@type": "OfferCatalog", name: "მომსახურება",
+            itemListElement: services.map(({ slug, title }) => ({
+              "@type": "Offer", itemOffered: { "@type": "Service", name: title, url: new URL(`/services/${slug}`, siteUrl).href },
+            })),
+          },
+          contactPoint: company.phones.map(({ number }) => ({ "@type": "ContactPoint", telephone: number, contactType: "customer service", areaServed: "GE" })),
         }} />
       </body>
     </html>

@@ -25,3 +25,14 @@
 
 .projectPhoto figcaption strong { color: white; }
 .projectPhoto figcaption a { color: var(--blue-light); text-decoration: underline; }
+
+.longform .block + .block { margin-top: 34px; }
+.longform h2 { margin: 0 0 14px; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+.longform p { margin: 0 0 12px; line-height: 1.75; max-width: 68ch; }
+
+.faq h2 { margin: 11px 0 22px; }
+.faqList { display: grid; max-width: 880px; }
+.faqList details { border-top: 1px solid var(--line); padding: 16px 0; }
+.faqList details:last-child { border-bottom: 1px solid var(--line); }
+.faqList summary { cursor: pointer; font-weight: 600; line-height: 1.5; }
+.faqList details p { margin: 10px 0 0; line-height: 1.75; max-width: 72ch; }

@@ -6,7 +6,8 @@ import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, PageIntro, ProposalBanner, TextLink } from "@/components/shared";
 import { company, siteUrl } from "@/data/company";
 import { publishedProjects } from "@/data/projects";
-import { serviceBySlug, services } from "@/data/services";
+import { networkCablingTitle, serviceBySlug, services } from "@/data/services";
+import { serviceContent } from "@/data/service-content";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import styles from "./service.module.css";
 
@@ -18,6 +19,14 @@ const electricalInstallation = {
   description: "ელექტრომონტაჟი თბილისში საცხოვრებელი და კომერციული შენობებისთვის. ვაწყობთ საკაბელო ტრასებს, ძალოვან და განათების ქსელებსა და დამიწების სისტემებს.",
   introduction: "თბილისში დეველოპერებისა და გენერალური კონტრაქტორებისთვის ვასრულებთ საცხოვრებელი და კომერციული შენობების ელექტრომონტაჟს. ვმუშაობთ შეთანხმებული პროექტის მიხედვით.",
   coordination: "მონტაჟის ეტაპებს მშენებლობის გრაფიკს ვარგებთ და სხვა სამონტაჟო გუნდებთან ვათანხმებთ. სამუშაოების დაწყებამდე ვთანხმდებით, მასალებს დამკვეთი მოგვაწვდის თუ მათ მოწოდებას VoltNet უზრუნველყოფს.",
+};
+
+const networkCabling = {
+  slug: "network-infrastructure",
+  title: networkCablingTitle,
+  description: "თბილისში ოფისებსა და კომერციულ ობიექტებზე ვაწყობთ ინტერნეტისა და კომპიუტერულ ქსელებს: ვატარებთ კაბელებს, ვამონტაჟებთ ქსელურ როზეტებს და ვამოწმებთ ხაზებს.",
+  introduction: "თბილისში ოფისებისა და კომერციული ობიექტებისთვის ვაწყობთ კომპიუტერული ქსელის ფიზიკურ ინფრასტრუქტურას. კაბელებს ვატარებთ სამუშაო წერტილებიდან საკომუნიკაციო კარადამდე და ხაზებს შეთანხმებული სპეციფიკაციით ვამოწმებთ.",
+  quote: "ფასის დასათვლელად მოგვაწოდეთ ობიექტის მდებარეობა, ნახაზი ან ქსელის წერტილების რაოდენობა და სასურველი ვადა. თუ მასალები უკვე გაქვთ, ესეც მიუთითეთ.",
 };
 
 const schoolProject = publishedProjects.find(({ slug, origin }) => slug === "tbilisi-school-218" && origin === "founders");
@@ -32,9 +41,11 @@ export async function generateMetadata({ params }: Props) {
   const service = serviceBySlug.get(slug);
   if (!service) notFound();
   const electrical = slug === electricalInstallation.slug ? electricalInstallation : undefined;
+  const network = slug === networkCabling.slug ? networkCabling : undefined;
+  const content = serviceContent[slug];
   return pageMetadata({
-    title: electrical?.title ?? service.title,
-    description: electrical?.description ?? service.summary,
+    title: content?.seoTitle ?? electrical?.title ?? network?.title ?? service.title,
+    description: content?.seoDescription ?? electrical?.description ?? network?.description ?? service.summary,
     path: `/services/${slug}`,
     image: service.image,
   });
@@ -45,6 +56,8 @@ export default async function ServicePage({ params }: Props) {
   const service = serviceBySlug.get(slug);
   if (!service) notFound();
   const electrical = slug === electricalInstallation.slug ? electricalInstallation : undefined;
+  const network = slug === networkCabling.slug ? networkCabling : undefined;
+  const content = serviceContent[slug];
   const projectPhoto = electrical && schoolProject && cableTrays ? (
     <figure className={styles.projectPhoto}>
       <Image src={cableTrays.src} alt="ბეტონის ჭერზე დამაგრებული კაბელების შეკვრები და სამაგრები" width={720} height={1280}
@@ -60,19 +73,44 @@ export default async function ServicePage({ params }: Props) {
   const others = services.filter((entry) => entry.slug !== slug).slice(0, 3);
   return (
     <>
-      <PageIntro items={[{ href: "/services", label: "მომსახურება" }, { href, label: service.shortTitle }]}
-        label="მომსახურება" title={electrical?.title ?? service.title} description={electrical?.introduction ?? service.introduction}
+      <PageIntro items={[{ href: "/services", label: "მომსახურება" }, { href, label: network?.title ?? service.shortTitle }]}
+        label="მომსახურება" title={electrical?.title ?? network?.title ?? content?.seoTitle ?? service.title} description={electrical?.introduction ?? network?.introduction ?? service.introduction}
         image={service.image} visual={projectPhoto} />
       <section className="section-pad">
         <div className="container detail-grid">
           <div><Label>სამონტაჟო სამუშაოები</Label><h2>სამუშაოს მოცულობა</h2>
             <ul className="scope-list">{service.scope.map((item) => <li key={item}>{item}</li>)}</ul></div>
-          <aside className="detail-aside"><h3>{electrical ? "გრაფიკი და მასალები" : `რატომ ${company.name}`}</h3>
-            <p>{electrical?.coordination ?? "სამუშაოების მოცულობას და მასალების მოწოდების ფორმას წინასწარ ვათანხმებთ. მონტაჟის ეტაპები მშენებლობის გრაფიკსა და სხვა სამონტაჟო გუნდების სამუშაოებს ერგება."}</p>
-            <TextLink href="/about#founders">დამფუძნებლების გამოცდილება</TextLink>
+          <aside className="detail-aside"><h3>{network ? "რა გვჭირდება ფასის დასათვლელად" : electrical ? "გრაფიკი და მასალები" : `რატომ ${company.name}`}</h3>
+            <p>{network?.quote ?? electrical?.coordination ?? "სამუშაოების მოცულობას და მასალების მოწოდების ფორმას წინასწარ ვათანხმებთ. მონტაჟის ეტაპები მშენებლობის გრაფიკსა და სხვა სამონტაჟო გუნდების სამუშაოებს ერგება."}</p>
+            {network
+              ? <TextLink href="/contact#proposal">დაგვიკავშირდით ფასის შესათანხმებლად</TextLink>
+              : <TextLink href="/about#founders">დამფუძნებლების გამოცდილება</TextLink>}
           </aside>
         </div>
       </section>
+      {content && <section className={`section-pad ${styles.longform}`}>
+        <div className="container detail-grid">
+          <div>
+            {content.sections.map((section) => (
+              <div key={section.heading} className={styles.block}>
+                <h2>{section.heading}</h2>
+                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+            ))}
+          </div>
+          <aside className="detail-aside"><h3>ვისთვის არის</h3>
+            <ul className="scope-list">{content.audience.map((item) => <li key={item}>{item}</li>)}</ul>
+          </aside>
+        </div>
+      </section>}
+      {content && content.faq.length > 0 && <section className={`section-pad ${styles.faq}`} aria-labelledby="service-faq-title">
+        <div className="container">
+          <Label>კითხვები</Label><h2 id="service-faq-title">ხშირად დასმული კითხვები</h2>
+          <div className={styles.faqList}>{content.faq.map(({ question, answer }) => (
+            <details key={question}><summary>{question}</summary><p>{answer}</p></details>
+          ))}</div>
+        </div>
+      </section>}
       {related.length > 0 && <section className="section-pad project-related"><div className="container">
         <div className="section-head"><h2>დაკავშირებული პროექტები</h2></div>
         <div className="project-grid">{related.map((project) => <ProjectCard project={project} key={project.slug} />)}</div>
@@ -85,10 +123,15 @@ export default async function ServicePage({ params }: Props) {
       </section>
       <ProposalBanner />
       <JsonLd data={{
-        "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.summary,
-        url: absoluteUrl(href), provider: { "@type": "Organization", name: company.name, url: siteUrl.href },
-        areaServed: { "@type": "Country", name: "Georgia" },
+        "@context": "https://schema.org", "@type": "Service", name: network?.title ?? service.title, description: network?.description ?? service.summary,
+        url: absoluteUrl(href), serviceType: service.title,
+        provider: { "@type": "Electrician", "@id": `${siteUrl.href}#business`, name: company.name, url: siteUrl.href },
+        areaServed: [{ "@type": "City", name: "Tbilisi" }, { "@type": "Country", name: "Georgia" }],
       }} />
+      {content && content.faq.length > 0 && <JsonLd data={{
+        "@context": "https://schema.org", "@type": "FAQPage",
+        mainEntity: content.faq.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
+      }} />}
     </>
   );
 }

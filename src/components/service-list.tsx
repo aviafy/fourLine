@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight, Building2, Cable, Flame, Radio, PanelsTopLeft, Zap } from "lucide-react";
+import { ArrowUpRight, Building2, Cable, Cctv, Flame, Radio, PanelsTopLeft, Zap } from "lucide-react";
 import { services, type Service } from "@/data/services";
 
-const icons = { power: Zap, panel: PanelsTopLeft, fire: Flame, signal: Radio, network: Cable, building: Building2 };
+const icons = { power: Zap, panel: PanelsTopLeft, fire: Flame, signal: Radio, network: Cable, building: Building2, camera: Cctv };
 
 export function ServiceList({ entries = services, compact = false }: { entries?: Service[]; compact?: boolean }) {
   return (

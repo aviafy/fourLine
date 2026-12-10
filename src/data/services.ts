@@ -1,6 +1,6 @@
 import { imagery, type ImageAsset } from "./images";
 
-export type ServiceIcon = "power" | "panel" | "fire" | "signal" | "network" | "building";
+export type ServiceIcon = "power" | "panel" | "fire" | "signal" | "network" | "building" | "camera";
 
 export interface Service {
   slug: string;
@@ -12,6 +12,8 @@ export interface Service {
   image: ImageAsset;
   icon: ServiceIcon;
 }
+
+export const networkCablingTitle = "ინტერნეტისა და კომპიუტერული ქსელების კაბელირება";
 
 export const services: Service[] = [
   {
@@ -48,11 +50,21 @@ export const services: Service[] = [
     slug: "low-voltage",
     title: "სუსტი დენების სისტემები",
     shortTitle: "სუსტი დენების სისტემები",
-    summary: "ვიდეომეთვალყურეობის, დაშვების კონტროლისა და დომოფონის ინფრასტრუქტურა.",
+    summary: "დაშვების კონტროლის, დომოფონისა და სუსტი დენების ინფრასტრუქტურა.",
     introduction: "ვაწყობთ სუსტი დენების ქსელებს საცხოვრებელი და კომერციული ობიექტებისთვის. მოწყობილობების მონტაჟსა და საბოლოო მიერთებას ვათანხმებთ პროექტის ტექნიკურ მოთხოვნებთან და სხვა სისტემების განლაგებასთან.",
     scope: ["სუსტი დენების საკაბელო ინფრასტრუქტურის მოწყობა", "ვიდეომეთვალყურეობის სისტემის მონტაჟი", "დაშვების კონტროლისა და დომოფონის მოწყობა", "ტექნიკური კვანძების მარკირება და შემოწმება"],
     image: imagery.access,
     icon: "signal",
+  },
+  {
+    slug: "cctv-installation",
+    title: "ვიდეოკამერების მონტაჟი",
+    shortTitle: "ვიდეოკამერები",
+    summary: "ვიდეოსათვალთვალო კამერების შერჩევა, მონტაჟი და ტელეფონიდან ყურების მოწყობა.",
+    introduction: "ვამონტაჟებთ ვიდეოსათვალთვალო სისტემებს სახლებში, ოფისებში, მაღაზიებსა და საცხოვრებელ კორპუსებში. ვარჩევთ კამერების ადგილებს, ვატარებთ კაბელებს, ვაყენებთ ჩამწერს და ვაწყობთ ვიდეოს ყურებას ტელეფონიდან.",
+    scope: ["კამერების ადგილების დაგეგმვა ობიექტზე", "IP კამერების და ჩამწერის (NVR) მონტაჟი", "ქსელური კაბელების გაყვანა და PoE კვება", "ჩანაწერის და დისტანციური ყურების გამართვა"],
+    image: imagery.access,
+    icon: "camera",
   },
   {
     slug: "network-infrastructure",

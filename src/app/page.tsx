@@ -8,11 +8,25 @@ import { company, siteUrl } from "@/data/company";
 import { imagery } from "@/data/images";
 import { processSteps } from "@/data/process";
 import { isPublishedProject, projects, publishedProjects } from "@/data/projects";
+import { networkCablingTitle, serviceBySlug } from "@/data/services";
 import { pageMetadata } from "@/lib/seo";
 
+const headlineStart = "ელექტრო და";
+const headlineEnd = "სუსტი დენების სისტემების მონტაჟი";
+
+const homeServices = [
+  ["electrical-installation", "ელექტროგაყვანილობა და ელექტრომონტაჟი"],
+  ["fire-safety", "სახანძრო სიგნალიზაციის სისტემები"],
+  ["network-infrastructure", networkCablingTitle],
+  ["cctv-installation", "ვიდეომეთვალყურეობისა და უსაფრთხოების სისტემები"],
+].flatMap(([slug, shortTitle]) => {
+  const service = serviceBySlug.get(slug);
+  return service ? [{ ...service, shortTitle }] : [];
+});
+
 export const metadata = pageMetadata({
-  title: `ელექტროსამონტაჟო სამუშაოები თბილისში | ${company.name}`,
-  description: company.description,
+  title: `${headlineStart} ${headlineEnd} | ${company.name}`,
+  description: "თბილისში სამშენებლო და სარეაბილიტაციო პროექტებისთვის ვასრულებთ ელექტრომონტაჟს, ქსელების კაბელირებას, სახანძრო სიგნალიზაციისა და ვიდეომეთვალყურეობის სისტემების მონტაჟს.",
   path: "/",
 });
 
@@ -34,8 +48,8 @@ export default function Home() {
         <Photo image={imagery.hero} className="hero-photo" sizes="100vw" preload />
         <div className="container hero-content">
           <span className="hero-tagline" lang="en">ELECTRICAL &amp; LOW VOLTAGE SYSTEMS</span>
-          <h1>ელექტრო და <span>საინჟინრო სისტემები</span></h1>
-          <p>ელექტრომონტაჟი, ქსელური ინფრასტრუქტურა და სახანძრო სიგნალიზაცია საცხოვრებელი და კომერციული ობიექტებისთვის.</p>
+          <h1>{headlineStart} <span>{headlineEnd}</span></h1>
+          <p>სამშენებლო და სარეაბილიტაციო პროექტებისთვის</p>
           <div className="hero-actions">
             <ContactButton />
             <Link className="button button-glass" href="/projects">იხილეთ პროექტები <ArrowUpRight size={17} aria-hidden /></Link>
@@ -45,7 +59,7 @@ export default function Home() {
 
       <section className="services-home" aria-label="მომსახურება">
         <div className="container">
-          <ServiceList compact />
+          <ServiceList entries={homeServices} compact />
         </div>
       </section>
 

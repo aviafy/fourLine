@@ -137,6 +137,13 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .hero-actions .button-accent { box-shadow: 0 4px 30px #112bb04d; }
 
 .services-home { background: #f4f8ff; border-bottom: 1px solid #e1eafb; }
+.ev-band { background: var(--navy); color: #fff; padding-block: 1.75rem; }
+.ev-band-inner { display: flex; align-items: center; gap: 1.25rem; }
+.ev-band-inner > div { flex: 1; }
+.ev-band h2 { font-size: 1.35rem; margin: 0 0 .35rem; color: #fff; }
+.ev-band p { margin: 0; color: #c9d6ea; }
+.ev-band-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.1); flex: none; }
+@media (max-width: 700px) { .ev-band-inner { flex-direction: column; align-items: flex-start; } }
 .service-grid.service-grid-compact { grid-template-columns: repeat(4, minmax(0, 1fr)); border: 0; }
 .service-grid-compact > li {
   margin-block: 19px; border: 0; border-inline-end: 1px solid #d9e5f7;

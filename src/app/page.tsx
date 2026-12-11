@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, EvCharger } from "lucide-react";
 import { Founders } from "@/components/founders";
 import { ProjectCard } from "@/components/projects";
 import { ServiceList } from "@/components/service-list";
@@ -60,6 +60,17 @@ export default function Home() {
       <section className="services-home" aria-label="მომსახურება">
         <div className="container">
           <ServiceList entries={homeServices} compact />
+        </div>
+      </section>
+
+      <section className="ev-band" aria-labelledby="ev-band-title">
+        <div className="container ev-band-inner">
+          <span className="ev-band-icon"><EvCharger size={30} strokeWidth={1.6} aria-hidden /></span>
+          <div>
+            <h2 id="ev-band-title">ელექტრომობილის დამტენის მონტაჟი</h2>
+            <p>სახლში, კორპუსის პარკინგსა და ბიზნესში. ვამოწმებთ სიმძლავრეს, ვატარებთ ცალკე ხაზს და ვაყენებთ დაცვას.</p>
+          </div>
+          <Link className="button" href="/services/ev-charger-installation">დეტალურად <ArrowUpRight size={17} aria-hidden /></Link>
         </div>
       </section>
 

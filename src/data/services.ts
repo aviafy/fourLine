@@ -1,6 +1,6 @@
 import { imagery, type ImageAsset } from "./images";
 
-export type ServiceIcon = "power" | "panel" | "fire" | "signal" | "network" | "building" | "camera";
+export type ServiceIcon = "power" | "panel" | "fire" | "signal" | "network" | "building" | "camera" | "ev";
 
 export interface Service {
   slug: string;
@@ -65,6 +65,16 @@ export const services: Service[] = [
     scope: ["კამერების ადგილების დაგეგმვა ობიექტზე", "IP კამერების და ჩამწერის (NVR) მონტაჟი", "ქსელური კაბელების გაყვანა და PoE კვება", "ჩანაწერის და დისტანციური ყურების გამართვა"],
     image: imagery.access,
     icon: "camera",
+  },
+  {
+    slug: "ev-charger-installation",
+    title: "ელექტრომობილის დამტენის მონტაჟი",
+    shortTitle: "EV დამტენები",
+    summary: "ელექტრომობილის დამტენის (wallbox) მონტაჟი სახლში, კორპუსის პარკინგსა და ბიზნესში.",
+    introduction: "ვამონტაჟებთ ელექტრომობილის დამტენებს კერძო სახლებში, საცხოვრებელი კორპუსების პარკინგებში, ოფისებში, სასტუმროებსა და მაღაზიებში. ვამოწმებთ არსებულ სიმძლავრეს, ვატარებთ ცალკე კაბელს ელექტროფარიდან, ვაყენებთ დაცვას და ვრთავთ დამტენს.",
+    scope: ["ობიექტის სიმძლავრისა და ელექტროფარის შემოწმება", "ცალკე კაბელის გაყვანა ფარიდან დამტენამდე", "ავტომატისა და დიფერენციალური დაცვის მონტაჟი, დამიწება", "დამტენის (wallbox) მონტაჟი, ჩართვა და შემოწმება"],
+    image: imagery.panels,
+    icon: "ev",
   },
   {
     slug: "network-infrastructure",

@@ -25,7 +25,7 @@ export const company: Company = {
   // TODO: Add owner-approved registration information.
   legalName: "",
   logoPath: "/images/voltnet-wordmark.svg",
-  description: "ელექტროსამონტაჟო სამუშაოები და სუსტი დენების სისტემები საცხოვრებელი და კომერციული მშენებლობისთვის თბილისში და საქართველოს მასშტაბით.",
+  description: "ელექტროსამონტაჟო სამუშაოები და სუსტი დენების სისტემები და ელექტრომობილის დამტენების მონტაჟი საცხოვრებელი და კომერციული ობიექტებისთვის თბილისში და საქართველოს მასშტაბით.",
 };
 
 export const hasPublicContact = company.phones.length > 0 || Boolean(company.email);

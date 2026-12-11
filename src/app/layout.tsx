@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { company, siteUrl } from "@/data/company";
+import { allowIndexing, company, siteUrl } from "@/data/company";
 import { services } from "@/data/services";
 import { SiteHeader } from "@/components/site-header";
 import { JsonLd, SiteFooter } from "@/components/shared";
@@ -26,7 +26,8 @@ const latin = localFont({
   adjustFontFallback: false,
 });
 
-const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
+// GA4 runs on production only. The env var can override the default measurement ID.
+const gaId = allowIndexing ? process.env.NEXT_PUBLIC_GA_ID?.trim() || "G-1KQJP7QVTN" : undefined;
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,

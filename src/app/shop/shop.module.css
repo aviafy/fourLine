@@ -272,14 +272,43 @@
   color: var(--copy);
   font-size: .875rem;
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: #aab5c4;
   overflow-wrap: anywhere;
 }
 
-.productModel:hover {
+.productActions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.productActions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: .875rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.productWhatsapp {
+  flex: 1;
+  color: white;
+  background: #128c4a;
+}
+
+.productWhatsapp:hover { background: #0e7a40; }
+
+.productCall {
+  width: 48px;
+  border: 1px solid #dce0e5;
   color: var(--blue-text);
 }
+
+.productCall:hover { border-color: #0a1930; background: var(--color-cloud); }
 
 .productDescription {
   margin-block: 10px 15px;

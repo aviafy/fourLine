@@ -21,7 +21,7 @@ npm run build
 npm start
 ```
 
-The Next.js build runs on a Node.js host. For private OpenAI Sites hosting, `npm run build:sites` builds the same App Router source for Workers with Vinext. The Sites project identity is in `.openai/hosting.json`. Set runtime secrets in the hosting dashboard.
+The Next.js build runs on a Node.js host. Production is deployed on Vercel from the `main` branch.
 
 ## Edit content
 
@@ -35,12 +35,15 @@ The Next.js build runs on a Node.js host. For private OpenAI Sites hosting, `npm
 
 Place approved images under `public/images`. Use project origins `voltnet` for work delivered under VoltNet and `founders` for work the founders completed before it was formed. Set a project to `published` after verifying its location, building type, description, scope, systems and authentic cover image. Link service and founder records with their respective slugs. Reserved portfolio pages stay out of the sitemap and carry `noindex`.
 
-## Proposal form
+## Callback form
+
+The form (name, phone, short description) appears on `/contact` only when delivery is configured at build time.
 
 1. Verify a sending domain in [Resend](https://resend.com/docs/dashboard/domains/introduction).
 2. Set `RESEND_API_KEY`, `PROPOSAL_FROM_EMAIL` from the verified domain, and `PROPOSAL_TO_EMAIL` for the inquiry inbox in the server environment.
-3. Set `VOLTNET_EMAIL` to enable the public email link. Use `VOLTNET_PHONE` to override the default numbers with a comma-separated list.
-4. Rebuild with the production configuration, submit an inquiry, and verify it arrives in the inbox.
+3. Optionally set `NEXT_PUBLIC_GA_ID` to load Google Analytics 4. Clicks on phone, WhatsApp, Viber and e-mail links are sent as `phone_click`, `whatsapp_click`, `viber_click` and `email_click`; a delivered form sends `generate_lead`.
+4. Set `VOLTNET_EMAIL` to enable the public email link. Use `VOLTNET_PHONE` to override the default numbers with a comma-separated list.
+5. Rebuild with the production configuration, submit an inquiry, and verify it arrives in the inbox.
 
 The POST handler validates the request with Zod, checks the request origin, limits the body size, and uses a honeypot, per-instance rate limiting and an idempotency key. The UI reports acceptance only after the provider returns a message ID. API keys are read exclusively on the server. Set `PROPOSAL_TRUSTED_IP_HEADER` only if your ingress overwrites that header with the verified client IP. Apply a shared edge rate limit to `POST /api/proposal` on multi-instance hosts if a uniform quota is needed.
 

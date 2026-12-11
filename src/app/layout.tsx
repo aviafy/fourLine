@@ -5,6 +5,9 @@ import { services } from "@/data/services";
 import { SiteHeader } from "@/components/site-header";
 import { JsonLd, SiteFooter } from "@/components/shared";
 import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
+import { ContactBar } from "@/components/contact-bar";
+import { ContactTracking } from "@/components/contact-tracking";
 import "./globals.css";
 
 const georgian = localFont({
@@ -23,6 +26,8 @@ const latin = localFont({
   adjustFontFallback: false,
 });
 
+const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
+
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: { default: company.name, template: `%s | ${company.name}` },
@@ -37,7 +42,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader name={company.name} logoPath={company.logoPath} phone={company.phones[0]} />
         <main id="main">{children}</main>
         <SiteFooter />
+        <ContactBar />
         <Analytics />
+        {gaId && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`} strategy="afterInteractive" />
+            <Script id="ga-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config",${JSON.stringify(gaId)});`}
+            </Script>
+            <ContactTracking />
+          </>
+        )}
         <JsonLd data={{
           "@context": "https://schema.org",
           "@type": "Electrician",

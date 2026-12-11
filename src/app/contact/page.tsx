@@ -1,10 +1,9 @@
-import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ProposalForm } from "@/components/proposal-form";
 import { Label, PageIntro } from "@/components/shared";
-import { company, hasPublicContact } from "@/data/company";
+import { company, hasPublicContact, viberUrl, whatsappUrl } from "@/data/company";
 import { proposalDeliveryReady } from "@/lib/proposal-delivery";
 import { pageMetadata } from "@/lib/seo";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata({
   title: "კონტაქტი და კომერციული შეთავაზება",
@@ -19,19 +18,32 @@ export default function ContactPage() {
       <PageIntro items={[{ href: "/contact", label: "კონტაქტი" }]} label="კონტაქტი"
         title="დაგვიკავშირდით" description="დაგვირეკეთ თქვენი პროექტის, სამუშაოების მოცულობისა და ვადების განსახილველად." />
       <section className="section-pad listing-section" aria-labelledby="contact-details-title">
-        <div className="container">
+        <div className="container contact-layout">
           <div className="contact-details" id="proposal">
             <Label>VoltNet</Label><h2 id="contact-details-title">საკონტაქტო ინფორმაცია</h2>
             <address>
               <p><MapPin size={20} aria-hidden /><span><strong>{company.city}, {company.country}</strong><br />{company.serviceArea}</span></p>
               {company.phones.map(({ label, number }) => (
-                <a key={number} href={`tel:${number}`}><Phone size={19} aria-hidden />{label}</a>
+                <span key={number} className="contact-phone">
+                  <a href={`tel:${number}`}><Phone size={19} aria-hidden />{label}</a>
+                  <a className="contact-messenger" href={whatsappUrl(number, "გამარჯობა! VoltNet-ის საიტიდან გწერთ.")} target="_blank" rel="noopener">
+                    <MessageCircle size={16} aria-hidden />WhatsApp
+                  </a>
+                  <a className="contact-messenger" href={viberUrl(number)}><MessageCircle size={16} aria-hidden />Viber</a>
+                </span>
               ))}
               {company.email && <a href={`mailto:${company.email}`}><Mail size={19} aria-hidden /><span>{company.email}</span></a>}
               <a href={company.facebook} target="_blank" rel="noopener"><ExternalLink size={19} aria-hidden /><span>Facebook</span></a>
               {!hasPublicContact && <p className="contact-pending">ტელეფონი და ელფოსტა დაემატება.</p>}
             </address>
           </div>
+          {proposalDeliveryReady() && (
+            <div className="contact-form-block" id="callback">
+              <Label>უკუკავშირი</Label><h2>დაგირეკავთ ჩვენ</h2>
+              <p>დაგვიტოვეთ სახელი, ნომერი და მოკლედ რა სამუშაო გჭირდებათ.</p>
+              <ProposalForm />
+            </div>
+          )}
         </div>
       </section>
     </>

@@ -301,6 +301,15 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .contact-details address svg { color: var(--blue-text); flex-shrink: 0; margin-top: 3px; }
 .contact-details address strong { color: var(--color-ink); }
 .contact-details address .contact-pending { margin-bottom: 0; color: var(--copy); }
+.contact-phone { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-bottom: 8px; }
+.contact-phone > a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: .86rem; text-decoration: underline; }
+.contact-phone > a.contact-messenger { gap: 6px; font-size: .8rem; font-weight: 700; color: var(--blue-text); }
+.contact-phone > a.contact-messenger svg { margin-top: 0; }
+.contact-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 38rem)); gap: 28px; align-items: start; }
+@media (max-width: 1000px) { .contact-layout { grid-template-columns: minmax(0, 38rem); } }
+.contact-form-block { max-width: 38rem; padding: clamp(22px, 3vw, 40px); border: 1px solid var(--line); }
+.contact-form-block h2 { font-size: clamp(1.45rem, 2.5vw, 2.35rem); margin: 10px 0 8px; }
+.contact-form-block > p { margin-bottom: 20px; color: var(--copy); }
 .form-preview { margin-bottom: 21px; background: #fff4ea; border-left: 2px solid var(--color-accent); padding: 10px 13px; display: flex; align-items: center; gap: 8px; font-size: .82rem; color: #753311; }
 .form-preview svg { flex-shrink: 0; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -392,6 +401,24 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   :root { --edge: 16px; }
   .service-grid { grid-template-columns: 1fr; }
 }
+/* Mobile quick-contact bar */
+.contact-bar { display: none; }
+@media (max-width: 820px) {
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .contact-bar {
+    position: fixed; inset: auto 0 0; z-index: 60; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 6px;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); background: #07142af2; backdrop-filter: blur(8px);
+    border-top: 1px solid #a1bce240;
+  }
+  .contact-bar a {
+    display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; border-radius: 8px;
+    color: white; font-weight: 750; font-size: .86rem; text-decoration: none;
+  }
+  .contact-bar-call { background: var(--color-accent); }
+  .contact-bar-whatsapp { background: #128c4a; }
+  .contact-bar-viber { background: #6f4bc7; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

@@ -1,17 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, Info } from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { z } from "zod";
-import { projectTypes, proposalLabels } from "@/data/proposal";
+import { proposalLabels } from "@/data/proposal";
 import { proposalSchema, type Proposal, type ProposalErrors } from "@/lib/proposal-schema";
+import { trackEvent } from "./contact-tracking";
 
 const textFields = [
   { name: "name", type: "text", autoComplete: "name", maxLength: 120 },
-  { name: "company", type: "text", autoComplete: "organization", maxLength: 160 },
   { name: "phone", type: "tel", autoComplete: "tel", maxLength: 28 },
-  { name: "email", type: "email", autoComplete: "email", maxLength: 254 },
 ] as const;
 
 const messages: Record<string, string> = {
@@ -24,7 +23,7 @@ const messages: Record<string, string> = {
   network: "კავშირი შეწყდა. სცადეთ ხელახლა.",
 };
 
-export function ProposalForm({ deliveryReady }: { deliveryReady: boolean }) {
+export function ProposalForm() {
   const [fields, setFields] = useState<ProposalErrors>({});
   const [status, setStatus] = useState("");
   const [pending, setPending] = useState(false);
@@ -54,10 +53,6 @@ export function ProposalForm({ deliveryReady }: { deliveryReady: boolean }) {
       setStatus("validation");
       return;
     }
-    if (!deliveryReady) {
-      setStatus("unconfigured");
-      return;
-    }
     const data = JSON.stringify(result.data);
     if (lastRequest.current?.data !== data) lastRequest.current = { data, id: crypto.randomUUID() };
     busy.current = true;
@@ -74,6 +69,7 @@ export function ProposalForm({ deliveryReady }: { deliveryReady: boolean }) {
         form.reset();
         lastRequest.current = null;
         setStatus("accepted");
+        trackEvent("generate_lead", { method: "form" });
       } else {
         if (body.fields) showErrors(form, body.fields);
         setStatus(body.code || "invalid");
@@ -104,16 +100,10 @@ export function ProposalForm({ deliveryReady }: { deliveryReady: boolean }) {
   return (
     <form onSubmit={onSubmit} className="proposal-form" method="post" action="/api/proposal" noValidate>
       <noscript><p className="form-preview">ფორმის შესავსებად ჩართეთ JavaScript.</p></noscript>
-      {!deliveryReady && <p className="form-preview"><Info size={17} aria-hidden /> განვითარების რეჟიმი. ფორმიდან ელფოსტის მიწოდება ჯერ გამორთულია.</p>}
       <div className="form-grid">
         {textFields.map(({ name, type, autoComplete, maxLength }) => field(name, <input {...fieldProps(name)} type={type} autoComplete={autoComplete} maxLength={maxLength} />))}
-        {field("projectType", <select {...fieldProps("projectType")} defaultValue="">
-          <option value="" disabled>აირჩიეთ ტიპი</option>
-          {Object.entries(projectTypes).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select>)}
-        {field("location", <input {...fieldProps("location")} type="text" maxLength={200} />)}
-        {field("description", <textarea {...fieldProps("description")} rows={5} minLength={20} maxLength={3000}
-          placeholder="სამუშაოების ტიპი, მშენებლობის ეტაპი და სავარაუდო ვადები" />, true)}
+        {field("description", <textarea {...fieldProps("description")} rows={4} maxLength={3000}
+          placeholder="მაგ.: ბინის ელექტროგაყვანილობა, 80 მ², ვაკე" />, true)}
       </div>
       <div hidden><label htmlFor="website">ვებსაიტი</label><input id="website" name="website" tabIndex={-1} autoComplete="off" /></div>
       <div className="privacy-field">
@@ -122,10 +112,10 @@ export function ProposalForm({ deliveryReady }: { deliveryReady: boolean }) {
         {fields.privacy?.[0] && <p className="field-error" id="privacy-error">{fields.privacy[0]}</p>}
       </div>
       <button type="submit" className="button button-accent" disabled={pending}>
-        {pending ? "იგზავნება…" : "მოთხოვნის გაგზავნა"} <ArrowUpRight size={17} aria-hidden />
+        {pending ? "იგზავნება…" : "გამოგვიგზავნეთ, დაგირეკავთ"} <ArrowUpRight size={17} aria-hidden />
       </button>
       <div className="form-feedback" aria-live="polite" aria-atomic="true">
-        {status === "accepted" ? <p className="form-success"><CheckCircle2 size={20} aria-hidden /> მოთხოვნა მიღებულია გასაგზავნად.</p>
+        {status === "accepted" ? <p className="form-success"><CheckCircle2 size={20} aria-hidden /> მადლობა! მოთხოვნა მიღებულია, მალე დაგირეკავთ.</p>
           : status && <p className="form-error">{messages[status] || messages.invalid}</p>}
       </div>
     </form>

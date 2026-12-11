@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import {
-  Camera, Cable, Flame, House, LayoutGrid, Network, Search, ShieldCheck, Speaker, X, Zap,
+  Camera, Cable, Flame, House, LayoutGrid, MessageCircle, Network, Phone, Search, ShieldCheck, Speaker, X, Zap,
 } from "lucide-react";
 import { useRef, useState } from "react";
+import { whatsappUrl } from "@/data/company";
 import { shopCategories, type ShopCategory, type ShopProduct } from "@/data/shop";
 import styles from "./shop.module.css";
 
@@ -23,7 +24,7 @@ function normalizeSearch(text: string) {
   return text.toLocaleLowerCase("ka").replace(/[‐‑–—]/gu, "-");
 }
 
-export function ShopCatalog({ products }: { products: ShopProduct[] }) {
+export function ShopCatalog({ products, phone }: { products: ShopProduct[]; phone?: { label: string; number: string } }) {
   const [category, setCategory] = useState<ShopCategory | "all">("all");
   const [search, setSearch] = useState("");
   const searchInput = useRef<HTMLInputElement>(null);
@@ -118,11 +119,22 @@ export function ShopCatalog({ products }: { products: ShopProduct[] }) {
                     <div className={styles.productBody}>
                       <p className={styles.productCategory}>{shopCategories[product.category].label}</p>
                       <h3>{product.name}</h3>
-                      <a className={styles.productModel} href={product.source} lang="en" translate="no">{product.model}</a>
+                      <p className={styles.productModel} lang="en" translate="no">{product.model}</p>
                       <p className={styles.productDescription}>{product.description}</p>
                       <ul className={styles.specs} aria-label="მახასიათებლები">
                         {product.specs.map((spec) => <li key={spec}>{spec}</li>)}
                       </ul>
+                      {phone && (
+                        <div className={styles.productActions}>
+                          <a className={styles.productWhatsapp} target="_blank" rel="noopener"
+                            href={whatsappUrl(phone.number, `გამარჯობა! მაინტერესებს ფასი: ${product.name} (${product.model})`)}>
+                            <MessageCircle size={16} aria-hidden />ფასის გაგება
+                          </a>
+                          <a className={styles.productCall} href={`tel:${phone.number}`} aria-label={`დარეკვა: ${phone.label}`}>
+                            <Phone size={16} aria-hidden />
+                          </a>
+                        </div>
+                      )}
                     </div>
                   </article>
                 </li>

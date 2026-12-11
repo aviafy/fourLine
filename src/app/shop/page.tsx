@@ -34,7 +34,7 @@ export default function ShopPage() {
         </div>
       </section>
 
-      <ShopCatalog products={shopProducts} />
+      <ShopCatalog products={shopProducts} phone={phone} />
 
       <section className={styles.inquiry} aria-labelledby="shop-inquiry-title">
         <div className={`container ${styles.inquiryInner}`}>

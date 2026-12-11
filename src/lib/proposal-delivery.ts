@@ -1,4 +1,4 @@
-import { projectTypes, proposalLabels } from "@/data/proposal";
+import { proposalLabels } from "@/data/proposal";
 import type { Proposal } from "./proposal-schema";
 
 function deliveryConfig() {
@@ -16,14 +16,10 @@ export async function deliverProposal(proposal: Proposal, idempotencyKey: string
   const config = deliveryConfig();
   if (!config) return "unconfigured";
 
-  const { name, company, phone, email, projectType, location, description } = proposal;
+  const { name, phone, description } = proposal;
   const text = [
     `${proposalLabels.name}: ${name}`,
-    `${proposalLabels.company}: ${company}`,
     `${proposalLabels.phone}: ${phone}`,
-    `${proposalLabels.email}: ${email}`,
-    `${proposalLabels.projectType}: ${projectTypes[projectType]}`,
-    `${proposalLabels.location}: ${location}`,
     "",
     description,
   ].join("\n");
@@ -39,8 +35,8 @@ export async function deliverProposal(proposal: Proposal, idempotencyKey: string
         "Idempotency-Key": `voltnet-proposal/${idempotencyKey}`,
       },
       body: JSON.stringify({
-        from: config.from, to: [config.to], reply_to: email,
-        subject: "VoltNet — ახალი მოთხოვნა", text,
+        from: config.from, to: [config.to],
+        subject: `VoltNet — ახალი მოთხოვნა: ${name}, ${phone}`, text,
       }),
     });
     if (response.ok) {

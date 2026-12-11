@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowUpRight, EvCharger } from "lucide-react";
+import { ArrowUpRight, EvCharger, MessageCircle, Phone } from "lucide-react";
 import { Founders } from "@/components/founders";
 import { ProjectCard } from "@/components/projects";
 import { ServiceList } from "@/components/service-list";
 import { ContactButton, JsonLd, Label, Photo, ProposalBanner, TextLink } from "@/components/shared";
-import { company, siteUrl } from "@/data/company";
+import { company, siteUrl, whatsappUrl } from "@/data/company";
 import { imagery } from "@/data/images";
 import { processSteps } from "@/data/process";
 import { isPublishedProject, projects, publishedProjects } from "@/data/projects";
@@ -51,8 +51,14 @@ export default function Home() {
           <h1>{headlineStart} <span>{headlineEnd}</span></h1>
           <p>სამშენებლო და სარეაბილიტაციო პროექტებისთვის</p>
           <div className="hero-actions">
-            <ContactButton />
-            <Link className="button button-glass" href="/projects">იხილეთ პროექტები <ArrowUpRight size={17} aria-hidden /></Link>
+            {company.phones[0] ? (
+              <>
+                <a className="button button-accent" href={`tel:${company.phones[0].number}`}><Phone size={17} aria-hidden />{company.phones[0].label}</a>
+                <a className="button button-glass" href={whatsappUrl(company.phones[0].number, "გამარჯობა! VoltNet-ის საიტიდან გწერთ.")} target="_blank" rel="noopener">
+                  <MessageCircle size={17} aria-hidden />WhatsApp
+                </a>
+              </>
+            ) : <ContactButton />}
           </div>
         </div>
       </section>

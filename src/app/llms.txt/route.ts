@@ -1,3 +1,4 @@
+import { articles } from "@/data/articles";
 import { company, siteUrl } from "@/data/company";
 import { publishedProjects } from "@/data/projects";
 import { serviceContent } from "@/data/service-content";
@@ -22,6 +23,10 @@ export function GET() {
     "## Services",
     "",
     ...services.map(({ slug, title, summary }) => `- [${serviceContent[slug]?.seoTitle ?? title}](${url(`/services/${slug}`)}): ${summary}`),
+    "",
+    "## Articles (Georgian)",
+    "",
+    ...articles.map(({ slug, title, description }) => `- [${title}](${url(`/blog/${slug}`)}): ${description}`),
     "",
     ...(publishedProjects.length ? [
       "## Projects",

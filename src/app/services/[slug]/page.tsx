@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArticleGrid } from "@/components/article-card";
 import { ProjectCard } from "@/components/projects";
 import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, PageIntro, ProposalBanner, TextLink } from "@/components/shared";
+import { articlesForService } from "@/data/articles";
 import { company, siteUrl } from "@/data/company";
 import { publishedProjects } from "@/data/projects";
 import { networkCablingTitle, serviceBySlug, services } from "@/data/services";
@@ -70,6 +72,7 @@ export default async function ServicePage({ params }: Props) {
   ) : undefined;
   const href = `/services/${slug}`;
   const related = publishedProjects.filter((project) => project.services.includes(slug)).slice(0, 2);
+  const guides = articlesForService(slug);
   const others = services.filter((entry) => entry.slug !== slug).slice(0, 3);
   return (
     <>
@@ -114,6 +117,10 @@ export default async function ServicePage({ params }: Props) {
       {related.length > 0 && <section className="section-pad project-related"><div className="container">
         <div className="section-head"><h2>დაკავშირებული პროექტები</h2></div>
         <div className="project-grid">{related.map((project) => <ProjectCard project={project} key={project.slug} />)}</div>
+      </div></section>}
+      {guides.length > 0 && <section className="section-pad" aria-labelledby="service-articles-title"><div className="container">
+        <div className="section-head"><h2 id="service-articles-title">სასარგებლო სტატიები</h2><TextLink href="/blog">ყველა სტატია</TextLink></div>
+        <ArticleGrid entries={guides} heading="h3" />
       </div></section>}
       <section className="section-pad sibling-services">
         <div className="container">

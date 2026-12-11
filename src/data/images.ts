@@ -12,5 +12,6 @@ export const imagery = {
   panels: { src: "/images/panels.webp", alt: "ელექტროგამანაწილებელი ფარების რიგი ტექნიკურ ოთახში", illustrative: true },
   fire: { src: "/images/alarm.webp", alt: "კვამლის დეტექტორი ჭერზე და სახანძრო განგაშის ღილაკი კედელზე", illustrative: true, position: "center 18%" },
   access: { src: "/images/access-control.webp", alt: "ვიდეოკამერა და დაშვების ბარათის წამკითხველი ოფისის შესასვლელთან", illustrative: true, position: "center 20%" },
+  evCharger: { src: "/images/ev-charger.webp", alt: "ელექტრომობილი იტენება კედლის დამტენით (wallbox) პარკინგში, დამტენი ცალკე ხაზით უერთდება ელექტროფარს", illustrative: true },
   network: { src: "/images/network.webp", alt: "სტრუქტურირებული კაბელები ქსელის კარადაში", illustrative: true },
 } satisfies Record<string, ImageAsset>;

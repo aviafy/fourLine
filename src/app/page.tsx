@@ -68,7 +68,7 @@ export default function Home() {
           <span className="ev-band-icon"><EvCharger size={30} strokeWidth={1.6} aria-hidden /></span>
           <div>
             <h2 id="ev-band-title">ელექტრომობილის დამტენის მონტაჟი</h2>
-            <p>სახლში, კორპუსის პარკინგსა და ბიზნესში. ვამოწმებთ სიმძლავრეს, ვატარებთ ცალკე ხაზს და ვაყენებთ დაცვას.</p>
+            <p>სახლში, კორპუსის პარკინგსა და ბიზნესში. ყველა ბრენდი, Type 2 და GB/T. მონტაჟი 250 ₾-დან.</p>
           </div>
           <Link className="button" href="/services/ev-charger-installation">დეტალურად <ArrowUpRight size={17} aria-hidden /></Link>
         </div>

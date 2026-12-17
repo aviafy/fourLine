@@ -29,6 +29,8 @@
 .longform .block + .block { margin-top: 34px; }
 .longform h2 { margin: 0 0 14px; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
 .longform p { margin: 0 0 12px; line-height: 1.75; max-width: 68ch; }
+.longform p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.updated { margin-top: 28px !important; font-size: .9rem; opacity: .7; }
 
 .faq h2 { margin: 11px 0 22px; }
 .faqList { display: grid; max-width: 880px; }
@@ -36,3 +38,11 @@
 .faqList details:last-child { border-bottom: 1px solid var(--line); }
 .faqList summary { cursor: pointer; font-weight: 600; line-height: 1.5; }
 .faqList details p { margin: 10px 0 0; line-height: 1.75; max-width: 72ch; }
+.faqList details p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.tableWrap { overflow-x: auto; margin: 0 0 14px; }
+.priceTable { width: 100%; max-width: 680px; border-collapse: collapse; font-size: .95rem; }
+.priceTable th, .priceTable td { border-bottom: 1px solid var(--line); padding: 11px 12px; text-align: left; }
+.priceTable thead th { font-weight: 600; font-size: .85rem; opacity: .75; }
+.priceTable tbody th { font-weight: 600; white-space: nowrap; }
+.priceTable td { white-space: nowrap; }

@@ -28,6 +28,14 @@ export const company: Company = {
   description: "ელექტროსამონტაჟო სამუშაოები და სუსტი დენების სისტემები და ელექტრომობილის დამტენების მონტაჟი საცხოვრებელი და კომერციული ობიექტებისთვის თბილისში და საქართველოს მასშტაბით.",
 };
 
+/** schema.org areaServed: all of Tbilisi and Mtskheta (team based in Dighomi, Tbilisi). */
+export const serviceAreaSchema = [
+  { "@type": "City", name: "Tbilisi" },
+  { "@type": "City", name: "Mtskheta" },
+  { "@type": "Place", name: "Dighomi", containedInPlace: { "@type": "City", name: "Tbilisi" } },
+  { "@type": "Country", name: "Georgia" },
+];
+
 export function whatsappUrl(number: string, text?: string) {
   return `https://wa.me/${number.replace(/\D/g, "")}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }

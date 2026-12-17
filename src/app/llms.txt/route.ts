@@ -18,7 +18,7 @@ export function GET() {
     ...(company.email ? [`- Email: ${company.email}`] : []),
     "- Language of the website: Georgian.",
     "- Clients: developers, general contractors, offices, shops, residential buildings and private homes.",
-    `- EV charging: ${company.name} installs electric vehicle chargers (wallbox, Type 2 and GB/T) in private homes, apartment-building parking garages and businesses in Tbilisi: ${url("/services/ev-charger-installation")}`,
+    `- EV charging: ${company.name} installs electric vehicle chargers (wallbox, Type 2 and GB/T) in private homes, apartment-building parking garages and businesses in Tbilisi and Mtskheta (team based in Dighomi, Tbilisi): ${url("/services/ev-charger-installation")}`,
     "",
     "## Services",
     "",

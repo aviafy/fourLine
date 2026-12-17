@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleGrid } from "@/components/article-card";
 import { ProjectCard } from "@/components/projects";
+import { RichText, plainText } from "@/components/rich-text";
 import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, PageIntro, ProposalBanner, TextLink } from "@/components/shared";
 import { articlesForService } from "@/data/articles";
-import { company, siteUrl } from "@/data/company";
+import { company, serviceAreaSchema, siteUrl } from "@/data/company";
 import { publishedProjects } from "@/data/projects";
 import { networkCablingTitle, serviceBySlug, services } from "@/data/services";
 import { serviceContent } from "@/data/service-content";
@@ -97,9 +98,20 @@ export default async function ServicePage({ params }: Props) {
             {content.sections.map((section) => (
               <div key={section.heading} className={styles.block}>
                 <h2>{section.heading}</h2>
-                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {section.paragraphs.map((paragraph) => <p key={paragraph}><RichText text={paragraph} /></p>)}
               </div>
             ))}
+            {content.priceTable && <div className={styles.block}>
+              <h2>{content.priceTable.heading}</h2>
+              <div className={styles.tableWrap}><table className={styles.priceTable}>
+                <thead><tr>{content.priceTable.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
+                <tbody>{content.priceTable.rows.map(({ label, values }) => (
+                  <tr key={label}><th scope="row">{label}</th>{values.map((value, index) => <td key={index}>{value}</td>)}</tr>
+                ))}</tbody>
+              </table></div>
+              <p>{content.priceTable.note}</p>
+            </div>}
+            {content.updated && <p className={styles.updated}>განახლებულია: <time dateTime={content.updated}>{new Date(content.updated).toLocaleDateString("ka-GE", { year: "numeric", month: "long", day: "numeric" })}</time></p>}
           </div>
           <aside className="detail-aside"><h3>ვისთვის არის</h3>
             <ul className="scope-list">{content.audience.map((item) => <li key={item}>{item}</li>)}</ul>
@@ -110,7 +122,7 @@ export default async function ServicePage({ params }: Props) {
         <div className="container">
           <Label>კითხვები</Label><h2 id="service-faq-title">ხშირად დასმული კითხვები</h2>
           <div className={styles.faqList}>{content.faq.map(({ question, answer }) => (
-            <details key={question}><summary>{question}</summary><p>{answer}</p></details>
+            <details key={question}><summary>{question}</summary><p><RichText text={answer} /></p></details>
           ))}</div>
         </div>
       </section>}
@@ -133,11 +145,12 @@ export default async function ServicePage({ params }: Props) {
         "@context": "https://schema.org", "@type": "Service", name: network?.title ?? service.title, description: network?.description ?? service.summary,
         url: absoluteUrl(href), serviceType: service.title,
         provider: { "@type": "Electrician", "@id": `${siteUrl.href}#business`, name: company.name, url: siteUrl.href },
-        areaServed: [{ "@type": "City", name: "Tbilisi" }, { "@type": "Country", name: "Georgia" }],
+        areaServed: serviceAreaSchema,
+        ...(content?.priceTable && { offers: { "@type": "AggregateOffer", priceCurrency: "GEL", lowPrice: content.priceTable.lowPrice } }),
       }} />
       {content && content.faq.length > 0 && <JsonLd data={{
         "@context": "https://schema.org", "@type": "FAQPage",
-        mainEntity: content.faq.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
+        mainEntity: content.faq.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: plainText(answer) } })),
       }} />}
     </>
   );

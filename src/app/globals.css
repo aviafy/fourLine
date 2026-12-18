@@ -213,6 +213,11 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .founders-grid-full { align-items: start; }
 .founders-grid-full .founder-card { grid-template-columns: 1fr; }
 .founders-grid-full .founder-card .photo, .founders-grid-full .portrait-placeholder { min-height: 0; aspect-ratio: 1.46; }
+.founders-grid-single { grid-template-columns: minmax(0, 960px); }
+@media (min-width: 1001px) {
+  .founders-grid-single.founders-grid-full .founder-card { grid-template-columns: minmax(200px, .7fr) 1fr; }
+  .founders-grid-single.founders-grid-full .founder-card .photo { aspect-ratio: auto; min-height: 380px; }
+}
 .founders-more { margin-top: 25px; }
 .founders-section .text-link { border-color: #66768d; }
 .founders-section .text-link:hover { border-color: var(--color-accent); }

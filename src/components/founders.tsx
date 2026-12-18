@@ -3,16 +3,21 @@ import { founders } from "@/data/founders";
 import { publishedProjects } from "@/data/projects";
 import { Label, Photo, TextLink } from "./shared";
 
+// Only founders with an approved name are shown; empty placeholders stay in data until filled.
+const visibleFounders = founders.filter((founder) => founder.name);
+
 export function Founders({ full = false }: { full?: boolean }) {
+  if (visibleFounders.length === 0) return null;
+  const gridClass = ["founders-grid", full && "founders-grid-full", visibleFounders.length === 1 && "founders-grid-single"].filter(Boolean).join(" ");
   return (
     <section className="founders-section section-pad" id="founders">
       <div className="container">
         <div className="section-head founders-head">
           <div><Label>დამფუძნებლები</Label><h2>გამოცდილება, რომელიც<br className="desktop-break" /> დგას VoltNet-ის უკან</h2></div>
-          <p>VoltNet ახლად დაფუძნებული კომპანიაა. მის საფუძველს ორი დამფუძნებლის პრაქტიკული გამოცდილება ქმნის.</p>
+          <p>VoltNet ახლად დაფუძნებული კომპანიაა. მის საფუძველს დამფუძნებლების მრავალწლიანი პრაქტიკული გამოცდილება ქმნის.</p>
         </div>
-        <div className={full ? "founders-grid founders-grid-full" : "founders-grid"}>
-          {founders.map((founder, i) => {
+        <div className={gridClass}>
+          {visibleFounders.map((founder) => {
             const related = publishedProjects.filter((project) => founder.selectedProjects.includes(project.slug));
             const fullBiography = full ? founder.fullBiography : [];
             return (
@@ -25,7 +30,7 @@ export function Founders({ full = false }: { full?: boolean }) {
                 )}
                 <div className="founder-details">
                   <p className="founder-role">{founder.position}{!founder.name && founder.yearsOfExperience !== undefined && ` · ≈ ${founder.yearsOfExperience} წელი`}</p>
-                  <h3>{founder.name ?? `თანადამფუძნებელი ${i + 1}`}</h3>
+                  <h3>{founder.name}</h3>
                   {fullBiography.length > 0
                     ? fullBiography.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
                     : <p>{founder.shortBiography ?? "სახელი, პროფესიული ბიოგრაფია და სპეციალიზაცია დაემატება."}</p>}

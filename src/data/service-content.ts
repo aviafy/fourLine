@@ -27,6 +27,8 @@ export interface ServiceContent {
   };
   /** ISO date shown as "განახლებულია" on the page. */
   updated?: string;
+  /** Real photos of our own work (never stock or AI images). */
+  photos?: { src: string; alt: string; caption: string }[];
 }
 
 /** Areas where VoltNet does small and medium jobs. The team is based in Dighomi. */
@@ -319,6 +321,10 @@ export const serviceContent: Record<string, ServiceContent> = {
   "backup-power": {
     seoTitle: "სარეზერვო კვება: გენერატორი, ATS და ინვერტორი თბილისში",
     seoDescription: "შუქის გათიშვის დროს სარეზერვო კვება: გენერატორის ავტომატური ჩართვა (ATS), ინვერტორი აკუმულატორით და UPS სახლისა და ბიზნესისთვის თბილისში.",
+    photos: [
+      { src: "/images/work/ats-panel.webp", alt: "სარეზერვო კვების ფარი ავტომატური გადამრთველით (ATS) და ორი ავტომატური ამომრთველით", caption: "გენერატორის ავტომატური გადამრთველის (ATS) ფარი, ჩვენი გუნდის ნამუშევარი" },
+      { src: "/images/work/generator-mccb.webp", alt: "გენერატორის გამომავალი ავტომატური ამომრთველი და დენის ტრანსფორმატორები", caption: "გენერატორის მიერთება: ავტომატური ამომრთველი და დენის ტრანსფორმატორები" },
+    ],
     aside: { title: "რა გვჭირდება ფასის დასათვლელად", text: "რა უნდა იმუშაოს შუქის გათიშვისას (გათბობის ქვაბი, მაცივარი, როუტერი, სალარო, განათება), რამდენ ხანს, გაქვთ თუ არა უკვე გენერატორი და ელექტროფარის ფოტო." },
     audience: ["კერძო სახლები: გათბობის ქვაბი, ტუმბო, მაცივარი, როუტერი", "მაღაზიები და აფთიაქები: სალარო, მაცივრები, განათება", "რესტორნები და სასტუმროები", "ოფისები, სერვერული ოთახები და ვიდეოკამერები"],
     sections: [

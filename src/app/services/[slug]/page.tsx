@@ -101,6 +101,15 @@ export default async function ServicePage({ params }: Props) {
                 {section.paragraphs.map((paragraph) => <p key={paragraph}><RichText text={paragraph} /></p>)}
               </div>
             ))}
+            {content.photos && <div className={styles.block}>
+              <h2>ჩვენი ნამუშევარი</h2>
+              <div className={styles.workPhotos}>{content.photos.map((photo) => (
+                <figure key={photo.src} className={styles.workPhoto}>
+                  <Image src={photo.src} alt={photo.alt} width={960} height={1280} sizes="(max-width: 820px) 90vw, 330px" />
+                  <figcaption>{photo.caption}</figcaption>
+                </figure>
+              ))}</div>
+            </div>}
             {content.priceTable && <div className={styles.block}>
               <h2>{content.priceTable.heading}</h2>
               <div className={styles.tableWrap}><table className={styles.priceTable}>

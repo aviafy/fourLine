@@ -46,3 +46,8 @@
 .priceTable thead th { font-weight: 600; font-size: .85rem; opacity: .75; }
 .priceTable tbody th { font-weight: 600; white-space: nowrap; }
 .priceTable td { white-space: nowrap; }
+
+.workPhotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; max-width: 700px; }
+.workPhoto { margin: 0; overflow: hidden; border-radius: 10px; background: var(--navy); }
+.workPhoto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.workPhoto figcaption { padding: 10px 13px; color: #e2ebf8; font-size: .84rem; line-height: 1.5; }

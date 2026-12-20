@@ -255,6 +255,10 @@ export const serviceContent: Record<string, ServiceContent> = {
   "apartment-wiring": {
     seoTitle: "ახალი ბინის ელექტროგაყვანილობა თბილისში",
     seoDescription: "თეთრ ან შავ კარკასში ნაყიდი ბინის ელექტროგაყვანილობა თბილისსა და მცხეთაში 1,200 ₾-დან: წერტილების გეგმა, კაბელები, ფარი, ინტერნეტი. დიღომი და სხვა უბნები.",
+    photos: [
+      { src: "/images/work/apartment-ceiling-wiring.webp", alt: "ჭერზე გაყვანილი კაბელები და განშტოების კოლოფები ახალ ბინაში", caption: "კაბელების გაყვანა ჭერზე, თეთრი კარკასის ბინა" },
+      { src: "/images/work/apartment-panel.webp", alt: "ბინის ელექტროფარი Schneider-ის ავტომატებით და მარკირებული ხაზებით", caption: "აწყობილი და მარკირებული ელექტროფარი" },
+    ],
     updated: "2026-12-19",
     priceTable: {
       heading: "საორიენტაციო ფასები: ბინის ელექტროგაყვანილობა",

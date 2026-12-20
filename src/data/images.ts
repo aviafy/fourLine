@@ -15,5 +15,6 @@ export const imagery = {
   evCharger: { src: "/images/ev-charger.webp", alt: "ელექტრომობილი იტენება კედლის დამტენით (wallbox) პარკინგში, დამტენი ცალკე ხაზით უერთდება ელექტროფარს", illustrative: true },
   backupPower: { src: "/images/work/ats-panel.webp", alt: "სარეზერვო კვების ფარი ავტომატური გადამრთველით (ATS), VoltNet-ის ნამუშევარი", position: "center 45%" },
   apartmentPanel: { src: "/images/work/apartment-panel.webp", alt: "ბინის ელექტროფარი Schneider-ის ავტომატებით და მარკირებული ხაზებით, VoltNet-ის ნამუშევარი", position: "center 70%" },
+  apartmentCeiling: { src: "/images/work/apartment-ceiling-wiring.webp", alt: "ახალ ბინაში ჭერზე გაყვანილი კაბელები გოფრირებულ მილებში და განშტოების კოლოფები, VoltNet-ის ნამუშევარი", position: "center 35%" },
   network: { src: "/images/network.webp", alt: "სტრუქტურირებული კაბელები ქსელის კარადაში", illustrative: true },
 } satisfies Record<string, ImageAsset>;

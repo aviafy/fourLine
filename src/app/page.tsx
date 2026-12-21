@@ -12,8 +12,8 @@ import { isPublishedProject, projects, publishedProjects } from "@/data/projects
 import { networkCablingTitle, serviceBySlug } from "@/data/services";
 import { pageMetadata } from "@/lib/seo";
 
-const headlineStart = "ელექტრო და";
-const headlineEnd = "სუსტი დენების სისტემების მონტაჟი";
+const headlineStart = "ელექტროობა და";
+const headlineEnd = "სუსტი დენები";
 
 const homeServices = [
   ["electrical-installation", "ელექტროგაყვანილობა და ელექტრომონტაჟი"],
@@ -26,7 +26,7 @@ const homeServices = [
 });
 
 export const metadata = pageMetadata({
-  title: `${headlineStart} ${headlineEnd} | ${company.name}`,
+  title: `ელექტრო და სუსტი დენების სისტემების მონტაჟი | ${company.name}`,
   description: "თბილისში სამშენებლო და სარეაბილიტაციო პროექტებისთვის ვასრულებთ ელექტრომონტაჟს, ქსელების კაბელირებას, სახანძრო სიგნალიზაციისა და ვიდეომეთვალყურეობის სისტემების მონტაჟს.",
   path: "/",
 });
@@ -50,7 +50,7 @@ export default function Home() {
         <div className="container hero-content">
           <span className="hero-tagline" lang="en">ELECTRICAL &amp; LOW VOLTAGE SYSTEMS</span>
           <h1>{headlineStart} <span>{headlineEnd}</span></h1>
-          <p>სამშენებლო და სარეაბილიტაციო პროექტებისთვის</p>
+          <p>სისტემების მონტაჟი სამშენებლო და სარეაბილიტაციო პროექტებისთვის</p>
           <div className="hero-actions">
             {company.phones[0] ? (
               <>

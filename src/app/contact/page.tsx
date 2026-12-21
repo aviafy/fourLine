@@ -1,7 +1,7 @@
 import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ProposalForm } from "@/components/proposal-form";
 import { Label, PageIntro } from "@/components/shared";
-import { company, hasPublicContact, viberUrl, whatsappUrl } from "@/data/company";
+import { company, hasPublicContact, whatsappUrl } from "@/data/company";
 import { proposalDeliveryReady } from "@/lib/proposal-delivery";
 import { pageMetadata } from "@/lib/seo";
 
@@ -29,7 +29,6 @@ export default function ContactPage() {
                   <a className="contact-messenger" href={whatsappUrl(number, "გამარჯობა! VoltNet-ის საიტიდან გწერთ.")} target="_blank" rel="noopener">
                     <MessageCircle size={16} aria-hidden />WhatsApp
                   </a>
-                  <a className="contact-messenger" href={viberUrl(number)}><MessageCircle size={16} aria-hidden />Viber</a>
                 </span>
               ))}
               {company.email && <a href={`mailto:${company.email}`}><Mail size={19} aria-hidden /><span>{company.email}</span></a>}

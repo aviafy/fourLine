@@ -40,10 +40,6 @@ export function whatsappUrl(number: string, text?: string) {
   return `https://wa.me/${number.replace(/\D/g, "")}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }
 
-export function viberUrl(number: string) {
-  return `viber://chat?number=${encodeURIComponent(number)}`;
-}
-
 export const hasPublicContact = company.phones.length > 0 || Boolean(company.email);
 
 export const siteUrl = new URL(process.env.SITE_URL?.trim() || "https://voltnet.ge");

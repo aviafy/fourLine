@@ -12,13 +12,12 @@ export function trackEvent(name: string, params: Record<string, string> = {}) {
 
 function contactMethod(href: string) {
   if (href.startsWith("tel:")) return "phone_click";
-  if (href.startsWith("viber:")) return "viber_click";
   if (href.startsWith("https://wa.me/")) return "whatsapp_click";
   if (href.startsWith("mailto:")) return "email_click";
   return null;
 }
 
-/** Sends a Google Analytics event for every call, WhatsApp, Viber and e-mail link click. */
+/** Sends a Google Analytics event for every call, WhatsApp and e-mail link click. */
 export function ContactTracking() {
   useEffect(() => {
     function onClick(event: MouseEvent) {

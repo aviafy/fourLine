@@ -16,6 +16,7 @@ export function Brand({ name, logoPath }: BrandProps) {
   return (
     <Link className="brand" href="/" aria-label={`${name} — მთავარი`}>
       <Image src={logoPath} alt="" width={600} height={94} unoptimized />
+      <span className="brand-tagline">ელექტროობა და სუსტი დენები</span>
     </Link>
   );
 }

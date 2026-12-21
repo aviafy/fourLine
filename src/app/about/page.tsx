@@ -1,4 +1,5 @@
 import { Founders } from "@/components/founders";
+import { Partners } from "@/components/partners";
 import { Label, PageIntro, ProposalBanner, TextLink } from "@/components/shared";
 import { imagery } from "@/data/images";
 import { pageMetadata } from "@/lib/seo";
@@ -27,6 +28,7 @@ export default function About() {
           </div>
         </div>
       </section>
+      <Partners />
       <ProposalBanner />
     </>
   );

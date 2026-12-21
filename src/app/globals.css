@@ -427,3 +427,13 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Partners */
+.partners-section { border-top: 1px solid var(--line); }
+.partners-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; list-style: none; padding: 0; margin: 0; }
+.partner-card { border: 1px solid var(--line); padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+.partner-logo { display: flex; align-items: center; height: 64px; text-decoration: none; color: var(--navy); }
+.partner-logo img { max-height: 64px; width: auto; max-width: 100%; object-fit: contain; }
+.partner-card h3 a { color: inherit; text-decoration: none; }
+.partner-card h3 a:hover { color: var(--blue-text); }
+.partner-card p { margin: 0; }

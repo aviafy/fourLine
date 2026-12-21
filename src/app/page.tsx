@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, EvCharger, MessageCircle, Phone } from "lucide-react";
 import { Founders } from "@/components/founders";
+import { Partners } from "@/components/partners";
 import { ProjectCard } from "@/components/projects";
 import { ServiceList } from "@/components/service-list";
 import { ContactButton, JsonLd, Label, Photo, ProposalBanner, TextLink } from "@/components/shared";
@@ -128,6 +129,7 @@ export default function Home() {
       </section>
 
       <Photo image={imagery.facade} className="photo-strip" sizes="100vw" />
+      <Partners />
       <ProposalBanner />
     </>
   );

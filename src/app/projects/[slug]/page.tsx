@@ -57,7 +57,7 @@ export default async function ProjectPage({ params }: Props) {
                 {project.solutions && <><h3>განხორციელებული გადაწყვეტები</h3><p>{project.solutions}</p></>}
               </div>
               <aside className="detail-aside">
-                <dl><dt>ადგილმდებარეობა</dt><dd>{project.location}</dd><dt>შენობის ტიპი</dt><dd>{project.buildingType}</dd></dl>
+                <dl><dt>ადგილმდებარეობა</dt><dd>{project.location}</dd>{project.buildingType && <><dt>შენობის ტიპი</dt><dd>{project.buildingType}</dd></>}</dl>
                 {project.services.length > 0 && <ul>{project.services.map((serviceSlug) => {
                   const service = serviceBySlug.get(serviceSlug);
                   return service && <li key={serviceSlug}><TextLink href={`/services/${serviceSlug}`}>{service.shortTitle}</TextLink></li>;

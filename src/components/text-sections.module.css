@@ -1,0 +1,4 @@
+.sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 34px clamp(25px, 5vw, 72px); }
+.sections h2 { margin: 0 0 14px; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+.sections p { margin: 0 0 12px; line-height: 1.75; max-width: 68ch; }
+.sections p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ProjectCard } from "@/components/projects";
 import { PageIntro, ProposalBanner } from "@/components/shared";
+import { TextSections } from "@/components/text-sections";
+import { projectsSections } from "@/data/listing-content";
 import { projectOrigins, projects, publishedProjects, type ProjectOrigin } from "@/data/projects";
 import { pageMetadata } from "@/lib/seo";
 
@@ -45,6 +47,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
           })}
         </div>
       </section>
+      <TextSections sections={projectsSections} />
       <ProposalBanner />
     </>
   );

@@ -1,5 +1,7 @@
 import { ServiceList } from "@/components/service-list";
 import { PageIntro, ProposalBanner } from "@/components/shared";
+import { TextSections } from "@/components/text-sections";
+import { servicesSections } from "@/data/listing-content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -16,6 +18,7 @@ export default function ServicesPage() {
       <section className="section-pad listing-section" aria-labelledby="services-list-title">
         <div className="container"><h2 id="services-list-title" className="sr-only">მომსახურებების ჩამონათვალი</h2><ServiceList /></div>
       </section>
+      <TextSections sections={servicesSections} />
       <ProposalBanner />
     </>
   );

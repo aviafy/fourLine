@@ -28,6 +28,9 @@ export const company: Company = {
   description: "ელექტროსამონტაჟო სამუშაოები და სუსტი დენების სისტემები და ელექტრომობილის დამტენების მონტაჟი საცხოვრებელი და კომერციული ობიექტებისთვის თბილისში და საქართველოს მასშტაბით.",
 };
 
+/** schema.org address: no street, VoltNet has no office. Google requires it on every LocalBusiness item. */
+export const addressSchema = { "@type": "PostalAddress", addressLocality: "Tbilisi", addressCountry: "GE" };
+
 /** schema.org areaServed: all of Tbilisi and Mtskheta (team based in Dighomi, Tbilisi). */
 export const serviceAreaSchema = [
   { "@type": "City", name: "Tbilisi" },

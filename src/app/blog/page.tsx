@@ -5,7 +5,7 @@ import { company } from "@/data/company";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "სტატიები: ელექტრომობილის დამტენები, გაყვანილობა და სარეზერვო კვება",
+  title: "სტატიები: ელექტრომობილის დამტენები და ელექტროგაყვანილობა",
   description: "პრაქტიკული რჩევები VoltNet-ის ელექტრიკოსებისგან: ელექტრომობილის დამტენის მონტაჟი და ფასი, ახალი ბინის ელექტროგაყვანილობა, გენერატორი, UPS და ინვერტორი.",
   path: "/blog",
 });

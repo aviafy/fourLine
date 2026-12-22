@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { allowIndexing, company, serviceAreaSchema, siteUrl } from "@/data/company";
+import { addressSchema, allowIndexing, company, serviceAreaSchema, siteUrl } from "@/data/company";
 import { services } from "@/data/services";
 import { SiteHeader } from "@/components/site-header";
 import { JsonLd, SiteFooter } from "@/components/shared";
@@ -67,7 +67,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           ...(company.phones.length && { telephone: company.phones[0].number }),
           ...(company.email && { email: company.email }),
           sameAs: [company.facebook],
-          address: { "@type": "PostalAddress", addressLocality: "Tbilisi", addressCountry: "GE" },
+          address: addressSchema,
           areaServed: serviceAreaSchema,
           knowsAbout: services.map(({ title }) => title),
           hasOfferCatalog: {

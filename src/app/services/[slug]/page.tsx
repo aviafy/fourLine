@@ -7,7 +7,7 @@ import { RichText, plainText } from "@/components/rich-text";
 import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, PageIntro, ProposalBanner, TextLink } from "@/components/shared";
 import { articlesForService } from "@/data/articles";
-import { company, serviceAreaSchema, siteUrl } from "@/data/company";
+import { addressSchema, company, serviceAreaSchema, siteUrl } from "@/data/company";
 import { publishedProjects } from "@/data/projects";
 import { networkCablingTitle, serviceBySlug, services } from "@/data/services";
 import { serviceContent } from "@/data/service-content";
@@ -153,7 +153,7 @@ export default async function ServicePage({ params }: Props) {
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "Service", name: network?.title ?? service.title, description: network?.description ?? service.summary,
         url: absoluteUrl(href), serviceType: service.title,
-        provider: { "@type": "Electrician", "@id": `${siteUrl.href}#business`, name: company.name, url: siteUrl.href },
+        provider: { "@type": "Electrician", "@id": `${siteUrl.href}#business`, name: company.name, url: siteUrl.href, address: addressSchema },
         areaServed: serviceAreaSchema,
         ...(content?.priceTable && { offers: { "@type": "AggregateOffer", priceCurrency: "GEL", lowPrice: content.priceTable.lowPrice } }),
       }} />

@@ -10,6 +10,7 @@ export const partners: Partner[] = [
   {
     name: "EV Store",
     url: "https://evstore.ge",
-    description: "ელექტრომობილის დამტენების, კაბელებისა და აქსესუარების ონლაინ მაღაზია საქართველოში.",
+    description: "EVSTORE გთავაზობთ ელექტრომობილების დამტენების, გადამყვანების, სადენებისა და აქსესუარების ფართო არჩევანს და პროფესიონალურ კონსულტაციას.",
+    logo: { src: "/images/partners/evstore.svg", width: 1103, height: 387 },
   },
 ];

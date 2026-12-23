@@ -16,7 +16,7 @@ export function Partners() {
             <li key={partner.url} className="partner-card">
               {partner.logo && (
                 <a href={partner.url} target="_blank" rel="noopener" className="partner-logo">
-                  <Image src={partner.logo.src} alt={partner.name} width={partner.logo.width} height={partner.logo.height} />
+                  <Image src={partner.logo.src} alt={partner.name} width={partner.logo.width} height={partner.logo.height} unoptimized={partner.logo.src.endsWith(".svg")} />
                 </a>
               )}
               <h3><a href={partner.url} target="_blank" rel="noopener">{partner.name}</a></h3>

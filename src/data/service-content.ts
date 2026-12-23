@@ -232,7 +232,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     seoTitle: "ელექტრომობილის დამტენის მონტაჟი თბილისში",
     seoDescription: "ელექტრო მანქანის დამტენის (wallbox) მონტაჟი თბილისსა და მცხეთაში 250 ₾-დან: სახლი, კორპუსის პარკინგი, ოფისი. დიღომი, საბურთალო, ვაკე და სხვა უბნები. Type 2 და GB/T.",
     photos: [
-      { src: "/images/projects/ev-charger-vashlijvari/cabinet.webp", alt: "EVDANCE-ის ელექტრომობილის დამტენი ლითონის კარადაში, ვაშლიჯვარი", caption: "სამფაზა დამტენი ლითონის კარადაში, ვაშლიჯვარი" },
+      { src: "/images/projects/ev-charger-vashlijvari/cabinet.webp", alt: "EVDANCE-ის ელექტრომობილის დამტენი ლითონის კარადაში, ვაშლიჯვარი", caption: "ძველი დამტენი ახლით შევცვალეთ, ვაშლიჯვარი" },
       { src: "/images/projects/ev-charger-vashlijvari/charger.webp", alt: "დამტენის ეკრანზე 32 ამპერი და სამი ფაზის ძაბვა", caption: "დამტენი ჩართულია: 32 ა, სამივე ფაზა" },
     ],
     updated: "2026-12-22",

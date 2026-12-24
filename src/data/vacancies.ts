@@ -1,5 +1,6 @@
 export const vacancyPage = {
   path: "/vacancies",
+  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe72gbEhm79FDXM4R_3SvSD7-5J0nuXTy873ajmxWVu36192A/viewform",
   label: "ვაკანსიები",
   title: "შემოგვიერთდი VoltNet-ის გუნდში",
   introduction: "VoltNet ელექტრომონტაჟისა და სუსტი დენების კომპანიაა. ვმუშაობთ ახალ მშენებლობებსა და რემონტზე თბილისსა და საქართველოს სხვა ქალაქებში, დეველოპერებთან და გენერალურ კონტრაქტორებთან ერთად.",
@@ -7,10 +8,9 @@ export const vacancyPage = {
   seoDescription: "VoltNet ეძებს ელექტრიკოსებს, სუსტი დენების ტექნიკოსებს და სტაჟიორებს. ველოდებით პროფესიული კოლეჯების სტუდენტებსა და ახალ კურსდამთავრებულებს.",
 };
 
-export const vacancies: { title: string; formLabel: string; points: string[] }[] = [
+export const vacancies: { title: string; points: string[] }[] = [
   {
     title: "ელექტრიკოსი",
-    formLabel: "ელექტრიკოსი",
     points: [
       "შიდა ელექტროგაყვანილობა, როზეტები, ჩამრთველები, განათება",
       "ელექტროფარების აწყობა და შეერთება",
@@ -19,7 +19,6 @@ export const vacancies: { title: string; formLabel: string; points: string[] }[]
   },
   {
     title: "სუსტი დენების ტექნიკოსი",
-    formLabel: "სუსტი დენების ტექნიკოსი",
     points: [
       "ქსელის კაბელის გაყვანა და დაბოლოება (UTP, RJ45)",
       "ვიდეოკამერებისა და სახანძრო სიგნალიზაციის მონტაჟი",
@@ -28,7 +27,6 @@ export const vacancies: { title: string; formLabel: string; points: string[] }[]
   },
   {
     title: "სტაჟიორი / პრაქტიკანტი",
-    formLabel: "სტაჟიორი",
     points: [
       "პროფესიული კოლეჯის სტუდენტებისა და ახალი კურსდამთავრებულებისთვის",
       "მუშაობა გამოცდილ ოსტატებთან ერთად რეალურ ობიექტებზე",

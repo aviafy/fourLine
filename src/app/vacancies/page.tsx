@@ -1,6 +1,5 @@
-import { Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Label, PageIntro, TextLink } from "@/components/shared";
-import { VacancyForm } from "@/components/vacancy-form";
 import { company } from "@/data/company";
 import { imagery } from "@/data/images";
 import { vacancies, vacancyCandidates, vacancyOffer, vacancyPage, vacancyWork } from "@/data/vacancies";
@@ -44,8 +43,10 @@ export default function VacanciesPage() {
         <div className="container contact-layout">
           <div className="contact-form-block">
             <Label>განაცხადი</Label><h2 id="apply-title">შეავსე მოკლე ფორმა</h2>
-            <p>სავალდებულოა მხოლოდ სახელი და ტელეფონი.</p>
-            <VacancyForm email={company.email} />
+            <p>სავალდებულოა მხოლოდ სახელი და ტელეფონი. ფორმა ახალ ფანჯარაში გაიხსნება.</p>
+            <a className="button button-accent" href={vacancyPage.formUrl} target="_blank" rel="noopener">
+              განაცხადის შევსება <ArrowUpRight size={17} aria-hidden />
+            </a>
           </div>
           <div className="contact-details">
             <Label>{company.name}</Label><h2>ან მოგვწერე</h2>

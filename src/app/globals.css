@@ -23,7 +23,7 @@ html { scroll-behavior: smooth; }
 body {
   background: white;
   color: var(--color-ink);
-  font-family: var(--font-latin), var(--font-georgian), sans-serif;
+  font-family: var(--font-latin), var(--font-cyrillic), var(--font-georgian), sans-serif;
   font-size: 16px;
   line-height: 1.72;
   -webkit-font-smoothing: antialiased;
@@ -100,6 +100,10 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .nav-phone svg, .nav-phone:hover { color: var(--blue-light); }
 .nav-cta { min-height: 44px; padding: 10px 14px; gap: 10px; white-space: nowrap; }
 .menu-toggle { display: none; }
+.language-switch { display: flex; align-items: center; }
+.language-switch > * { display: grid; place-items: center; min-width: 34px; min-height: 44px; font-size: .75rem; font-weight: 700; color: #a7b5c7; }
+.language-switch a:hover { color: white; }
+.language-switch [aria-current] { color: var(--blue-light); }
 
 .photo { position: relative; overflow: hidden; isolation: isolate; background: #26313c; margin: 0; }
 .photo img { object-fit: cover; }
@@ -335,12 +339,17 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .form-success { display: flex; align-items: center; gap: 8px; color: #176347; font-weight: 730; }
 .form-success svg { flex-shrink: 0; }
 
-@media (max-width: 1240px) {
+@media (max-width: 1420px) {
   .nav-phone { display: none; }
+}
+/* The fixed contact bar covers calls on phones; between it and wide screens the menu needs the room. */
+@media (max-width: 1240px) {
+  .nav-cta { display: none; }
 }
 @media (max-width: 1000px) {
   .nav-inner { column-gap: 14px; }
-  .main-nav { gap: 20px; }
+  .main-nav { gap: 11px; }
+  .main-nav a { font-size: .76rem; }
   .founder-card { grid-template-columns: 1fr; }
   .founder-card .photo, .portrait-placeholder { min-height: 0; aspect-ratio: 1.46; }
 }

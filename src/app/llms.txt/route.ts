@@ -2,6 +2,8 @@ import { articles } from "@/data/articles";
 import { company, siteUrl } from "@/data/company";
 import { publishedProjects } from "@/data/projects";
 import { serviceContent } from "@/data/service-content";
+import { dictionary, localServices } from "@/i18n";
+import { localPath } from "@/i18n/config";
 import { services } from "@/data/services";
 
 export const dynamic = "force-static";
@@ -16,7 +18,7 @@ export function GET() {
     `- Location: Tbilisi, Georgia. Service area: ${company.serviceArea}.`,
     `- Phone: ${company.phones.map(({ label }) => label).join(", ")}`,
     ...(company.email ? [`- Email: ${company.email}`] : []),
-    "- Language of the website: Georgian.",
+    `- Languages of the website: Georgian (full site), English (${url("/en")}) and Russian (${url("/ru")}).`,
     "- Clients: developers, general contractors, offices, shops, residential buildings and private homes.",
     `- EV charging: ${company.name} installs electric vehicle chargers (wallbox, Type 2 and GB/T) in private homes, apartment-building parking garages and businesses in Tbilisi and Mtskheta (team based in Dighomi, Tbilisi): ${url("/services/ev-charger-installation")}`,
     "",
@@ -24,6 +26,12 @@ export function GET() {
     "",
     ...services.map(({ slug, title, summary }) => `- [${serviceContent[slug]?.seoTitle ?? title}](${url(`/services/${slug}`)}): ${summary}`),
     "",
+    ...(["en", "ru"] as const).flatMap((locale) => [
+      `## ${dictionary(locale).site.common.services} (${locale === "en" ? "English" : "Russian"})`,
+      "",
+      ...localServices(locale).map(({ slug, title, summary }) => `- [${title}](${url(localPath(locale, `/services/${slug}`))}): ${summary}`),
+      "",
+    ]),
     "## Articles (Georgian)",
     "",
     ...articles.map(({ slug, title, description }) => `- [${title}](${url(`/blog/${slug}`)}): ${description}`),

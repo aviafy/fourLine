@@ -24,7 +24,7 @@ export function Photo({ image, className = "", sizes, preload = false }: { image
   return (
     <figure className={`photo ${className}`}>
       <Image src={image.src} alt={image.alt} fill sizes={sizes} preload={preload} style={image.position ? { objectPosition: image.position } : undefined} />
-      {image.illustrative && <figcaption>საილუსტრაციო ვიზუალი</figcaption>}
+      {(image.illustrative || image.caption) && <figcaption>{image.illustrative ? "საილუსტრაციო ვიზუალი" : image.caption}</figcaption>}
     </figure>
   );
 }
@@ -35,11 +35,11 @@ export function JsonLd({ data }: { data: object }) {
 
 interface Crumb { label: string; href: string }
 
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
-  const crumbs = [{ label: "მთავარი", href: "/" }, ...items];
+export function Breadcrumbs({ items, home = { label: "მთავარი", href: "/" }, label = "გვერდის მდებარეობა" }: { items: Crumb[]; home?: Crumb; label?: string }) {
+  const crumbs = [home, ...items];
   return (
     <>
-      <nav className="breadcrumbs" aria-label="გვერდის მდებარეობა">
+      <nav className="breadcrumbs" aria-label={label}>
         <ol>{crumbs.map(({ href, label }, index) => (
           <li key={href}>
             {index > 0 && <ChevronRight size={12} aria-hidden />}

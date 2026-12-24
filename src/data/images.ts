@@ -2,6 +2,8 @@ export interface ImageAsset {
   src: string;
   alt: string;
   illustrative?: boolean;
+  /** Short note shown on the photo, for example whose work it is. */
+  caption?: string;
   position?: string;
 }
 

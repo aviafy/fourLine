@@ -11,6 +11,7 @@ export const navigation: NavigationItem[] = [
   { href: "/projects", label: "პროექტები" },
   { href: "/blog", label: "სტატიები" },
   { href: "/about", label: "ჩვენ შესახებ" },
+  { href: "/vacancies", label: "ვაკანსიები" },
   { href: "/contact", label: "კონტაქტი" },
 ];
 

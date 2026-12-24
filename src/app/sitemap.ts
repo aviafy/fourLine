@@ -10,7 +10,7 @@ import { proposalDeliveryReady } from "@/lib/proposal-delivery";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!allowIndexing) return [];
-  const paths = ["/", "/about", "/services", "/shop", ...services.map(({ slug }) => `/services/${slug}`), "/blog", ...articles.map(({ slug }) => `/blog/${slug}`)];
+  const paths = ["/", "/about", "/services", "/shop", "/vacancies", ...services.map(({ slug }) => `/services/${slug}`), "/blog", ...articles.map(({ slug }) => `/blog/${slug}`)];
   if (hasPublicContact || proposalDeliveryReady()) paths.push("/contact");
   if (publishedProjects.length) paths.push("/projects", ...publishedProjects.map(({ slug }) => `/projects/${slug}`));
   const translated = paths.filter((path) => translatedPaths.includes(path));

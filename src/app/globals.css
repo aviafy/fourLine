@@ -80,11 +80,11 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   position: relative; z-index: 5; color: white; background: var(--navy);
   border-bottom: 1px solid #a1bce229;
 }
-.nav-inner { min-height: 82px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 28px; }
+.nav-inner { min-height: 82px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 20px; }
 .brand { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; width: max-content; min-height: 44px; }
 .brand img { width: clamp(140px, 12vw, 178px); height: auto; }
 .brand-tagline { font-size: clamp(.62rem, .68vw, .74rem); font-weight: 600; line-height: 1.2; letter-spacing: .01em; color: #aeb6e8; white-space: nowrap; }
-.main-nav { display: flex; gap: clamp(18px, 2.65vw, 42px); }
+.main-nav { display: flex; gap: clamp(14px, 1.5vw, 24px); }
 .main-nav a {
   position: relative; display: flex; align-items: center; min-height: 44px;
   font-size: .83rem; font-weight: 670; color: #e2ebf8; white-space: nowrap;
@@ -92,7 +92,7 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 }
 .main-nav a:hover, .main-nav a.active { color: var(--blue-light); }
 .main-nav a.active::after { content: ""; position: absolute; inset: auto 0 3px; height: 2px; background: var(--blue-light); }
-.nav-actions { display: flex; gap: 18px; justify-self: end; align-items: center; }
+.nav-actions { display: flex; gap: 14px; justify-self: end; align-items: center; }
 .nav-phone {
   display: flex; gap: 8px; align-items: center; min-height: 44px;
   font-size: .78rem; font-weight: 700; white-space: nowrap; color: #e2ebf8;
@@ -357,7 +357,8 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .founder-card { grid-template-columns: 1fr; }
   .founder-card .photo, .portrait-placeholder { min-height: 0; aspect-ratio: 1.46; }
 }
-@media (max-width: 820px) {
+/* The Georgian menu needs about 960px in one row; below that it folds behind the button. */
+@media (max-width: 960px) {
   .nav-inner { display: flex; min-height: 69px; justify-content: space-between; gap: 15px; }
   .nav-actions { margin-left: auto; }
   .menu-toggle { order: 2; display: grid; min-width: 44px; height: 44px; place-items: center; border: 1px solid #a1bce250; border-radius: 8px; cursor: pointer; }
@@ -365,6 +366,8 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .main-nav.is-open { display: grid; gap: 0; }
   .main-nav a { border-bottom: 1px solid #a1bce250; min-height: 52px; }
   .main-nav a.active::after { display: none; }
+}
+@media (max-width: 820px) {
   .hero { min-height: 0; align-items: initial; }
   .hero-content { grid-row: 1; padding-block: 45px 28px; }
   .hero-content h1 { font-size: clamp(2.3rem, 6.2vw, 3.7rem); }

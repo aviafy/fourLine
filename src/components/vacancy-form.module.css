@@ -1,0 +1,10 @@
+.form { margin-top: 20px; }
+.options { display: grid; gap: 4px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.options legend { margin-bottom: 6px; font-size: .82rem; font-weight: 750; }
+.options .option { display: flex; align-items: center; gap: 10px; min-height: 36px; margin: 0; font-size: .92rem; font-weight: 500; cursor: pointer; }
+.options .option input { flex: 0 0 auto; width: 18px; height: 18px; min-height: 0; padding: 0; appearance: auto; accent-color: #1748bc; }
+.hint { margin-block: 19px 16px; font-size: .84rem; }
+.fallback { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line); background: var(--color-cloud); font-size: .88rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.fallback textarea { width: 100%; min-height: 150px; padding: 10px; border: 1px solid #b8c3d1; background: white; font-size: .84rem; resize: vertical; }
+.bottom { align-self: end; }

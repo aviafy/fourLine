@@ -11,6 +11,7 @@ const pageDates: Record<string, string> = {
   "/about": "2026-12-23",
   "/services": "2026-12-24",
   "/shop": "2026-12-11",
+  "/vacancies": "2026-12-24",
   "/contact": "2026-12-21",
   "/projects": "2026-12-23",
   "/projects/batumi-school-21": "2026-11-20",

@@ -77,7 +77,7 @@ export default async function ServicePage({ params }: Props) {
   const others = services.filter((entry) => entry.slug !== slug).slice(0, 3);
   return (
     <>
-      <PageIntro items={[{ href: "/services", label: "მომსახურება" }, { href, label: network?.title ?? service.shortTitle }]}
+      <PageIntro items={[{ href: "/services", label: "მომსახურება" }, { href, label: network?.title ?? content?.breadcrumb ?? service.shortTitle }]}
         label="მომსახურება" title={electrical?.title ?? network?.title ?? content?.seoTitle ?? service.title} description={electrical?.introduction ?? network?.introduction ?? service.introduction}
         image={service.image} visual={projectPhoto} />
       <section className="section-pad">

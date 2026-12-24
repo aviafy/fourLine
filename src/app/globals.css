@@ -268,6 +268,9 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .page-intro-grid > div, .intro-grid > div { min-width: 0; }
 .page-intro.has-photo .page-intro-grid { display: grid; grid-template-columns: 1fr .96fr; align-items: center; gap: clamp(22px, 5vw, 76px); }
 .page-intro.has-photo h1 { font-size: clamp(2.18rem, 3.95vw, 4rem); overflow-wrap: break-word; }
+/* Titles with a very long Georgian word: size by column width so the word is never split. */
+.page-intro-grid > .has-long-word { container-type: inline-size; }
+.page-intro.has-photo .has-long-word h1 { font-size: min(clamp(2.18rem, 3.95vw, 4rem), 7.6cqi); }
 .page-intro-grid .photo { aspect-ratio: 1.7; }
 .breadcrumbs { margin-bottom: clamp(32px, 4.1vw, 60px); color: var(--copy); }
 .breadcrumbs ol, .breadcrumbs li { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }

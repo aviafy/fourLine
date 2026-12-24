@@ -10,6 +10,7 @@ export const dynamic = "force-static";
 
 export function GET() {
   const url = (path: string) => new URL(path, siteUrl).href;
+  const apartmentPrices = serviceContent["apartment-wiring"]?.priceTable;
   const lines = [
     `# ${company.name}`,
     "",
@@ -26,6 +27,14 @@ export function GET() {
     "",
     ...services.map(({ slug, title, summary }) => `- [${serviceContent[slug]?.seoTitle ?? title}](${url(`/services/${slug}`)}): ${summary}`),
     "",
+    ...(apartmentPrices ? [
+      "## Apartment wiring prices",
+      "",
+      `Indicative starting prices in GEL (₾) for new-build "white frame" apartments in Tbilisi and Mtskheta. Labour only, materials are extra; the exact price is given after seeing the apartment. Details: ${url("/services/apartment-wiring")}`,
+      "",
+      ...apartmentPrices.rows.map(({ label, values }) => `- ${label}: ${values.map((value, index) => `${apartmentPrices.columns[index + 1]}: ${value}`).join("; ")}`),
+      "",
+    ] : []),
     ...(["en", "ru"] as const).flatMap((locale) => [
       `## ${dictionary(locale).site.common.services} (${locale === "en" ? "English" : "Russian"})`,
       "",

@@ -63,7 +63,7 @@ export function PageIntro({ items, label, title, description, image, visual }: {
       <div className="container">
         <Breadcrumbs items={items} />
         <div className="page-intro-grid">
-          <div>
+          <div className={title.split(/\s+/).some((word) => word.length > 17) ? "has-long-word" : undefined}>
             <Label>{label}</Label>
             <h1>{title}</h1>
             <p>{description}</p>

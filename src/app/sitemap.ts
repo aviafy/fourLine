@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { allowIndexing, hasPublicContact, siteUrl } from "@/data/company";
 import { articles } from "@/data/articles";
+import { lastModified } from "@/data/lastmod";
 import { publishedProjects } from "@/data/projects";
 import { services } from "@/data/services";
 import { translatedPaths, translationsUpdated } from "@/i18n";
@@ -14,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (publishedProjects.length) paths.push("/projects", ...publishedProjects.map(({ slug }) => `/projects/${slug}`));
   const translated = paths.filter((path) => translatedPaths.includes(path));
   return [
-    ...paths.map((path) => ({ url: new URL(path, siteUrl).href })),
+    ...paths.map((path) => ({ url: new URL(path, siteUrl).href, lastModified: lastModified(path) })),
     ...foreignLocales.flatMap((locale) => translated.map((path) => ({ url: new URL(localPath(locale, path), siteUrl).href, lastModified: translationsUpdated }))),
   ];
 }

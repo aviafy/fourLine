@@ -40,6 +40,8 @@
 .faqList details p { margin: 10px 0 0; line-height: 1.75; max-width: 72ch; }
 .faqList details p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
+/* Lets the price table scroll inside its box on phones instead of widening the page. */
+.longform :global(.detail-grid) > div { min-width: 0; }
 .tableWrap { overflow-x: auto; margin: 0 0 14px; }
 .priceTable { width: 100%; max-width: 680px; border-collapse: collapse; font-size: .95rem; }
 .priceTable th, .priceTable td { border-bottom: 1px solid var(--line); padding: 11px 12px; text-align: left; }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, EvCharger, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, EvCharger, MessageCircle, Phone, Plug } from "lucide-react";
 import { Founders } from "@/components/founders";
 import { Partners } from "@/components/partners";
 import { ProjectCard } from "@/components/projects";
@@ -70,6 +70,13 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="ev-band call-out-band" aria-labelledby="call-out-band-title">
+        <div className="container ev-band-inner">
+          <span className="ev-band-icon"><Plug size={30} strokeWidth={1.6} aria-hidden /></span>
+          <div><h2 id="call-out-band-title">ელექტრიკი გამოძახებით თბილისში</h2><p>როზეტი, ავტომატი, ჭაღის დაკიდება, დენის გათიშვა. 100 ₾-დან, ყოველდღე 9:00–24:00.</p></div>
+          <Link className="button" href="/services/electrician-call-out">ელექტრიკის გამოძახება <ArrowUpRight size={17} aria-hidden /></Link>
+        </div>
+      </section>
       <section className="ev-band" aria-labelledby="ev-band-title">
         <div className="container ev-band-inner">
           <span className="ev-band-icon"><EvCharger size={30} strokeWidth={1.6} aria-hidden /></span>

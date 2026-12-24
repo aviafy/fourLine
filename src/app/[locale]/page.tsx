@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, EvCharger, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, EvCharger, MessageCircle, Phone, Plug } from "lucide-react";
 import { LocalBanner, LocalFounders, LocalPartners, LocalProjectCard } from "@/components/localized";
 import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, Photo, TextLink } from "@/components/shared";
@@ -39,6 +39,13 @@ export default async function LocalHome({ params }: LocaleParams) {
         </div>
       </section>
       <section className="services-home" aria-label={common.services}><div className="container"><ServiceList entries={tiles} locale={locale} compact /></div></section>
+      <section className="ev-band call-out-band" aria-labelledby="call-out-band-title">
+        <div className="container ev-band-inner">
+          <span className="ev-band-icon"><Plug size={30} strokeWidth={1.6} aria-hidden /></span>
+          <div><h2 id="call-out-band-title">{home.callOut.heading}</h2><p>{home.callOut.text}</p></div>
+          <Link className="button" href={localPath(locale, "/services/electrician-call-out")}>{home.callOut.more} <ArrowUpRight size={17} aria-hidden /></Link>
+        </div>
+      </section>
       <section className="ev-band" aria-labelledby="ev-band-title">
         <div className="container ev-band-inner">
           <span className="ev-band-icon"><EvCharger size={30} strokeWidth={1.6} aria-hidden /></span>

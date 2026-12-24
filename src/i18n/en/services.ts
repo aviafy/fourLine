@@ -37,24 +37,25 @@ export const services: Record<string, ServiceText> = {
     description: "Electrician call-out in Tbilisi and Mtskheta from 100 ₾: sockets, switches, breakers, chandeliers, fuse boxes and power cuts. Every day 9:00–24:00. Call +995 544 557 444.",
     shortTitle: "Electrician call-out",
     summary: "An electrician for your apartment, house or office: sockets, breakers, chandeliers and tripping power.",
-    introduction: "We also come out for small electrical jobs: we replace sockets, switches and breakers, fit lights, connect appliances and find out why the power keeps tripping.",
+    introduction: "Call-outs from 100 ₾, every day 9:00–24:00. We also come out for small electrical jobs: we replace sockets, switches and breakers, fit lights, connect appliances and find out why the power keeps tripping.",
     scope: ["Replacing and adding sockets and switches", "Replacing breakers and residual current protection", "Hanging chandeliers and fitting lights", "Connecting household appliances", "Finding and repairing the cause of a power trip"],
     image: { src: "/images/work/apartment-panel.webp", alt: "Apartment distribution board with Schneider breakers and labelled circuits, work by VoltNet", position: "center 70%" },
     aside: { title: "What to send us before the visit", text: "Briefly describe the problem, send a photo of the board or the damaged spot on WhatsApp, and tell us the address. Then we know in advance which tools and materials to bring." },
     audience: ["Apartments and private houses", "Rental apartments", "Offices and shops", "Cafes and restaurants"],
     sections: [
+      { heading: "Call-out price", paragraphs: [
+        "An electrician call-out in Tbilisi costs from 100 ₾. We work every day from 9:00 to 24:00. Call or message us on WhatsApp: [+995 544 557 444](tel:+995544557444), [+995 544 558 444](tel:+995544558444).",
+        "The final price depends on the type of work, the number of points and the address. For simple jobs we give an estimate from a photo, and for hidden faults after checking on site. We start once you have agreed the price.",
+        "If you need a whole apartment wired, see the price table on the [apartment wiring](/services/apartment-wiring) page." ] },
       { heading: "Jobs we come out for", paragraphs: [
-        "We replace and add sockets and switches, fit lights, replace breakers and residual current devices, put distribution boards in order and connect appliances: electric hobs, water heaters, air conditioners.",
+        "We replace and add sockets and switches, fit lights, replace breakers and residual current devices, put distribution boards in order and connect appliances: water heaters, electric hobs, washing machines, air conditioners.",
         "If the power trips often, a socket gets hot or a light flickers, we find the cause and tell you what needs to be done." ] },
       { heading: "Hanging chandeliers and fitting lights", paragraphs: [
-        "We hang chandeliers and fit ceiling, wall and spot lights. We take down the old chandelier, check the wires and the fixing, and connect the new one.",
+        "We hang chandeliers and fit ceiling, wall and spot lights, including LED. We take down the old chandelier, check the wires and the fixing, and connect the new one.",
         "Before the visit, send us a photo of the chandelier and the ceiling, and tell us the ceiling height and the weight of the chandelier. A plasterboard ceiling or a heavy chandelier may need an extra fixing." ] },
       { heading: "What to do before the electrician arrives", paragraphs: [
         "If you smell burning, a socket sparks or a wall gives electric shocks, switch off the main breaker and do not touch the damaged spot. In case of fire or smoke, call 112.",
         "If a breaker trips, unplug the appliances on that circuit and try switching it on once. If it trips again, leave it off and call us. If the whole entrance has no power, the cause is probably in the grid and you should call the distribution company." ] },
-      { heading: "Call-out price", paragraphs: [
-        "An electrician call-out costs at least 100 ₾. The final price depends on the type of work, the number of points and the address. For simple jobs we give an estimate from a photo, and for hidden faults after checking on site. We start once you have agreed the price.",
-        "If you need a whole apartment wired, see the price table on the [apartment wiring](/services/apartment-wiring) page." ] },
       { heading: "Where and when we come", paragraphs: ["Call-outs run every day from 9:00 to 24:00, weekends included.", areaText] },
     ],
     faq: [
@@ -179,6 +180,9 @@ export const services: Record<string, ServiceText> = {
       { heading: "How much installation costs", paragraphs: [
         "Standard home installation costs from 250 ₾. That covers checking the site, up to 10 metres of cable from the board in surface trunking, the breaker and residual current protection, and installing and switching on the charger. Materials and the charger itself are not included.",
         "The final price depends on the charger model and power, the cable length, the wall material, single-phase or three-phase supply, whether the board needs upgrading and whether you or we buy the charger. For an exact price, send us photos of the board and the charger location, or call us." ] },
+      { heading: "How much it costs to charge an electric car", paragraphs: [
+        "At home, charging for 100 km of driving costs about 5–6 ₾, and filling a 60 kWh battery from empty costs 17–19 ₾. We used the 2026 Tbilisi tariff of 28.5 tetri per kWh, which applies when a household uses more than 301 kWh a month.",
+        "At public chargers in December 2026, 1 kWh mostly costs 0.55–1.00 ₾, so the same 60 kWh comes to about 33–60 ₾. Charging at home is usually 2–3 times cheaper." ] },
       { heading: "Why you need a home charger", paragraphs: [
         "The easiest way to charge an electric car is at home, overnight. Charging from an ordinary socket is slow, and under a long load the socket and wiring heat up. A wallbox on its own circuit with its own protection charges faster and more safely.",
         "On a single-phase supply a home charger usually runs at up to 7.4 kW, and on three-phase at 11 or 22 kW. Which one suits you depends on your car and the power available at the property." ] },

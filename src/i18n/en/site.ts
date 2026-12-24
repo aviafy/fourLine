@@ -32,6 +32,7 @@ export const site: SiteText = {
     headline: ["Electrical and", "low-voltage systems"], lead: "Installation for construction and renovation projects",
     hero: { src: "/images/projects/batumi-school-21/ceiling-installation.webp", alt: "Ceiling lighting and a ventilation duct during installation at Batumi Public School No. 21", caption: "Batumi School No. 21, the founders' earlier project" },
     tiles: { "electrical-installation": "Electrical wiring and installation", "fire-safety": "Fire alarm systems", "network-infrastructure": "Internet and computer network cabling", "cctv-installation": "CCTV and security systems" },
+    callOut: { heading: "Electrician call-out in Tbilisi", text: "Sockets, breakers, chandeliers and power cuts. From 100 ₾, every day 9:00–24:00.", more: "Call an electrician" },
     ev: { heading: "EV charger installation", text: "At home, in building parking and for business. All brands, Type 2 and GB/T. Installation from 250 ₾.", more: "Learn more" },
     intro: { heading: "Electrical systems for modern buildings", text: "We work with homeowners, developers and general contractors in Tbilisi. We take on large projects across Georgia.", link: "Meet VoltNet" },
     portfolio: { label: "Portfolio", heading: "Selected projects" },

@@ -55,6 +55,7 @@ export interface SiteText {
   home: {
     title: string; description: string; headline: [string, string]; lead: string; hero: ImageAsset;
     tiles: Record<string, string>;
+    callOut: { heading: string; text: string; more: string };
     ev: { heading: string; text: string; more: string };
     intro: { heading: string; text: string; link: string };
     portfolio: { label: string; heading: string };

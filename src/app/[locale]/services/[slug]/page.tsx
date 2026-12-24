@@ -4,7 +4,7 @@ import { LocalBanner, LocalIntro, LocalProjectCard } from "@/components/localize
 import { RichText, plainText } from "@/components/rich-text";
 import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, TextLink } from "@/components/shared";
-import { addressSchema, company, serviceAreaSchema, siteUrl } from "@/data/company";
+import { businessSchema, serviceAreaSchema } from "@/data/company";
 import { services } from "@/data/services";
 import { localPriceTable, localProjects, localServices, translationsUpdated } from "@/i18n";
 import { localPath } from "@/i18n/config";
@@ -95,7 +95,7 @@ export default async function LocalServicePage({ params }: Props) {
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.description,
         url: absoluteUrl(localPath(locale, path)), serviceType: service.shortTitle,
-        provider: { "@type": "Electrician", "@id": `${siteUrl.href}#business`, name: company.name, url: siteUrl.href, address: addressSchema },
+        provider: businessSchema,
         areaServed: serviceAreaSchema,
         ...(priceTable && { offers: { "@type": "AggregateOffer", priceCurrency: "GEL", lowPrice: priceTable.lowPrice } }),
       }} />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { addressSchema, allowIndexing, company, serviceAreaSchema, siteUrl } from "@/data/company";
+import { allowIndexing, businessSchema, company, siteUrl } from "@/data/company";
 import { services } from "@/data/services";
 import { SiteHeader } from "@/components/site-header";
 import { LocalFooter } from "@/components/localized";
@@ -71,19 +71,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         )}
         <JsonLd data={{
           "@context": "https://schema.org",
-          "@type": "Electrician",
-          "@id": `${siteUrl.href}#business`,
-          name: company.name,
+          ...businessSchema,
           description: company.description,
-          ...(company.legalName && { legalName: company.legalName }),
-          url: siteUrl.href,
-          logo: new URL("/images/voltnet-icon-512.png", siteUrl).href,
-          image: new URL("/images/engineering-hero.webp", siteUrl).href,
-          ...(company.phones.length && { telephone: company.phones[0].number }),
-          ...(company.email && { email: company.email }),
-          sameAs: [company.facebook],
-          address: addressSchema,
-          areaServed: serviceAreaSchema,
           knowsAbout: services.map(({ title }) => title),
           hasOfferCatalog: {
             "@type": "OfferCatalog", name: "მომსახურება",
@@ -91,7 +80,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               "@type": "Offer", itemOffered: { "@type": "Service", name: title, url: new URL(`/services/${slug}`, siteUrl).href },
             })),
           },
-          contactPoint: company.phones.map(({ number }) => ({ "@type": "ContactPoint", telephone: number, contactType: "customer service", areaServed: "GE" })),
         }} />
       </body>
     </HtmlRoot>

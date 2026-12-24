@@ -4,7 +4,7 @@ import { ArticleGrid, formatDate } from "@/components/article-card";
 import { RichText, plainText } from "@/components/rich-text";
 import { JsonLd, Label, PageIntro, ProposalBanner, TextLink } from "@/components/shared";
 import { articleBySlug, articles } from "@/data/articles";
-import { company, siteUrl } from "@/data/company";
+import { company, organizationSchema } from "@/data/company";
 import { serviceContent } from "@/data/service-content";
 import { serviceBySlug } from "@/data/services";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
@@ -78,8 +78,8 @@ export default async function ArticlePage({ params }: Props) {
         url: absoluteUrl(href), mainEntityOfPage: absoluteUrl(href), inLanguage: "ka",
         datePublished: article.datePublished, dateModified: article.dateModified ?? article.datePublished,
         image: absoluteUrl(article.image.src),
-        author: { "@type": "Organization", "@id": `${siteUrl.href}#business`, name: company.name, url: siteUrl.href },
-        publisher: { "@type": "Organization", name: company.name, url: siteUrl.href, logo: { "@type": "ImageObject", url: absoluteUrl(company.logoPath) } },
+        author: { "@type": "Organization", ...organizationSchema },
+        publisher: { "@type": "Organization", ...organizationSchema },
         about: linkedServices.map((service) => ({ "@type": "Service", name: service.title, url: absoluteUrl(`/services/${service.slug}`) })),
         articleBody: article.sections.map((section) => [section.heading, ...section.paragraphs, ...(section.list ?? [])].map(plainText).join("\n")).join("\n\n"),
       }} />

@@ -20,4 +20,5 @@ export const imagery = {
   apartmentPanel: { src: "/images/work/apartment-panel.webp", alt: "ბინის ელექტროფარი Schneider-ის ავტომატებით და მარკირებული ხაზებით, VoltNet-ის ნამუშევარი", position: "center 70%" },
   apartmentCeiling: { src: "/images/work/apartment-ceiling-wiring.webp", alt: "ახალ ბინაში ჭერზე გაყვანილი კაბელები გოფრირებულ მილებში და განშტოების კოლოფები, VoltNet-ის ნამუშევარი", position: "center 35%" },
   network: { src: "/images/network.webp", alt: "სტრუქტურირებული კაბელები ქსელის კარადაში", illustrative: true },
+  vacancies: { src: "/images/vacancies-hero.webp", alt: "გამოცდილი ელექტრიკოსი ახალგაზრდა სტაჟიორს ელექტროფარის ავტომატებს უხსნის", illustrative: true },
 } satisfies Record<string, ImageAsset>;

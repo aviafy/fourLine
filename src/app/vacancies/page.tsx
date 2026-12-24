@@ -1,5 +1,5 @@
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
-import { Label, PageIntro, TextLink } from "@/components/shared";
+import { Breadcrumbs, Label, Photo, TextLink } from "@/components/shared";
 import { company } from "@/data/company";
 import { imagery } from "@/data/images";
 import { vacancies, vacancyCandidates, vacancyOffer, vacancyPage, vacancyWork } from "@/data/vacancies";
@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   title: vacancyPage.seoTitle,
   description: vacancyPage.seoDescription,
   path: vacancyPage.path,
-  image: imagery.apartmentPanel,
+  image: imagery.vacancies,
 });
 
 function PointList({ items }: { items: string[] }) {
@@ -20,8 +20,17 @@ function PointList({ items }: { items: string[] }) {
 export default function VacanciesPage() {
   return (
     <>
-      <PageIntro items={[{ href: vacancyPage.path, label: vacancyPage.label }]} label={vacancyPage.label}
-        title={vacancyPage.title} description={vacancyPage.introduction} image={imagery.apartmentPanel} />
+      <section className={`page-intro ${styles.hero}`}>
+        <Photo image={imagery.vacancies} className={styles.heroPhoto} sizes="(max-width: 1000px) 100vw, 75vw" preload />
+        <div className="container">
+          <Breadcrumbs items={[{ href: vacancyPage.path, label: vacancyPage.label }]} />
+          <div className={styles.heroText}>
+            <Label>{vacancyPage.label}</Label>
+            <h1>{vacancyPage.title}</h1>
+            <p>{vacancyPage.introduction}</p>
+          </div>
+        </div>
+      </section>
       <section className="section-pad listing-section" aria-labelledby="positions-title">
         <div className="container">
           <div className="section-head">

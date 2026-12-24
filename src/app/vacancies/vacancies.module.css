@@ -1,3 +1,15 @@
+/* The photo sits on the right and its empty wall fades into the background behind the text. */
+.hero { position: relative; isolation: isolate; overflow: hidden; background: #f4ece1; }
+.hero .heroPhoto { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 75%; background: none; }
+.heroPhoto img { object-position: right 30%; mask-image: linear-gradient(90deg, transparent, #000 30%); }
+.heroText { width: min(43%, 600px); min-height: clamp(330px, 31vw, 470px); }
+.heroText h1 { font-size: clamp(2.05rem, 3.6vw, 3.6rem); }
+@media (max-width: 1000px) {
+  .hero { display: flex; flex-direction: column; padding-bottom: 0; }
+  .heroText { width: auto; min-height: 0; }
+  .hero .heroPhoto { position: relative; inset: auto; order: 1; width: 100%; aspect-ratio: 1.7; margin-top: 26px; }
+  .heroPhoto img { object-position: 80% center; mask-image: linear-gradient(180deg, transparent, #000 14%); }
+}
 .lead { margin-bottom: 22px; font-size: 1.05rem; }
 .positions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .positions > li { padding: clamp(20px, 2.2vw, 32px); border: 1px solid var(--line); border-radius: 10px; }

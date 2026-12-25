@@ -9,7 +9,7 @@ import { serviceContent } from "./service-content";
 const pageDates: Record<string, string> = {
   "/": "2026-12-24",
   "/about": "2026-12-23",
-  "/services": "2026-12-24",
+  "/services": "2026-12-25",
   "/shop": "2026-12-11",
   "/vacancies": "2026-12-24",
   "/contact": "2026-12-21",

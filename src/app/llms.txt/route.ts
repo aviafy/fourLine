@@ -2,7 +2,7 @@ import { articles } from "@/data/articles";
 import { company, siteUrl } from "@/data/company";
 import { publishedProjects } from "@/data/projects";
 import { serviceContent } from "@/data/service-content";
-import { dictionary, localServices } from "@/i18n";
+import { dictionary, localPriceTable, localServices } from "@/i18n";
 import { localPath } from "@/i18n/config";
 import { services } from "@/data/services";
 
@@ -19,9 +19,10 @@ export function GET() {
     `- Location: Tbilisi, Georgia. Service area: ${company.serviceArea}.`,
     `- Phone: ${company.phones.map(({ label }) => label).join(", ")}`,
     ...(company.email ? [`- Email: ${company.email}`] : []),
+    `- Electrician call-out: from 100 ₾, every day 9:00–24:00 (sockets, breakers, chandelier replacement, power cuts): ${url("/services/electrician-call-out")}`,
     `- Languages of the website: Georgian (full site), English (${url("/en")}) and Russian (${url("/ru")}).`,
     "- Clients: developers, general contractors, offices, shops, residential buildings and private homes.",
-    `- EV charging: ${company.name} installs electric vehicle chargers (wallbox, Type 2 and GB/T) in private homes, apartment-building parking garages and businesses in Tbilisi and Mtskheta (team based in Dighomi, Tbilisi): ${url("/services/ev-charger-installation")}`,
+    `- EV charging: ${company.name} installs electric vehicle chargers (wallbox, Type 2 and GB/T) in private homes, apartment-building parking garages and businesses in Tbilisi and Mtskheta (team based in Dighomi, Tbilisi). Standard home installation from 250 ₾, charger and materials extra: ${url("/services/ev-charger-installation")}`,
     "",
     "## Services",
     "",
@@ -35,12 +36,23 @@ export function GET() {
       ...apartmentPrices.rows.map(({ label, values }) => `- ${label}: ${values.map((value, index) => `${apartmentPrices.columns[index + 1]}: ${value}`).join("; ")}`),
       "",
     ] : []),
-    ...(["en", "ru"] as const).flatMap((locale) => [
-      `## ${dictionary(locale).site.common.services} (${locale === "en" ? "English" : "Russian"})`,
-      "",
-      ...localServices(locale).map(({ slug, title, summary }) => `- [${title}](${url(localPath(locale, `/services/${slug}`))}): ${summary}`),
-      "",
-    ]),
+    ...(["en", "ru"] as const).flatMap((locale) => {
+      const prices = localPriceTable(locale, "apartment-wiring");
+      return [
+        `## ${dictionary(locale).site.common.services} (${locale === "en" ? "English" : "Russian"})`,
+        "",
+        ...localServices(locale).map(({ slug, title, summary }) => `- [${title}](${url(localPath(locale, `/services/${slug}`))}): ${summary}`),
+        "",
+        ...(prices ? [
+          `### ${prices.heading}`,
+          "",
+          `${prices.note} ${url(localPath(locale, "/services/apartment-wiring"))}`,
+          "",
+          ...prices.rows.map(({ label, values }) => `- ${label}: ${values.map((value, index) => `${prices.columns[index + 1]}: ${value}`).join("; ")}`),
+          "",
+        ] : []),
+      ];
+    }),
     "## Articles (Georgian)",
     "",
     ...articles.map(({ slug, title, description }) => `- [${title}](${url(`/blog/${slug}`)}): ${description}`),

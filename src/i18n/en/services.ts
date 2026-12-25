@@ -36,9 +36,9 @@ export const services: Record<string, ServiceText> = {
     title: "Electrician call-out in Tbilisi",
     description: "Electrician call-out in Tbilisi and Mtskheta from 100 ₾: sockets, switches, breakers, chandeliers, fuse boxes and power cuts. Every day 9:00–24:00. Call +995 544 557 444.",
     shortTitle: "Electrician call-out",
-    summary: "An electrician for your apartment, house or office: sockets, breakers, chandeliers and tripping power.",
+    summary: "An electrician for your apartment, house or office: sockets, breakers, chandelier replacement and power cuts. From 100 ₾, every day 9:00–24:00.",
     introduction: "Call-outs from 100 ₾, every day 9:00–24:00. We also come out for small electrical jobs: we replace sockets, switches and breakers, fit lights, connect appliances and find out why the power keeps tripping.",
-    scope: ["Replacing and adding sockets and switches", "Replacing breakers and residual current protection", "Hanging chandeliers and fitting lights", "Connecting household appliances", "Finding and repairing the cause of a power trip"],
+    scope: ["Replacing and adding sockets and switches", "Replacing breakers and residual current protection", "Replacing and hanging chandeliers, fitting lights", "Connecting household appliances", "Finding and repairing the cause of a power trip"],
     image: { src: "/images/work/apartment-panel.webp", alt: "Apartment distribution board with Schneider breakers and labelled circuits, work by VoltNet", position: "center 70%" },
     aside: { title: "What to send us before the visit", text: "Briefly describe the problem, send a photo of the board or the damaged spot on WhatsApp, and tell us the address. Then we know in advance which tools and materials to bring." },
     audience: ["Apartments and private houses", "Rental apartments", "Offices and shops", "Cafes and restaurants"],
@@ -50,9 +50,10 @@ export const services: Record<string, ServiceText> = {
       { heading: "Jobs we come out for", paragraphs: [
         "We replace and add sockets and switches, fit lights, replace breakers and residual current devices, put distribution boards in order and connect appliances: water heaters, electric hobs, washing machines, air conditioners.",
         "If the power trips often, a socket gets hot or a light flickers, we find the cause and tell you what needs to be done." ] },
-      { heading: "Hanging chandeliers and fitting lights", paragraphs: [
-        "We hang chandeliers and fit ceiling, wall and spot lights, including LED. We take down the old chandelier, check the wires and the fixing, and connect the new one.",
-        "Before the visit, send us a photo of the chandelier and the ceiling, and tell us the ceiling height and the weight of the chandelier. A plasterboard ceiling or a heavy chandelier may need an extra fixing." ] },
+      { heading: "Chandelier replacement and installation", paragraphs: [
+        "Replacing a chandelier in Tbilisi costs from 100 ₾. An electrician comes every day from 9:00 to 24:00. Call or message us on WhatsApp: [+995 544 557 444](tel:+995544557444), [+995 544 558 444](tel:+995544558444).",
+        "We take down the old chandelier, check the wires and the fixing, then hang and connect the new one. We also fit ceiling, wall and spot lights, including LED.",
+        "Before the visit, send us a photo of the chandelier and the ceiling, and tell us the ceiling height and the weight of the chandelier. If you have a stretch or plasterboard ceiling, tell us in advance. A heavy chandelier may need an extra fixing." ] },
       { heading: "What to do before the electrician arrives", paragraphs: [
         "If you smell burning, a socket sparks or a wall gives electric shocks, switch off the main breaker and do not touch the damaged spot. In case of fire or smoke, call 112.",
         "If a breaker trips, unplug the appliances on that circuit and try switching it on once. If it trips again, leave it off and call us. If the whole entrance has no power, the cause is probably in the grid and you should call the distribution company." ] },
@@ -61,7 +62,7 @@ export const services: Record<string, ServiceText> = {
     faq: [
       { question: "Will you come to replace just one socket?", answer: "Yes. We come out for small jobs too, and the minimum price is 100 ₾. If you have several small jobs, it is better to do them in one visit." },
       { question: "How much does an electrician call-out cost?", answer: "At least 100 ₾. For bigger jobs we give the price from a photo or after checking on site, and we start only once you have agreed it." },
-      { question: "How much does it cost to hang a chandelier?", answer: "The minimum price is 100 ₾. The final price depends on the weight of the chandelier and the type and height of the ceiling. Send us a photo and we will give you an estimate." },
+      { question: "How much does it cost to replace or hang a chandelier?", answer: "The minimum price is 100 ₾. The final price depends on the weight of the chandelier and the type and height of the ceiling. Send us a photo and we will give you an estimate." },
       { question: "What hours do you work?", answer: "Every day from 9:00 to 24:00, weekends included." },
       { question: "Why does my breaker keep tripping?", answer: "The most common causes are an overloaded circuit, a faulty appliance, a short circuit or a worn-out breaker. Fitting a bigger breaker is not a solution: the cable can overheat." },
       { question: "My socket gets hot. Is it dangerous?", answer: "Yes. It is often a sign of a loose contact or overload. Unplug the appliance, stop using that socket and call an electrician." },

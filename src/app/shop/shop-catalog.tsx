@@ -5,8 +5,10 @@ import {
   Camera, Cable, Flame, House, LayoutGrid, MessageCircle, Network, Phone, Search, ShieldCheck, Speaker, X, Zap,
 } from "lucide-react";
 import { useRef, useState } from "react";
+import { ContactBar } from "@/components/contact-bar";
 import { whatsappUrl } from "@/data/company";
 import { shopCategories, type ShopCategory, type ShopProduct } from "@/data/shop";
+import { searchProducts } from "./search";
 import styles from "./shop.module.css";
 
 const categoryIcons = {
@@ -20,24 +22,16 @@ const categoryIcons = {
   audiovisual: Speaker,
 };
 
-function normalizeSearch(text: string) {
-  return text.toLocaleLowerCase("ka").replace(/[‐‑–—]/gu, "-");
+function priceMessage(product: ShopProduct) {
+  return `გამარჯობა! მაინტერესებს ფასი: ${product.name} (${product.model})`;
 }
 
 export function ShopCatalog({ products, phone }: { products: ShopProduct[]; phone?: { label: string; number: string } }) {
   const [category, setCategory] = useState<ShopCategory | "all">("all");
   const [search, setSearch] = useState("");
   const searchInput = useRef<HTMLInputElement>(null);
-  const words = normalizeSearch(search).trim().split(/\s+/u).filter(Boolean);
-  const filtered = products.filter((product) => {
-    if (category !== "all" && product.category !== category) return false;
-
-    const text = normalizeSearch([
-      product.name, product.model, product.description, shopCategories[product.category].label,
-      ...product.specs,
-    ].join(" "));
-    return words.every((word) => text.includes(word));
-  });
+  const filtered = searchProducts(products, category, search);
+  const singleProduct = filtered.length === 1 ? filtered[0] : undefined;
 
   function clearSearch() {
     setSearch("");
@@ -127,7 +121,7 @@ export function ShopCatalog({ products, phone }: { products: ShopProduct[]; phon
                       {phone && (
                         <div className={styles.productActions}>
                           <a className={styles.productWhatsapp} target="_blank" rel="noopener"
-                            href={whatsappUrl(phone.number, `გამარჯობა! მაინტერესებს ფასი: ${product.name} (${product.model})`)}>
+                            href={whatsappUrl(phone.number, priceMessage(product))}>
                             <MessageCircle size={16} aria-hidden />ფასის გაგება
                           </a>
                           <a className={styles.productCall} href={`tel:${phone.number}`} aria-label={`დარეკვა: ${phone.label}`}>
@@ -149,6 +143,12 @@ export function ShopCatalog({ products, phone }: { products: ShopProduct[]; phon
           )}
         </div>
       </div>
+      <ContactBar
+        locale="ka"
+        number={phone?.number}
+        message={singleProduct && priceMessage(singleProduct)}
+        label={singleProduct ? "ფასი WhatsApp-ზე" : "WhatsApp"}
+      />
     </section>
   );
 }

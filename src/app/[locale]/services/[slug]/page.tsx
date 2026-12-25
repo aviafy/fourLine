@@ -2,7 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { LocalBanner, LocalIntro, LocalProjectCard } from "@/components/localized";
 import { RichText, plainText } from "@/components/rich-text";
-import { PriceTable, ProjectPhoto, ServiceOffer } from "@/components/service-offer";
+import { PriceTable, ProjectPhoto, ServiceContactBar, ServiceOffer } from "@/components/service-offer";
 import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, TextLink } from "@/components/shared";
 import { businessSchema, serviceAreaSchema } from "@/data/company";
@@ -89,6 +89,7 @@ export default async function LocalServicePage({ params }: Props) {
         <ServiceList entries={others} locale={locale} />
       </div></section>
       <LocalBanner locale={locale} />
+      <ServiceContactBar locale={locale} shortTitle={service.shortTitle} />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.description,
         url: absoluteUrl(localPath(locale, path)), serviceType: service.shortTitle,

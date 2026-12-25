@@ -1,5 +1,5 @@
-import { MessageCircle } from "lucide-react";
-import { company, whatsappUrl } from "@/data/company";
+import { CallbackForm } from "./callback-form";
+import { company } from "@/data/company";
 import { services } from "@/data/services";
 import { localServices } from "@/i18n";
 import type { Locale } from "@/i18n/config";
@@ -37,19 +37,8 @@ export function WhatsAppCallback({ locale }: { locale: Locale }) {
       <Label>{text.label}</Label>
       <h2>{text.title}</h2>
       <p>{text.hint}</p>
-      <form action={whatsappUrl(phone.number)} method="get" target="_blank" rel="noopener">
-        <div className="form-field">
-          <label htmlFor="callback-service">{text.service}</label>
-          <select name="text" id="callback-service">
-            {[text.other, ...options.map(({ shortTitle }) => shortTitle)].map((title) => (
-              <option key={title} value={`${text.message} ${title}.`}>{title}</option>
-            ))}
-          </select>
-        </div>
-        <button type="submit" className="button button-accent mt-5">
-          <MessageCircle size={17} aria-hidden />{text.button}
-        </button>
-      </form>
+      <CallbackForm locale={locale} number={phone.number} text={text}
+        titles={[text.other, ...options.map(({ shortTitle }) => shortTitle)]} />
     </div>
   );
 }

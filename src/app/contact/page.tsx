@@ -1,4 +1,5 @@
 import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ContactBar } from "@/components/contact-bar";
 import { ProposalForm } from "@/components/proposal-form";
 import { Label, TextLink, PageIntro } from "@/components/shared";
 import { WhatsAppCallback } from "@/components/whatsapp-callback";
@@ -43,6 +44,7 @@ export default function ContactPage() {
               <Label>უკუკავშირი</Label><h2>დაგირეკავთ ჩვენ</h2>
               <p>დაგვიტოვეთ სახელი, ნომერი და მოკლედ რა სამუშაო გჭირდებათ.</p>
               <ProposalForm />
+            <ContactBar locale="ka" number={company.phones[0]?.number} />
             </div>
           ) : <WhatsAppCallback locale="ka" />}
         </div>

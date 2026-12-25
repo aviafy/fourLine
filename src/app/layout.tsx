@@ -10,7 +10,7 @@ import { ui } from "@/i18n/config";
 import { JsonLd, SiteFooter } from "@/components/shared";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
-import { ContactBar } from "@/components/contact-bar";
+import { DefaultContactBar } from "@/components/contact-bar";
 import { ContactTracking } from "@/components/contact-tracking";
 import "./globals.css";
 
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader name={company.name} logoPath={company.logoPath} phone={company.phones[0]} translatedPaths={translatedPaths} />
         <main id="main">{children}</main>
         <LocaleSwitch ka={<SiteFooter />} en={<LocalFooter locale="en" />} ru={<LocalFooter locale="ru" />} />
-        <LocaleSwitch ka={<ContactBar locale="ka" />} en={<ContactBar locale="en" />} ru={<ContactBar locale="ru" />} />
+        <DefaultContactBar number={company.phones[0]?.number} />
         <Analytics />
         {gaId && (
           <>

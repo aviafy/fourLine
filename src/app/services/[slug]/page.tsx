@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArticleGrid } from "@/components/article-card";
 import { ProjectCard } from "@/components/projects";
 import { RichText, plainText } from "@/components/rich-text";
-import { PriceTable, ProjectPhoto, ServiceOffer } from "@/components/service-offer";
+import { PriceTable, ProjectPhoto, ServiceContactBar, ServiceOffer } from "@/components/service-offer";
 import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, PageIntro, ProposalBanner, TextLink } from "@/components/shared";
 import { articlesForService } from "@/data/articles";
@@ -145,6 +145,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
       <ProposalBanner />
+      <ServiceContactBar locale="ka" shortTitle={service.shortTitle} />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "Service", name: network?.title ?? service.title, description: network?.description ?? service.summary,
         url: absoluteUrl(href), serviceType: service.title,

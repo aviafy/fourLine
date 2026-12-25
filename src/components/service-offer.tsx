@@ -5,6 +5,7 @@ import { serviceContent, type ServiceContent } from "@/data/service-content";
 import { dictionary } from "@/i18n";
 import { localPath, type Locale } from "@/i18n/config";
 import type { ImageAsset } from "@/data/images";
+import { ContactBar } from "./contact-bar";
 import { Photo } from "./shared";
 import styles from "@/app/services/[slug]/service.module.css";
 
@@ -45,6 +46,14 @@ export function ProjectPhoto({ locale, image, project }: {
 
 type Prices = NonNullable<ServiceContent["priceTable"]>;
 
+function serviceMessage(locale: Locale, shortTitle: string) {
+  return `${copy[locale].message} ${shortTitle}.`;
+}
+
+export function ServiceContactBar({ locale, shortTitle }: { locale: Locale; shortTitle: string }) {
+  return <ContactBar locale={locale} number={company.phones[0]?.number} message={serviceMessage(locale, shortTitle)} />;
+}
+
 export function ServiceOffer({ locale, service, introduction, prices }: {
   locale: Locale;
   service: { slug: string; shortTitle: string };
@@ -67,7 +76,7 @@ export function ServiceOffer({ locale, service, introduction, prices }: {
       <p>{introduction}</p>
       {phone && <div className={styles.actions}>
         <a className="button button-accent" href={`tel:${phone.number}`}><Phone size={16} aria-hidden />{phone.label}</a>
-        <a className="button button-outline" href={whatsappUrl(phone.number, `${text.message} ${shortTitle}.`)} target="_blank" rel="noopener">
+        <a className="button button-outline" href={whatsappUrl(phone.number, serviceMessage(locale, shortTitle))} target="_blank" rel="noopener">
           <MessageCircle size={17} aria-hidden />WhatsApp
         </a>
       </div>}

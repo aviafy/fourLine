@@ -34,6 +34,27 @@ export const projectOrigins: Record<ProjectOrigin, { label: string; description:
 
 export const projects: Project[] = [
   {
+    slug: "ev-charger-vashlijvari",
+    name: "ელექტრომობილის დამტენი ვაშლიჯვარში",
+    origin: "voltnet",
+    status: "published",
+    featured: true,
+    location: "თბილისი, ვაშლიჯვარი",
+    overview: "ვაშლიჯვარში ელექტრომობილის ძველი დამტენი მანქანას კარგად ვერ ტენიდა და ხურდებოდა, ამიტომ უკეთესი ხარისხის სამფაზა დამტენით, EVDANCE-ით შევცვალეთ. ლითონის კარადა ადგილზე უკვე იდგა და ახალი დამტენი მასში მოვათავსეთ. ეკრანზე ჩანს 32 ამპერი და სამივე ფაზის ძაბვა.",
+    services: ["ev-charger-installation"],
+    scope: [
+      "არსებული დამტენის შეცვლა ახლით.",
+      "ახალი დამტენის დაყენება არსებულ ლითონის კარადაში.",
+      "ახალი დამტენის ჩართვა.",
+    ],
+    systems: ["ელექტრომობილის დამტენი EVDANCE, 32 ა, სამფაზა"],
+    cover: { src: "/images/projects/ev-charger-vashlijvari/cover.webp", alt: "EVDANCE-ის ელექტრომობილის დამტენი ღია ლითონის კარადაში, მწვანე ღობესთან, ვაშლიჯვარი", position: "center bottom" },
+    gallery: [
+      { src: "/images/projects/ev-charger-vashlijvari/charger.webp", alt: "EVDANCE-ის დამტენი ახლოდან: ეკრანზე 32 ამპერი და სამი ფაზის ძაბვა, გვერდით წითელი სამრეწველო როზეტი", position: "center 22%" },
+      { src: "/images/projects/ev-charger-vashlijvari/cabinet.webp", alt: "ლითონის კარადა ელექტრომობილის დამტენით და სამფაზა როზეტით", position: "center bottom" },
+    ],
+  },
+  {
     slug: "batumi-school-21",
     name: "ბათუმის №21 საჯარო სკოლა",
     origin: "founders",
@@ -96,26 +117,6 @@ export const projects: Project[] = [
       { src: "/images/projects/tbilisi-school-218/wall-mounted-panels.webp", alt: "კედელზე დამაგრებული ფარები და მათთან მიყვანილი საკაბელო მილები" },
       { src: "/images/projects/tbilisi-school-218/distribution-panel.webp", alt: "ღია ელექტროგამანაწილებელი ფარი ავტომატური ამომრთველებით" },
       { src: "/images/projects/tbilisi-school-218/breaker-connections.webp", alt: "ავტომატურ ამომრთველთან შეერთებული კაბელები ახლო ხედით" },
-    ],
-  },
-  {
-    slug: "ev-charger-vashlijvari",
-    name: "ელექტრომობილის დამტენი ვაშლიჯვარში",
-    origin: "voltnet",
-    status: "published",
-    location: "თბილისი, ვაშლიჯვარი",
-    overview: "ვაშლიჯვარში ელექტრომობილის ძველი დამტენი მანქანას კარგად ვერ ტენიდა და ხურდებოდა, ამიტომ უკეთესი ხარისხის სამფაზა დამტენით, EVDANCE-ით შევცვალეთ. ლითონის კარადა ადგილზე უკვე იდგა და ახალი დამტენი მასში მოვათავსეთ. ეკრანზე ჩანს 32 ამპერი და სამივე ფაზის ძაბვა.",
-    services: ["ev-charger-installation"],
-    scope: [
-      "არსებული დამტენის შეცვლა ახლით.",
-      "ახალი დამტენის დაყენება არსებულ ლითონის კარადაში.",
-      "ახალი დამტენის ჩართვა.",
-    ],
-    systems: ["ელექტრომობილის დამტენი EVDANCE, 32 ა, სამფაზა"],
-    cover: { src: "/images/projects/ev-charger-vashlijvari/cover.webp", alt: "EVDANCE-ის ელექტრომობილის დამტენი ღია ლითონის კარადაში, მწვანე ღობესთან, ვაშლიჯვარი", position: "center bottom" },
-    gallery: [
-      { src: "/images/projects/ev-charger-vashlijvari/charger.webp", alt: "EVDANCE-ის დამტენი ახლოდან: ეკრანზე 32 ამპერი და სამი ფაზის ძაბვა, გვერდით წითელი სამრეწველო როზეტი", position: "center 22%" },
-      { src: "/images/projects/ev-charger-vashlijvari/cabinet.webp", alt: "ლითონის კარადა ელექტრომობილის დამტენით და სამფაზა როზეტით", position: "center bottom" },
     ],
   },
   // TODO: Replace reserved entries with documented projects. Approve publication after verifying attribution and assets.

@@ -1,6 +1,7 @@
 import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ProposalForm } from "@/components/proposal-form";
-import { Label, PageIntro } from "@/components/shared";
+import { Label, TextLink, PageIntro } from "@/components/shared";
+import { WhatsAppCallback } from "@/components/whatsapp-callback";
 import { company, hasPublicContact, whatsappUrl } from "@/data/company";
 import { proposalDeliveryReady } from "@/lib/proposal-delivery";
 import { pageMetadata } from "@/lib/seo";
@@ -35,14 +36,15 @@ export default function ContactPage() {
               <a href={company.facebook} target="_blank" rel="noopener"><ExternalLink size={19} aria-hidden /><span>Facebook</span></a>
               {!hasPublicContact && <p className="contact-pending">ტელეფონი და ელფოსტა დაემატება.</p>}
             </address>
+            <TextLink href="#callback">უკუზარის მოთხოვნა</TextLink>
           </div>
-          {proposalDeliveryReady() && (
+          {proposalDeliveryReady() ? (
             <div className="contact-form-block" id="callback">
               <Label>უკუკავშირი</Label><h2>დაგირეკავთ ჩვენ</h2>
               <p>დაგვიტოვეთ სახელი, ნომერი და მოკლედ რა სამუშაო გჭირდებათ.</p>
               <ProposalForm />
             </div>
-          )}
+          ) : <WhatsAppCallback locale="ka" />}
         </div>
       </section>
     </>

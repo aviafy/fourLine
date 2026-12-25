@@ -1,7 +1,10 @@
+import { callOutContacts } from "@/data/company";
 import type { ServiceText } from "../types";
 
 const areaText = "We work in every district of Tbilisi: Vake, Saburtalo, Mtatsminda, Krtsanisi, Isani, Samgori, Didube, Chughureti, Nadzaladevi, Gldani, Tskneti and Okrokana, and also in and around Mtskheta: Zahesi, Tserovani, Saguramo and Natakhtari. Our team is based in Dighomi, so we get to Dighomi Massive, Dighomi 1–9, New Dighomi and Dighomi Chala the fastest.";
 const founderWork = "The founders' earlier work, done before VoltNet was formed";
+
+const contacts = callOutContacts("Hello! I need an electrician.");
 
 export const services: Record<string, ServiceText> = {
   "electrical-installation": {
@@ -37,21 +40,21 @@ export const services: Record<string, ServiceText> = {
     description: "Electrician call-out in Tbilisi and Mtskheta from 100 ₾: sockets, switches, breakers, chandeliers, fuse boxes and power cuts. Every day 9:00–24:00. Call +995 544 557 444.",
     shortTitle: "Electrician call-out",
     summary: "An electrician for your apartment, house or office: sockets, breakers, chandelier replacement and power cuts. From 100 ₾, every day 9:00–24:00.",
-    introduction: "Call-outs from 100 ₾, every day 9:00–24:00. We also come out for small electrical jobs: we replace sockets, switches and breakers, fit lights, connect appliances and find out why the power keeps tripping.",
+    introduction: "We replace sockets and breakers, install lights and find out why the power keeps tripping.",
     scope: ["Replacing and adding sockets and switches", "Replacing breakers and residual current protection", "Replacing and hanging chandeliers, fitting lights", "Connecting household appliances", "Finding and repairing the cause of a power trip"],
     image: { src: "/images/work/apartment-panel.webp", alt: "Apartment distribution board with Schneider breakers and labelled circuits, work by VoltNet", position: "center 70%" },
     aside: { title: "What to send us before the visit", text: "Briefly describe the problem, send a photo of the board or the damaged spot on WhatsApp, and tell us the address. Then we know in advance which tools and materials to bring." },
     audience: ["Apartments and private houses", "Rental apartments", "Offices and shops", "Cafes and restaurants"],
     sections: [
-      { heading: "Call-out price", paragraphs: [
-        "An electrician call-out in Tbilisi costs from 100 ₾. We work every day from 9:00 to 24:00. Call or message us on WhatsApp: [+995 544 557 444](tel:+995544557444), [+995 544 558 444](tel:+995544558444).",
+      { id: "pricing", heading: "Call-out price", paragraphs: [
+        `An electrician call-out in Tbilisi costs from 100 ₾. We work every day from 9:00 to 24:00. Call or message us: ${contacts}.`,
         "The final price depends on the type of work, the number of points and the address. For simple jobs we give an estimate from a photo, and for hidden faults after checking on site. We start once you have agreed the price.",
         "If you need a whole apartment wired, see the price table on the [apartment wiring](/services/apartment-wiring) page." ] },
       { heading: "Jobs we come out for", paragraphs: [
         "We replace and add sockets and switches, fit lights, replace breakers and residual current devices, put distribution boards in order and connect appliances: water heaters, electric hobs, washing machines, air conditioners.",
         "If the power trips often, a socket gets hot or a light flickers, we find the cause and tell you what needs to be done." ] },
       { heading: "Chandelier replacement and installation", paragraphs: [
-        "Replacing a chandelier in Tbilisi costs from 100 ₾. An electrician comes every day from 9:00 to 24:00. Call or message us on WhatsApp: [+995 544 557 444](tel:+995544557444), [+995 544 558 444](tel:+995544558444).",
+        `Replacing a chandelier in Tbilisi costs from 100 ₾. An electrician comes every day from 9:00 to 24:00. Call or message us: ${contacts}.`,
         "We take down the old chandelier, check the wires and the fixing, then hang and connect the new one. We also fit ceiling, wall and spot lights, including LED.",
         "Before the visit, send us a photo of the chandelier and the ceiling, and tell us the ceiling height and the weight of the chandelier. If you have a stretch or plasterboard ceiling, tell us in advance. A heavy chandelier may need an extra fixing." ] },
       { heading: "What to do before the electrician arrives", paragraphs: [
@@ -141,7 +144,7 @@ export const services: Record<string, ServiceText> = {
     description: "Security camera installation in Tbilisi for homes, offices, shops and buildings: camera selection, cabling, recorder and viewing on your phone. 4 cameras from 350 ₾.",
     shortTitle: "CCTV cameras",
     summary: "Choosing and installing security cameras, with viewing on your phone.",
-    introduction: "We install security cameras in houses, offices, shops and residential buildings. We choose the camera positions, run the cables, install the recorder and set up viewing on your phone.",
+    introduction: "We plan camera positions, run cables and set up recording and viewing on your phone.",
     scope: ["Planning camera positions on site", "Installing IP cameras and a recorder (NVR)", "Network cabling and PoE power", "Setting up recording and remote viewing"],
     image: { src: "/images/projects/tbilisi-school-218/equipment-cabinet.webp", alt: "Open cabinet with installed equipment and cables at Tbilisi Public School No. 218", caption: founderWork },
     priceTable: {
@@ -172,13 +175,13 @@ export const services: Record<string, ServiceText> = {
     description: "EV charger (wallbox) installation in Tbilisi and Mtskheta from 250 ₾: private houses, building parking, offices. All brands, Type 2 and GB/T.",
     shortTitle: "EV chargers",
     summary: "Electric car charger (wallbox) installation at home, in building parking and for business.",
-    introduction: "We install electric car chargers in private houses, residential building parking, offices, hotels and shops. We check the available power, run a separate cable from the distribution board, fit the protection and connect the charger.",
+    introduction: "We install chargers at homes, apartment car parks and businesses. We check the available power, fit protection and test the charger.",
     scope: ["Checking the available power and the distribution board", "Running a separate cable from the board to the charger", "Installing the breaker and residual current protection, checking the earthing", "Installing the charger (wallbox), switching it on and testing it"],
     image: { src: "/images/projects/ev-charger-vashlijvari/cover.webp", alt: "EVDANCE electric car charger installed by VoltNet in Vashlijvari, Tbilisi", position: "center bottom" },
     aside: { title: "What we need to calculate a price", text: "Send us photos of the distribution board and the place for the charger, your car model and the address. We will tell you which charger power suits you and what work is needed." },
     audience: ["Private houses and country homes", "Underground and open parking of residential buildings", "Offices, business centres and car dealers", "Hotels, restaurants, shops and vehicle fleets"],
     sections: [
-      { heading: "How much installation costs", paragraphs: [
+      { id: "pricing", heading: "How much installation costs", paragraphs: [
         "Standard home installation costs from 250 ₾. That covers checking the site, up to 10 metres of cable from the board in surface trunking, the breaker and residual current protection, and installing and switching on the charger. Materials and the charger itself are not included.",
         "The final price depends on the charger model and power, the cable length, the wall material, single-phase or three-phase supply, whether the board needs upgrading and whether you or we buy the charger. For an exact price, send us photos of the board and the charger location, or call us." ] },
       { heading: "How much it costs to charge an electric car", paragraphs: [
@@ -215,7 +218,7 @@ export const services: Record<string, ServiceText> = {
     description: "Electrical wiring for new-build \"white frame\" and \"black frame\" apartments in Tbilisi and Mtskheta from 1,200 ₾: point plan, cables, distribution board, internet.",
     shortTitle: "New apartment wiring",
     summary: "Full wiring, distribution board and low-voltage lines for a new-build apartment bought as a white or black frame.",
-    introduction: "We wire new-build apartments bought as a \"white frame\" or \"black frame\" (unfinished shell) from scratch: we plan the sockets, switches and lights, run the cables, build the distribution board and prepare the internet, TV and intercom lines before the walls are finished.",
+    introduction: "We plan outlets and lights, run cables and install distribution boards in unfinished new-build apartments.",
     scope: ["Plan of electrical points based on the furniture and appliance layout", "Cabling in walls, floor and ceiling", "Apartment distribution board with breakers and residual current protection", "Internet, TV and intercom lines, checking and labelling"],
     image: { src: "/images/work/apartment-ceiling-wiring.webp", alt: "Cables in corrugated conduit and junction boxes on the ceiling of a new apartment, work by VoltNet", position: "center 35%" },
     priceTable: {

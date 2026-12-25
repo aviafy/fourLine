@@ -2,6 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { LocalBanner, LocalIntro, LocalProjectCard } from "@/components/localized";
 import { RichText, plainText } from "@/components/rich-text";
+import { PriceTable, ProjectPhoto, ServiceOffer } from "@/components/service-offer";
 import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, TextLink } from "@/components/shared";
 import { businessSchema, serviceAreaSchema } from "@/data/company";
@@ -38,10 +39,13 @@ export default async function LocalServicePage({ params }: Props) {
   const contact = localPath(locale, "/contact");
   const priceTable = localPriceTable(locale, service.slug);
   const related = localProjects(locale).filter((project) => project.services.includes(service.slug)).slice(0, 2);
+  const pictured = related.find(({ origin, cover }) => origin === "voltnet" && cover?.src === service.image.src);
   return (
     <>
       <LocalIntro locale={locale} items={[{ path: "/services", label: common.services }, { path, label: service.shortTitle }]}
-        label={common.services} title={service.title} text={service.introduction} image={service.image} />
+        label={common.services} title={service.title} image={service.image}
+        visual={pictured && <ProjectPhoto locale={locale} image={service.image} project={pictured} />}
+        text={<ServiceOffer locale={locale} service={service} introduction={service.introduction} prices={priceTable} />} />
       <section className="section-pad"><div className="container detail-grid">
         <div><Label>{common.work}</Label><h2>{common.scope}</h2>
           <ul className="scope-list">{service.scope.map((item) => <li key={item}>{item}</li>)}</ul></div>
@@ -52,16 +56,9 @@ export default async function LocalServicePage({ params }: Props) {
       </div></section>
       <section className={`section-pad ${styles.longform}`}><div className="container detail-grid">
         <div className="min-w-0">
-          {priceTable && <div className={styles.block}>
-            <h2>{priceTable.heading}</h2>
-            <div className={styles.tableWrap}><table className={styles.priceTable}>
-              <thead><tr>{priceTable.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
-              <tbody>{priceTable.rows.map(({ label, values }) => <tr key={label}><th scope="row">{label}</th>{values.map((value, index) => <td key={index}>{value}</td>)}</tr>)}</tbody>
-            </table></div>
-            <p>{priceTable.note}</p>
-          </div>}
-          {service.sections.map(({ heading, paragraphs }) => (
-            <div key={heading} className={styles.block}><h2>{heading}</h2>{paragraphs.map((paragraph) => <p key={paragraph}><RichText text={paragraph} locale={locale} /></p>)}</div>
+          {priceTable && <PriceTable prices={priceTable} />}
+          {service.sections.map(({ id, heading, paragraphs }) => (
+            <div id={id} key={heading} className={styles.block}><h2>{heading}</h2>{paragraphs.map((paragraph) => <p key={paragraph}><RichText text={paragraph} locale={locale} /></p>)}</div>
           ))}
           {service.photos && <div className={styles.block}>
             <h2>{service.work?.heading ?? common.ourWork}</h2>

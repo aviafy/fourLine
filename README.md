@@ -12,7 +12,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. The site works with the example configuration. The proposal form validates entries and displays an explicit development-mode message until email delivery is configured.
+Open http://localhost:3000. The site works with the example configuration. The contact page offers callback requests via WhatsApp until email delivery is configured.
 
 ```sh
 npm run lint
@@ -37,7 +37,7 @@ Place approved images under `public/images`. Use project origins `voltnet` for w
 
 ## Callback form
 
-The form (name, phone, short description) appears on `/contact` only when delivery is configured at build time.
+On `/contact` the email form (name, phone, short description) appears only when delivery is configured at build time. Without email configuration, and on `/en/contact` and `/ru/contact`, a service selector opens a WhatsApp draft addressed to the primary number. The visitor must send it in WhatsApp. Opening a draft does not confirm a lead.
 
 1. Verify a sending domain in [Resend](https://resend.com/docs/dashboard/domains/introduction).
 2. Set `RESEND_API_KEY`, `PROPOSAL_FROM_EMAIL` from the verified domain, and `PROPOSAL_TO_EMAIL` for the inquiry inbox in the server environment.

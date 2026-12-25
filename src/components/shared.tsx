@@ -56,7 +56,7 @@ export function Breadcrumbs({ items, home = { label: "მთავარი", hr
 }
 
 export function PageIntro({ items, label, title, description, image, visual }: {
-  items: Crumb[]; label: string; title: string; description: string; image?: ImageAsset; visual?: ReactNode;
+  items: Crumb[]; label: string; title: string; description: ReactNode; image?: ImageAsset; visual?: ReactNode;
 }) {
   return (
     <section className={`page-intro ${image || visual ? "has-photo" : ""}`}>
@@ -66,7 +66,7 @@ export function PageIntro({ items, label, title, description, image, visual }: {
           <div className={title.split(/\s+/).some((word) => word.length > 17) ? "has-long-word" : undefined}>
             <Label>{label}</Label>
             <h1>{title}</h1>
-            <p>{description}</p>
+            {typeof description === "string" ? <p>{description}</p> : description}
           </div>
           {visual ?? (image && <Photo image={image} sizes="(max-width: 800px) 94vw, (max-width: 1340px) 43vw, 560px" preload />)}
         </div>

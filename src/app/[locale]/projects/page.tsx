@@ -14,8 +14,8 @@ export default async function LocalProjects({ params }: LocaleParams) {
   const { locale, site: { projectsPage: page, common } } = await pageLocale(params);
   const projects = localProjects(locale);
   const groups = [
-    { origin: "founders", label: common.founderProjects, text: common.founderProjectsText },
     { origin: "voltnet", label: common.companyProjects, text: common.companyProjectsText },
+    { origin: "founders", label: common.founderProjects, text: common.founderProjectsText },
   ].map((group) => ({ ...group, entries: projects.filter(({ origin }) => origin === group.origin) })).filter(({ entries }) => entries.length);
   return (
     <>

@@ -1,4 +1,5 @@
 // Shared parts of the English and Russian pages.
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -46,7 +47,9 @@ export function LocalFooter({ locale }: LocaleProps) {
             <a href={company.facebook} target="_blank" rel="noopener">Facebook</a>
           </address>
         </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} {company.name}</span></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} {company.name}</span>
+          <Link href="/privacy" hrefLang="ka">{locale === "en" ? "Privacy (Georgian)" : "Конфиденциальность (на грузинском)"}</Link>
+        </div>
       </div>
     </footer>
   );
@@ -125,16 +128,16 @@ export function LocalPartners({ locale }: LocaleProps) {
 }
 
 /** Page heading with breadcrumbs and an optional photo. */
-export function LocalIntro({ locale, items, label, title, text, image }: LocaleProps & {
-  items: { path: string; label: string }[]; label: string; title: string; text: string; image?: Parameters<typeof Photo>[0]["image"];
+export function LocalIntro({ locale, items, label, title, text, image, visual }: LocaleProps & {
+  items: { path: string; label: string }[]; label: string; title: string; text: ReactNode; visual?: ReactNode; image?: Parameters<typeof Photo>[0]["image"];
 }) {
   return (
     <section className={`page-intro ${image ? "has-photo" : ""}`}>
       <div className="container">
         <LocalBreadcrumbs locale={locale} items={items} />
         <div className="page-intro-grid">
-          <div><Label>{label}</Label><h1>{title}</h1><p>{text}</p></div>
-          {image && <Photo image={image} sizes="(max-width: 800px) 94vw, (max-width: 1340px) 43vw, 560px" preload />}
+          <div><Label>{label}</Label><h1>{title}</h1>{typeof text === "string" ? <p>{text}</p> : text}</div>
+          {visual ?? (image && <Photo image={image} sizes="(max-width: 800px) 94vw, (max-width: 1340px) 43vw, 560px" preload />)}
         </div>
       </div>
     </section>

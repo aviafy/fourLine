@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArticleGrid } from "@/components/article-card";
 import { ProjectCard } from "@/components/projects";
 import { RichText, plainText } from "@/components/rich-text";
+import { PriceTable, ProjectPhoto, ServiceOffer } from "@/components/service-offer";
 import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, PageIntro, ProposalBanner, TextLink } from "@/components/shared";
 import { articlesForService } from "@/data/articles";
@@ -75,11 +76,14 @@ export default async function ServicePage({ params }: Props) {
   const related = publishedProjects.filter((project) => project.services.includes(slug)).slice(0, 2);
   const guides = articlesForService(slug);
   const others = services.filter((entry) => entry.slug !== slug).slice(0, 3);
+  const pictured = related.find(({ origin, cover }) => origin === "voltnet" && cover?.src === service.image.src);
   return (
     <>
       <PageIntro items={[{ href: "/services", label: "მომსახურება" }, { href, label: network?.title ?? content?.breadcrumb ?? service.shortTitle }]}
-        label="მომსახურება" title={electrical?.title ?? network?.title ?? content?.seoTitle ?? service.title} description={electrical?.introduction ?? network?.introduction ?? service.introduction}
-        image={service.image} visual={projectPhoto} />
+        label="მომსახურება" title={electrical?.title ?? network?.title ?? content?.seoTitle ?? service.title}
+        description={<ServiceOffer locale="ka" service={service} prices={content?.priceTable}
+          introduction={electrical?.introduction ?? network?.introduction ?? service.introduction} />}
+        image={service.image} visual={projectPhoto ?? (pictured && <ProjectPhoto locale="ka" image={service.image} project={pictured} />)} />
       <section className="section-pad">
         <div className="container detail-grid">
           <div><Label>სამონტაჟო სამუშაოები</Label><h2>სამუშაოს მოცულობა</h2>
@@ -95,8 +99,9 @@ export default async function ServicePage({ params }: Props) {
       {content && <section className={`section-pad ${styles.longform}`}>
         <div className="container detail-grid">
           <div>
+            {content.priceTable && <PriceTable prices={content.priceTable} />}
             {content.sections.map((section) => (
-              <div key={section.heading} className={styles.block}>
+              <div id={section.id} key={section.heading} className={styles.block}>
                 <h2>{section.heading}</h2>
                 {section.paragraphs.map((paragraph) => <p key={paragraph}><RichText text={paragraph} /></p>)}
               </div>
@@ -109,16 +114,6 @@ export default async function ServicePage({ params }: Props) {
                   <figcaption>{photo.caption}</figcaption>
                 </figure>
               ))}</div>
-            </div>}
-            {content.priceTable && <div className={styles.block}>
-              <h2>{content.priceTable.heading}</h2>
-              <div className={styles.tableWrap}><table className={styles.priceTable}>
-                <thead><tr>{content.priceTable.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
-                <tbody>{content.priceTable.rows.map(({ label, values }) => (
-                  <tr key={label}><th scope="row">{label}</th>{values.map((value, index) => <td key={index}>{value}</td>)}</tr>
-                ))}</tbody>
-              </table></div>
-              <p>{content.priceTable.note}</p>
             </div>}
             {content.updated && <p className={styles.updated}>განახლებულია: <time dateTime={content.updated}>{new Date(content.updated).toLocaleDateString("ka-GE", { year: "numeric", month: "long", day: "numeric" })}</time></p>}
           </div>

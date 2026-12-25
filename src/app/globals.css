@@ -186,6 +186,12 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .service-card p { margin-top: 10px; font-size: .87rem; }
 
 .project-grid, .founders-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+@media (min-width: 1024px) {
+  .selected-projects .project-grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .selected-projects .project-card > a { height: 100%; display: flex; flex-direction: column; }
+  .selected-projects .project-card-body { flex: 1; align-items: flex-start; }
+  .selected-projects .round-arrow { margin-top: 26px; }
+}
 .project-card > a { display: block; }
 .project-card .photo, .project-placeholder { aspect-ratio: 1.61; border-radius: 10px; }
 .project-card .photo img { transition: transform .45s ease; }
@@ -313,6 +319,7 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .contact-details address > p, .contact-details address > a { display: flex; align-items: start; gap: 12px; margin-bottom: 14px; font-size: .86rem; overflow-wrap: anywhere; }
 .contact-details address > a { align-items: center; min-height: 44px; margin-bottom: 4px; text-decoration: underline; }
 .contact-details address svg { color: var(--blue-text); flex-shrink: 0; margin-top: 3px; }
+.contact-details > .text-link { margin-top: 12px; }
 .contact-details address strong { color: var(--color-ink); }
 .contact-details address .contact-pending { margin-bottom: 0; color: var(--copy); }
 .contact-phone { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-bottom: 8px; }
@@ -420,6 +427,9 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .form-grid { grid-template-columns: 1fr; }
   .section-label { font-size: .68rem; }
 }
+@media (max-width: 355px) {
+  .nav-inner .brand-tagline { display: none; }
+}
 @media (max-width: 360px) {
   :root { --edge: 16px; }
   .service-grid { grid-template-columns: 1fr; }
@@ -438,7 +448,7 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
     color: white; font-weight: 750; font-size: .86rem; text-decoration: none;
   }
   .contact-bar-call { background: var(--color-accent); }
-  .contact-bar-whatsapp { background: #128c4a; }
+  .contact-bar-whatsapp { background: #107f43; }
 }
 
 @media (prefers-reduced-motion: reduce) {

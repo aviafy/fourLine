@@ -45,6 +45,13 @@ export function whatsappUrl(number: string, text?: string) {
   return `https://wa.me/${number.replace(/\D/g, "")}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }
 
+/** Inline links for call-out and chandelier pricing paragraphs. */
+export function callOutContacts(message: string) {
+  const phones = company.phones.map(({ label, number }) => `[${label}](tel:${number})`);
+  if (company.phones[0]) phones.push(`[WhatsApp](${whatsappUrl(company.phones[0].number, message)})`);
+  return phones.join(" · ");
+}
+
 export const hasPublicContact = company.phones.length > 0 || Boolean(company.email);
 
 export const siteUrl = new URL(process.env.SITE_URL?.trim() || "https://voltnet.ge");

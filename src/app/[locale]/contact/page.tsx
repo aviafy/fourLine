@@ -1,6 +1,7 @@
 import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { LocalIntro } from "@/components/localized";
-import { Label } from "@/components/shared";
+import { Label, TextLink } from "@/components/shared";
+import { WhatsAppCallback } from "@/components/whatsapp-callback";
 import { company, hasPublicContact, whatsappUrl } from "@/data/company";
 import { localPath } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo";
@@ -17,7 +18,7 @@ export default async function LocalContact({ params }: LocaleParams) {
     <>
       <LocalIntro locale={locale} items={[{ path: "/contact", label: common.contact }]} label={page.label} title={page.heading} text={page.introduction} />
       <section className="section-pad listing-section" aria-labelledby="contact-details-title"><div className="container contact-layout">
-        <div className="contact-details">
+        <div className="contact-details" id="proposal">
           <Label>{company.name}</Label><h2 id="contact-details-title">{page.details}</h2>
           <address>
             <p><MapPin size={20} aria-hidden /><span><strong>{page.place}</strong><br />{page.area}</span></p>
@@ -30,7 +31,9 @@ export default async function LocalContact({ params }: LocaleParams) {
             {company.email && <a href={`mailto:${company.email}`}><Mail size={19} aria-hidden /><span>{company.email}</span></a>}
             <a href={company.facebook} target="_blank" rel="noopener"><ExternalLink size={19} aria-hidden /><span>Facebook</span></a>
           </address>
+          <TextLink href="#callback">{locale === "en" ? "Request a callback" : "Заказать звонок"}</TextLink>
         </div>
+        <WhatsAppCallback locale={locale} />
       </div></section>
     </>
   );

@@ -7,8 +7,8 @@ import { serviceContent } from "./service-content";
  * search engines stop trusting lastmod when it changes without the page changing.
  */
 const pageDates: Record<string, string> = {
-  "/": "2026-12-25",
-  "/about": "2026-12-23",
+  "/": "2026-12-26",
+  "/about": "2026-12-26",
   "/services": "2026-12-25",
   "/shop": "2026-12-11",
   "/vacancies": "2026-12-24",

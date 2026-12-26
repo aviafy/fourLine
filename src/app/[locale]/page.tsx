@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { ArrowUpRight, EvCharger, Plug } from "lucide-react";
-import { LocalBanner, LocalFounders, LocalPartners, LocalProjectCard } from "@/components/localized";
+import { HomeOffers } from "@/components/home-offers";
+import { LocalBanner, LocalFounders, LocalProjectCard } from "@/components/localized";
+import { Partners } from "@/components/partners";
 import { HomeHero } from "@/components/home-hero";
 import serviceStyles from "@/components/service-list.module.css";
 import { ServiceList } from "@/components/service-list";
@@ -30,20 +30,8 @@ export default async function LocalHome({ params }: LocaleParams) {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: company.name, url: absoluteUrl(localPath(locale, "/")), inLanguage: locale }} />
       <HomeHero locale={locale} headline={home.headline} lead={home.lead} />
       <section className={`services-home ${serviceStyles.home}`} aria-label={common.services}><div className="container"><ServiceList entries={tiles} locale={locale} compact /></div></section>
-      <section className="ev-band call-out-band" aria-labelledby="call-out-band-title">
-        <div className="container ev-band-inner">
-          <span className="ev-band-icon"><Plug size={30} strokeWidth={1.6} aria-hidden /></span>
-          <div><h2 id="call-out-band-title">{home.callOut.heading}</h2><p>{home.callOut.text}</p></div>
-          <Link className="button" href={localPath(locale, "/services/electrician-call-out")}>{home.callOut.more} <ArrowUpRight size={17} aria-hidden /></Link>
-        </div>
-      </section>
-      <section className="ev-band" aria-labelledby="ev-band-title">
-        <div className="container ev-band-inner">
-          <span className="ev-band-icon"><EvCharger size={30} strokeWidth={1.6} aria-hidden /></span>
-          <div><h2 id="ev-band-title">{home.ev.heading}</h2><p>{home.ev.text}</p></div>
-          <Link className="button" href={localPath(locale, "/services/ev-charger-installation")}>{home.ev.more} <ArrowUpRight size={17} aria-hidden /></Link>
-        </div>
-      </section>
+      <HomeOffers locale={locale} />
+
       <section className="intro section-pad"><div className="container intro-grid">
         <div><Label>{common.about}</Label></div>
         <div><h2>{home.intro.heading}</h2><p>{home.intro.text}</p><TextLink href={localPath(locale, "/about")}>{home.intro.link}</TextLink></div>
@@ -65,7 +53,7 @@ export default async function LocalHome({ params }: LocaleParams) {
         <div className="section-head"><div><Label>{home.process.label}</Label><h2>{home.process.heading}</h2></div></div>
         <ol className="process-grid">{home.process.steps.map(({ title, text }, index) => <li key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
       </div></section>
-      <LocalPartners locale={locale} />
+      <Partners locale={locale} />
       <LocalBanner locale={locale} />
     </>
   );

@@ -1,4 +1,5 @@
-import { LocalBanner, LocalFounders, LocalIntro, LocalPartners } from "@/components/localized";
+import { LocalBanner, LocalFounders, LocalIntro } from "@/components/localized";
+import { Partners } from "@/components/partners";
 import { Label, TextLink } from "@/components/shared";
 import { localPath } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo";
@@ -21,7 +22,7 @@ export default async function LocalAbout({ params }: LocaleParams) {
           {page.how.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <TextLink href={localPath(locale, "/services")}>{common.allServices}</TextLink></div>
       </div></section>
-      <LocalPartners locale={locale} />
+      <Partners locale={locale} />
       <LocalBanner locale={locale} />
     </>
   );

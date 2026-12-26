@@ -32,7 +32,7 @@ function required<T>(record: Record<string, T>, slug: string, locale: ForeignLoc
 
 /** Services in the Georgian order with translated texts. */
 export function localServices(locale: ForeignLocale) {
-  return services.map(({ slug, icon }) => ({ slug, icon, ...required(dictionaries[locale].services, slug, locale) }));
+  return services.map(({ slug }) => ({ slug, ...required(dictionaries[locale].services, slug, locale) }));
 }
 
 /** Published projects in the Georgian order with translated texts. */

@@ -25,7 +25,6 @@ export default function VacanciesPage() {
         <div className="container">
           <Breadcrumbs items={[{ href: vacancyPage.path, label: vacancyPage.label }]} />
           <div className={styles.heroText}>
-            <Label>{vacancyPage.label}</Label>
             <h1>{vacancyPage.title}</h1>
             <p>{vacancyPage.introduction}</p>
           </div>

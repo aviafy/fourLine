@@ -29,7 +29,7 @@ export function Founders({ full = false }: { full?: boolean }) {
                   </div>
                 )}
                 <div className="founder-details">
-                  <p className="founder-role">{founder.position}{!founder.name && founder.yearsOfExperience !== undefined && ` · ≈ ${founder.yearsOfExperience} წელი`}</p>
+                  <p className="founder-role">{founder.position}</p>
                   <h3>{founder.name}</h3>
                   {fullBiography.length > 0
                     ? fullBiography.map((paragraph) => <p key={paragraph}>{paragraph}</p>)

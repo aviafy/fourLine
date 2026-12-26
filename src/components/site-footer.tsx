@@ -74,7 +74,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <ul>
               {site && <li><Link href={path("/")}>{site.common.home}</Link></li>}
               {menu.map(({ href, label }) => <li key={href}><Link href={path(href)}>{label}</Link></li>)}
-              {site && <li><Link href={path("/contact")}>{contact}</Link></li>}
             </ul>
           </nav>
 

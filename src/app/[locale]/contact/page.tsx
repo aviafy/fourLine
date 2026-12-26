@@ -3,7 +3,7 @@ import { LocalIntro } from "@/components/localized";
 import { Label, TextLink } from "@/components/shared";
 import { WhatsAppCallback } from "@/components/whatsapp-callback";
 import { company, hasPublicContact, whatsappUrl } from "@/data/company";
-import { localPath } from "@/i18n/config";
+import { localPath, ui } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo";
 import { pageLocale, type LocaleParams } from "../locale";
 
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: LocaleParams) {
 }
 
 export default async function LocalContact({ params }: LocaleParams) {
-  const { locale, site: { contactPage: page, common, whatsapp } } = await pageLocale(params);
+  const { locale, site: { contactPage: page, common } } = await pageLocale(params);
   return (
     <>
       <LocalIntro locale={locale} items={[{ path: "/contact", label: common.contact }]} label={page.label} title={page.heading} text={page.introduction} />
@@ -25,7 +25,7 @@ export default async function LocalContact({ params }: LocaleParams) {
             {company.phones.map(({ label, number }, index) => (
               <span key={number} className="contact-phone">
                 <a href={`tel:${number}`}><Phone size={19} aria-hidden />{label}</a>
-                {index === 0 && <a className="contact-messenger" href={whatsappUrl(number, whatsapp)} target="_blank" rel="noopener"><MessageCircle size={16} aria-hidden />WhatsApp</a>}
+                {index === 0 && <a className="contact-messenger" href={whatsappUrl(number, ui[locale].greeting)} target="_blank" rel="noopener"><MessageCircle size={16} aria-hidden />WhatsApp</a>}
               </span>
             ))}
             {company.email && <a href={`mailto:${company.email}`}><Mail size={19} aria-hidden /><span>{company.email}</span></a>}

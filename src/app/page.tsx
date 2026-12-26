@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowUpRight, EvCharger, Plug } from "lucide-react";
+import { HomeOffers } from "@/components/home-offers";
 import { Founders } from "@/components/founders";
 import { Partners } from "@/components/partners";
 import { ProjectCard } from "@/components/projects";
@@ -56,23 +55,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="ev-band call-out-band" aria-labelledby="call-out-band-title">
-        <div className="container ev-band-inner">
-          <span className="ev-band-icon"><Plug size={30} strokeWidth={1.6} aria-hidden /></span>
-          <div><h2 id="call-out-band-title">ელექტრიკი გამოძახებით თბილისში</h2><p>როზეტი, ავტომატი, ჭაღის დაკიდება, დენის გათიშვა. 100 ₾-დან, ყოველდღე 9:00–24:00.</p></div>
-          <Link className="button" href="/services/electrician-call-out">ელექტრიკის გამოძახება <ArrowUpRight size={17} aria-hidden /></Link>
-        </div>
-      </section>
-      <section className="ev-band" aria-labelledby="ev-band-title">
-        <div className="container ev-band-inner">
-          <span className="ev-band-icon"><EvCharger size={30} strokeWidth={1.6} aria-hidden /></span>
-          <div>
-            <h2 id="ev-band-title">ელექტრომობილის დამტენის მონტაჟი</h2>
-            <p>სახლში, კორპუსის პარკინგსა და ბიზნესში. ყველა ბრენდი, Type 2 და GB/T. მონტაჟი 250 ₾-დან.</p>
-          </div>
-          <Link className="button" href="/services/ev-charger-installation">დეტალურად <ArrowUpRight size={17} aria-hidden /></Link>
-        </div>
-      </section>
+      <HomeOffers locale={"ka"} />
 
       <section className="intro section-pad" id="intro">
         <div className="container intro-grid">
@@ -121,7 +104,6 @@ export default function Home() {
         </div>
       </section>
 
-      <Photo image={imagery.facade} className="photo-strip" sizes="100vw" />
       <Partners />
       <ProposalBanner />
     </>

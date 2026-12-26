@@ -13,7 +13,6 @@ export const site: SiteText = {
   },
   banner: { label: "Plan with us", heading: "Let's talk about your project", text: "Tell us the type of property, the scope of work and your approximate dates." },
   footer: { text: "Electrical and engineering systems for construction.", city: "Tbilisi, Georgia" },
-  whatsapp: "Hello! I am writing from the VoltNet website.",
   partners: { label: "Partners", heading: "Who we work with", text: "Companies we cooperate with and whose customers we serve with installation.", descriptions: { "EV Store": "EVSTORE offers a wide choice of electric car chargers, adapters, cables and accessories, with professional advice." } },
   founders: {
     label: "Founders", heading: "The experience behind VoltNet", text: "VoltNet is a newly founded company. It is built on the founders' many years of hands-on experience.", more: "About the founders",

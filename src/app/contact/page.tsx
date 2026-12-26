@@ -4,6 +4,7 @@ import { ProposalForm } from "@/components/proposal-form";
 import { Label, TextLink, PageIntro } from "@/components/shared";
 import { WhatsAppCallback } from "@/components/whatsapp-callback";
 import { company, hasPublicContact, whatsappUrl } from "@/data/company";
+import { ui } from "@/i18n/config";
 import { proposalDeliveryReady } from "@/lib/proposal-delivery";
 import { pageMetadata } from "@/lib/seo";
 
@@ -28,7 +29,7 @@ export default function ContactPage() {
               {company.phones.map(({ label, number }, index) => (
                 <span key={number} className="contact-phone">
                   <a href={`tel:${number}`}><Phone size={19} aria-hidden />{label}</a>
-                  {index === 0 && <a className="contact-messenger" href={whatsappUrl(number, "გამარჯობა! VoltNet-ის საიტიდან გწერთ.")} target="_blank" rel="noopener">
+                  {index === 0 && <a className="contact-messenger" href={whatsappUrl(number, ui.ka.greeting)} target="_blank" rel="noopener">
                     <MessageCircle size={16} aria-hidden />WhatsApp
                   </a>}
                 </span>

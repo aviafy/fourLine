@@ -1,7 +1,7 @@
 import type { ImageAsset } from "@/data/images";
 import type { ServiceFaq, ServiceSection } from "@/data/service-content";
 
-/** Text of one service page. Slug, icon and price numbers come from the Georgian data. */
+/** Text of one service page. Slug and price numbers come from the Georgian data. */
 export interface ServiceText {
   title: string;
   /** Search description. */
@@ -49,7 +49,6 @@ export interface SiteText {
   };
   banner: { label: string; heading: string; text: string };
   footer: { text: string; city: string };
-  whatsapp: string;
   partners: { label: string; heading: string; text: string; descriptions: Record<string, string> };
   founders: { label: string; heading: string; text: string; more: string; people: Record<string, { name: string; position: string; portraitAlt: string; short: string; full: string[] }> };
   home: {

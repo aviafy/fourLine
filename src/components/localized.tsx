@@ -1,21 +1,13 @@
 // Shared parts of the English and Russian pages.
 import type { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { founders } from "@/data/founders";
-import { partners } from "@/data/partners";
 import { dictionary, localServices, type LocalProject } from "@/i18n";
 import { localPath, type ForeignLocale } from "@/i18n/config";
-import { Breadcrumbs, Label, Photo, TextLink } from "./shared";
+import { Label, PageIntro, Photo, TextLink } from "./shared";
 
 interface LocaleProps { locale: ForeignLocale }
-
-export function LocalBreadcrumbs({ locale, items }: LocaleProps & { items: { path: string; label: string }[] }) {
-  const { common } = dictionary(locale).site;
-  return <Breadcrumbs label={common.breadcrumbs} home={{ href: localPath(locale, "/"), label: common.home }}
-    items={items.map(({ path, label }) => ({ href: localPath(locale, path), label }))} />;
-}
 
 export function LocalBanner({ locale }: LocaleProps) {
   const { banner, common } = dictionary(locale).site;
@@ -77,43 +69,17 @@ export function LocalFounders({ locale, full = false }: LocaleProps & { full?: b
   );
 }
 
-export function LocalPartners({ locale }: LocaleProps) {
-  const { partners: text } = dictionary(locale).site;
-  if (!partners.length) return null;
-  return (
-    <section className="section-pad partners-section" id="partners" aria-labelledby="partners-title">
-      <div className="container">
-        <div className="section-head">
-          <div><Label>{text.label}</Label><h2 id="partners-title">{text.heading}</h2></div>
-          <p>{text.text}</p>
-        </div>
-        <ul className="partners-grid">{partners.map(({ name, url, logo }) => (
-          <li key={url} className="partner-card">
-            {logo && <a href={url} target="_blank" rel="noopener" className="partner-logo">
-              <Image src={logo.src} alt={name} width={logo.width} height={logo.height} unoptimized={logo.src.endsWith(".svg")} />
-            </a>}
-            <h3><a href={url} target="_blank" rel="noopener">{name}</a></h3>
-            {text.descriptions[name] && <p>{text.descriptions[name]}</p>}
-          </li>
-        ))}</ul>
-      </div>
-    </section>
-  );
-}
-
 /** Page heading with breadcrumbs and an optional photo. */
 export function LocalIntro({ locale, items, label, title, text, image, visual }: LocaleProps & {
   items: { path: string; label: string }[]; label: string; title: string; text: ReactNode; visual?: ReactNode; image?: Parameters<typeof Photo>[0]["image"];
 }) {
+  const { common } = dictionary(locale).site;
   return (
-    <section className={`page-intro ${image ? "has-photo" : ""}`}>
-      <div className="container">
-        <LocalBreadcrumbs locale={locale} items={items} />
-        <div className="page-intro-grid">
-          <div><Label>{label}</Label><h1>{title}</h1>{typeof text === "string" ? <p>{text}</p> : text}</div>
-          {visual ?? (image && <Photo image={image} sizes="(max-width: 800px) 94vw, (max-width: 1340px) 43vw, 560px" preload />)}
-        </div>
-      </div>
-    </section>
+    <PageIntro
+      items={items.map(({ path, label }) => ({ href: localPath(locale, path), label }))}
+      home={{ href: localPath(locale, "/"), label: common.home }}
+      breadcrumbLabel={common.breadcrumbs}
+      label={label} title={title} description={text} image={image} visual={visual}
+    />
   );
 }

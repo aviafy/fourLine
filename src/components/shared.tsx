@@ -52,16 +52,17 @@ export function Breadcrumbs({ items, home = { label: "მთავარი", hr
   );
 }
 
-export function PageIntro({ items, label, title, description, image, visual }: {
+export function PageIntro({ items, home, breadcrumbLabel, label, title, description, image, visual }: {
+  home?: Crumb; breadcrumbLabel?: string;
   items: Crumb[]; label: string; title: string; description: ReactNode; image?: ImageAsset; visual?: ReactNode;
 }) {
   return (
     <section className={`page-intro ${image || visual ? "has-photo" : ""}`}>
       <div className="container">
-        <Breadcrumbs items={items} />
+        <Breadcrumbs items={items} home={home} label={breadcrumbLabel} />
         <div className="page-intro-grid">
           <div className={title.split(/\s+/).some((word) => word.length > 17) ? "has-long-word" : undefined}>
-            <Label>{label}</Label>
+            {!items.some((item) => item.label === label) && <Label>{label}</Label>}
             <h1>{title}</h1>
             {typeof description === "string" ? <p>{description}</p> : description}
           </div>

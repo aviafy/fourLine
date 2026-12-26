@@ -1,12 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import type { ImageAsset } from "@/data/images";
-import { company } from "@/data/company";
-import { navigation } from "@/data/navigation";
 import { absoluteUrl } from "@/lib/seo";
-import { Brand } from "./site-header";
 
 export function Label({ children }: { children: ReactNode }) {
   return <span className="section-label"><span aria-hidden="true" />{children}</span>;
@@ -84,26 +81,5 @@ export function ProposalBanner() {
         <ContactButton />
       </div>
     </section>
-  );
-}
-
-export function SiteFooter() {
-  return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="footer-main">
-          <div><Brand name={company.name} logoPath={company.logoPath} /><p>ელექტრო და საინჟინრო სისტემები<br />მშენებლობისთვის.</p></div>
-          <nav aria-label="ქვედა მენიუ"><ul>{navigation.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></nav>
-          <address>
-            <p>{company.city}, {company.country}</p>
-            {company.phones.map(({ label, number }) => <a key={number} href={`tel:${number}`}>{label}</a>)}
-            {company.email && <a href={`mailto:${company.email}`}>{company.email}</a>}
-            <a href={company.facebook} target="_blank" rel="noopener">Facebook</a>
-            <Link href="/contact#proposal">პროექტის განხილვა <ArrowRight size={14} aria-hidden /></Link>
-          </address>
-        </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} {company.name}</span><Link href="/privacy">კონფიდენციალურობა</Link></div>
-      </div>
-    </footer>
   );
 }

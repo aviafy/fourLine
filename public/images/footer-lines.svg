@@ -1,0 +1,24 @@
+<svg width="580" height="154" viewBox="0 0 580 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wire" x1="0" y1="0" x2="560" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4275ff" stop-opacity=".18"/>
+      <stop offset=".58" stop-color="#578eff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#4174ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#wire)" stroke-width="1.2">
+    <path d="M-1 20H40L104 84H240L286 38H370L404 4H580"/>
+    <path d="M-1 36H40L100 96H246L292 50H376L410 16H580"/>
+    <path d="M-1 52H40L96 108H252L298 62H382L416 28H580"/>
+    <path d="M-1 68H40L92 120H258L304 74H388L422 40H580"/>
+    <path d="M-1 84H40L88 132H264L310 86H394L428 52H580"/>
+    <path d="M-1 100H40L84 144H270L316 98H400L434 64H580"/>
+    <path d="M-1 116H40L80 156H276L322 110H406L440 76H580"/>
+  </g>
+  <g fill="#07142a" stroke="#5187ff" stroke-width="1.5">
+    <circle cx="104" cy="84" r="3"/>
+    <circle cx="246" cy="96" r="3"/>
+    <circle cx="298" cy="62" r="3"/>
+    <circle cx="388" cy="74" r="3"/>
+  </g>
+</svg>

@@ -3,11 +3,11 @@ import localFont from "next/font/local";
 import { allowIndexing, businessSchema, company, siteUrl } from "@/data/company";
 import { services } from "@/data/services";
 import { SiteHeader } from "@/components/site-header";
-import { LocalFooter } from "@/components/localized";
+import { SiteFooter } from "@/components/site-footer";
 import { HtmlRoot, LocaleSwitch } from "@/components/locale";
-import { translatedPaths } from "@/i18n";
+import { dictionary, translatedPaths } from "@/i18n";
 import { ui } from "@/i18n/config";
-import { JsonLd, SiteFooter } from "@/components/shared";
+import { JsonLd } from "@/components/shared";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import { DefaultContactBar } from "@/components/contact-bar";
@@ -50,14 +50,24 @@ export const metadata: Metadata = {
   description: company.description,
 };
 
+// Only pass the short labels to the client, keeping full service descriptions on the server.
+const menuServices = services.map(({ slug, shortTitle }) => ({
+  slug,
+  titles: {
+    ka: shortTitle,
+    en: dictionary("en").services[slug].shortTitle,
+    ru: dictionary("ru").services[slug].shortTitle,
+  },
+}));
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <HtmlRoot className={`${latin.variable} ${cyrillic.variable} ${georgian.variable}`}>
-      <body>
+      <body id="top">
         <a className="skip-link" href="#main"><LocaleSwitch ka={ui.ka.skip} en={ui.en.skip} ru={ui.ru.skip} /></a>
-        <SiteHeader name={company.name} logoPath={company.logoPath} phone={company.phones[0]} translatedPaths={translatedPaths} />
+        <SiteHeader name={company.name} logoPath={company.logoPath} phone={company.phones[0]} translatedPaths={translatedPaths} services={menuServices} />
         <main id="main">{children}</main>
-        <LocaleSwitch ka={<SiteFooter />} en={<LocalFooter locale="en" />} ru={<LocalFooter locale="ru" />} />
+        <LocaleSwitch ka={<SiteFooter locale="ka" />} en={<SiteFooter locale="en" />} ru={<SiteFooter locale="ru" />} />
         <DefaultContactBar number={company.phones[0]?.number} />
         <Analytics />
         {gaId && (

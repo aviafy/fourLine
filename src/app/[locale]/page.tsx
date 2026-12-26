@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { ArrowUpRight, EvCharger, MessageCircle, Phone, Plug } from "lucide-react";
+import { ArrowUpRight, EvCharger, Plug } from "lucide-react";
 import { LocalBanner, LocalFounders, LocalPartners, LocalProjectCard } from "@/components/localized";
+import { HomeHero } from "@/components/home-hero";
+import serviceStyles from "@/components/service-list.module.css";
 import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, Photo, TextLink } from "@/components/shared";
-import { company, whatsappUrl } from "@/data/company";
+import { company } from "@/data/company";
 import { localProjects, localServices } from "@/i18n";
 import { localPath } from "@/i18n/config";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
@@ -23,22 +25,11 @@ export default async function LocalHome({ params }: LocaleParams) {
     return service ? [{ ...service, shortTitle }] : [];
   });
   const projects = localProjects(locale).filter(({ featured }) => featured).slice(0, 3);
-  const phone = company.phones[0];
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: company.name, url: absoluteUrl(localPath(locale, "/")), inLanguage: locale }} />
-      <section className="hero">
-        <Photo image={home.hero} className="hero-photo" sizes="100vw" preload />
-        <div className="container hero-content">
-          <h1>{home.headline[0]} <span>{home.headline[1]}</span></h1>
-          <p>{home.lead}</p>
-          {phone && <div className="hero-actions">
-            <a className="button button-accent" href={`tel:${phone.number}`}><Phone size={17} aria-hidden />{phone.label}</a>
-            <a className="button button-glass" href={whatsappUrl(phone.number, site.whatsapp)} target="_blank" rel="noopener"><MessageCircle size={17} aria-hidden />WhatsApp</a>
-          </div>}
-        </div>
-      </section>
-      <section className="services-home" aria-label={common.services}><div className="container"><ServiceList entries={tiles} locale={locale} compact /></div></section>
+      <HomeHero locale={locale} headline={home.headline} lead={home.lead} />
+      <section className={`services-home ${serviceStyles.home}`} aria-label={common.services}><div className="container"><ServiceList entries={tiles} locale={locale} compact /></div></section>
       <section className="ev-band call-out-band" aria-labelledby="call-out-band-title">
         <div className="container ev-band-inner">
           <span className="ev-band-icon"><Plug size={30} strokeWidth={1.6} aria-hidden /></span>

@@ -3,13 +3,11 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { company } from "@/data/company";
 import { founders } from "@/data/founders";
 import { partners } from "@/data/partners";
 import { dictionary, localServices, type LocalProject } from "@/i18n";
-import { localPath, ui, type ForeignLocale } from "@/i18n/config";
+import { localPath, type ForeignLocale } from "@/i18n/config";
 import { Breadcrumbs, Label, Photo, TextLink } from "./shared";
-import { Brand } from "./site-header";
 
 interface LocaleProps { locale: ForeignLocale }
 
@@ -28,30 +26,6 @@ export function LocalBanner({ locale }: LocaleProps) {
         <Link className="button button-accent" href={localPath(locale, "/contact")}>{common.contactUs}<ArrowUpRight size={18} aria-hidden /></Link>
       </div>
     </section>
-  );
-}
-
-export function LocalFooter({ locale }: LocaleProps) {
-  const { common, footer } = dictionary(locale).site;
-  const links = [["/services", common.services], ["/projects", common.projects], ["/about", common.about], ["/contact", common.contact]];
-  return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="footer-main">
-          <div><Brand name={company.name} logoPath={company.logoPath} locale={locale} /><p>{footer.text}</p></div>
-          <nav aria-label={ui[locale].menu}><ul>{links.map(([path, label]) => <li key={path}><Link href={localPath(locale, path)}>{label}</Link></li>)}</ul></nav>
-          <address>
-            <p>{footer.city}</p>
-            {company.phones.map(({ label, number }) => <a key={number} href={`tel:${number}`}>{label}</a>)}
-            {company.email && <a href={`mailto:${company.email}`}>{company.email}</a>}
-            <a href={company.facebook} target="_blank" rel="noopener">Facebook</a>
-          </address>
-        </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} {company.name}</span>
-          <Link href="/privacy" hrefLang="ka">{locale === "en" ? "Privacy (Georgian)" : "Конфиденциальность (на грузинском)"}</Link>
-        </div>
-      </div>
-    </footer>
   );
 }
 

@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { ArrowUpRight, EvCharger, MessageCircle, Phone, Plug } from "lucide-react";
+import { ArrowUpRight, EvCharger, Plug } from "lucide-react";
 import { Founders } from "@/components/founders";
 import { Partners } from "@/components/partners";
 import { ProjectCard } from "@/components/projects";
+import { HomeHero } from "@/components/home-hero";
+import serviceStyles from "@/components/service-list.module.css";
 import { ServiceList } from "@/components/service-list";
-import { ContactButton, JsonLd, Label, Photo, ProposalBanner, TextLink } from "@/components/shared";
-import { company, siteUrl, whatsappUrl } from "@/data/company";
+import { JsonLd, Label, Photo, ProposalBanner, TextLink } from "@/components/shared";
+import { company, siteUrl } from "@/data/company";
 import { imagery } from "@/data/images";
 import { processSteps } from "@/data/process";
 import { isPublishedProject, projects, publishedProjects } from "@/data/projects";
@@ -45,26 +47,10 @@ export default function Home() {
         url: siteUrl.href,
         inLanguage: "ka",
       }} />
-      <section className="hero">
-        <Photo image={imagery.hero} className="hero-photo" sizes="100vw" preload />
-        <div className="container hero-content">
-          <span className="hero-tagline" lang="en">ELECTRICAL &amp; LOW VOLTAGE SYSTEMS</span>
-          <h1>{headlineStart} <span>{headlineEnd}</span></h1>
-          <p>სისტემების მონტაჟი სამშენებლო და სარეაბილიტაციო პროექტებისთვის</p>
-          <div className="hero-actions">
-            {company.phones[0] ? (
-              <>
-                <a className="button button-accent" href={`tel:${company.phones[0].number}`}><Phone size={17} aria-hidden />{company.phones[0].label}</a>
-                <a className="button button-glass" href={whatsappUrl(company.phones[0].number, "გამარჯობა! VoltNet-ის საიტიდან გწერთ.")} target="_blank" rel="noopener">
-                  <MessageCircle size={17} aria-hidden />WhatsApp
-                </a>
-              </>
-            ) : <ContactButton />}
-          </div>
-        </div>
-      </section>
+      <HomeHero locale="ka" headline={[headlineStart, headlineEnd]}
+        lead="სისტემების მონტაჟი სამშენებლო და სარეაბილიტაციო პროექტებისთვის" />
 
-      <section className="services-home" aria-label="მომსახურება">
+      <section className={`services-home ${serviceStyles.home}`} aria-label="მომსახურება">
         <div className="container">
           <ServiceList entries={homeServices} compact />
         </div>

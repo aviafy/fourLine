@@ -10,8 +10,8 @@ export interface ServiceText {
   summary: string;
   introduction: string;
   scope: string[];
-  /** Real photo of our own or the founders' work, never an illustration. */
-  image: ImageAsset;
+  /** Real photo of our own or the founders' work, never an illustration. Left out until there is one that fits. */
+  image?: ImageAsset;
   aside?: { title: string; text: string };
   audience: string[];
   sections: ServiceSection[];

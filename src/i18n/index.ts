@@ -8,7 +8,7 @@ import * as ru from "./ru";
 const dictionaries = { en, ru };
 
 /** Update when the English or Russian texts change; used as <lastmod> in the sitemap. */
-export const translationsUpdated = "2026-12-25";
+export const translationsUpdated = "2026-12-26";
 
 export function isForeignLocale(value: string): value is ForeignLocale {
   return value in dictionaries;

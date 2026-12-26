@@ -9,7 +9,7 @@ import { serviceContent } from "./service-content";
 const pageDates: Record<string, string> = {
   "/": "2026-12-26",
   "/about": "2026-12-26",
-  "/services": "2026-12-25",
+  "/services": "2026-12-26",
   "/shop": "2026-12-11",
   "/vacancies": "2026-12-24",
   "/contact": "2026-12-25",
@@ -20,7 +20,7 @@ const pageDates: Record<string, string> = {
   "/services/electrical-installation": "2026-12-22",
   "/services/distribution-panels": "2026-12-10",
   "/services/fire-safety": "2026-12-10",
-  "/services/low-voltage": "2026-12-11",
+  "/services/low-voltage": "2026-12-26",
   "/services/ev-charger-installation": "2026-12-25",
   "/services/backup-power": "2026-12-25",
   "/services/network-infrastructure": "2026-12-10",

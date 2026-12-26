@@ -27,7 +27,7 @@ const groups = [
   },
   {
     label: { ka: "ქსელები და უსაფრთხოება", en: "Networks and security", ru: "Сети и безопасность" },
-    slugs: ["network-infrastructure", "low-voltage", "cctv-installation", "fire-safety"],
+    slugs: ["network-infrastructure", "low-voltage", "intercom-installation", "cctv-installation", "fire-safety"],
   },
   {
     label: { ka: "ენერგია და ინფრასტრუქტურა", en: "Power and infrastructure", ru: "Энергия и инфраструктура" },

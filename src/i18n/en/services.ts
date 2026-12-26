@@ -120,7 +120,7 @@ export const services: Record<string, ServiceText> = {
     ],
   },
   "low-voltage": {
-    title: "Access control and intercom installation in Tbilisi",
+    title: "Access control installation in Tbilisi",
     description: "Low-voltage systems in Tbilisi: access control, card entry, intercoms and low-voltage cabling for buildings.",
     shortTitle: "Low-voltage systems",
     summary: "Access control, intercoms and low-voltage infrastructure.",
@@ -129,14 +129,38 @@ export const services: Record<string, ServiceText> = {
     image: { src: "/images/projects/tbilisi-school-218/ceiling-cable-route.webp", alt: "Cable route along a concrete ceiling above a window at Tbilisi Public School No. 218", position: "center 32%", caption: founderWork },
     audience: ["Entrances of residential buildings", "Offices and business centres", "Schools and factories", "Low-voltage networks in new buildings"],
     sections: [
-      { heading: "What low-voltage systems are", paragraphs: ["These are the building systems that run on low voltage: cameras, access control, intercoms, computer networks and fire alarms. This page covers access control and intercoms. [Cameras](/services/cctv-installation), [networks](/services/network-infrastructure) and [fire alarms](/services/fire-safety) have their own pages."] },
+      { heading: "What low-voltage systems are", paragraphs: ["These are the building systems that run on low voltage: cameras, access control, intercoms, computer networks and fire alarms. This page covers access control. [Intercoms](/services/intercom-installation), [cameras](/services/cctv-installation), [networks](/services/network-infrastructure) and [fire alarms](/services/fire-safety) have their own pages."] },
       { heading: "What we install", paragraphs: ["We set up entry by card, code or phone, electric locks, intercoms and video intercoms. We run the low-voltage cables, install the equipment, label the technical nodes and check that everything works."] },
       { heading: "What the price depends on", paragraphs: ["The price depends on the number of entrances and doors, the type of equipment, the cable length and whether the system goes into a new or an existing building."] },
     ],
     faq: [
-      { question: "Do you install intercoms in apartment buildings?", answer: "Yes. We install intercoms and video intercoms in entrances and apartments." },
+      { question: "Do you install intercoms in apartment buildings?", answer: "Yes. We install intercoms and video intercoms in entrances and apartments. See [intercom installation](/services/intercom-installation)." },
       { question: "Can entry work by card or phone?", answer: "Yes. We set up access control opened by card, code or phone, depending on what the site needs." },
       { question: "Can you install cameras and access control together?", answer: "Yes. We often do cameras, access control and the network in one project, which saves time and cable." },
+    ],
+  },
+  "intercom-installation": {
+    title: "Intercom installation in Tbilisi",
+    description: `Intercom and video intercom installation in Tbilisi and Mtskheta for apartments, building entrances and private houses: cabling, door panel, screen and electric lock. Call ${primaryPhone.label}.`,
+    shortTitle: "Intercom installation",
+    summary: "Intercoms and video intercoms for apartments, building entrances and private houses.",
+    introduction: "We install intercoms and video intercoms: we run the cable, fit the devices, connect the electric lock and check that everything works.",
+    scope: ["Running the intercom cable", "Fitting the door panel at the entrance", "Installing the handset or screen in the apartment", "Connecting the electric lock and checking the system"],
+    aside: { title: "What we need to work out the price", text: "Send us the address and the number of apartments or entrances. Add photos of the door, the existing intercom and the place where the screen should go." },
+    audience: ["Apartments", "Entrances of residential buildings", "Private houses", "Offices"],
+    sections: [
+      { heading: "What intercom installation includes", paragraphs: [
+        "We fit the door panel at the entrance and a handset or video intercom screen inside. We run the cable, connect the electric lock and check the call, sound, picture and door release.",
+        "If the door should also open by card, code or phone, we set up [access control](/services/low-voltage) together with the intercom." ] },
+      { heading: "Planning the intercom during renovation", paragraphs: ["If you are [wiring a new apartment](/services/apartment-wiring), plan the intercom line before the walls are closed. The cable stays hidden and finished walls do not have to be cut."] },
+      { heading: "What the price depends on", paragraphs: ["The price depends on the type of intercom, the number of apartments and entrances, the cable length and whether the line is already in place or has to be run.", `Call or message us: ${callOutContacts("Hello! I need an intercom installed.")}.`] },
+      { heading: "Where we work", paragraphs: [areaText] },
+    ],
+    faq: [
+      { question: "Do you install an intercom in just one apartment?", answer: "Yes. If the building already has a shared system, we first check which handset or screen works with it." },
+      { question: "Do you install intercoms for a whole entrance?", answer: "Yes. We fit the door panel, run the lines to the apartments and connect the electric door lock." },
+      { question: "How is a video intercom different from a regular one?", answer: "With a regular intercom you only talk to the visitor. With a video intercom you also see them on the screen." },
+      { question: "Can you install an intercom and cameras together?", answer: "Yes. We often do the intercom, [cameras](/services/cctv-installation) and the network in one project." },
     ],
   },
   "cctv-installation": {
@@ -235,7 +259,7 @@ export const services: Record<string, ServiceText> = {
       { heading: "What the work includes", paragraphs: [
         "We start with a plan of points: where the bed, kitchen, TV, washing machine, air conditioner and water heater will stand. From that we plan the sockets, switches and lights and split the circuits so powerful appliances have their own line and breaker.",
         "Then we cut the channels, lay the cables in corrugated conduit, fit the back boxes, build the apartment board with breakers and residual current protection and check every circuit. After finishing works we fit the sockets, switches and lights." ] },
-      { heading: "Internet, TV and intercom", paragraphs: ["At the same stage we run [internet and network cables](/services/network-infrastructure) to the rooms, TV and [intercom](/services/low-voltage) lines, and prepare a place for the router. If you wish, we prepare lines for cameras, smart home devices and a future car charger. If the building has parking, it is worth thinking about an [EV charger](/services/ev-charger-installation) now."] },
+      { heading: "Internet, TV and intercom", paragraphs: ["At the same stage we run [internet and network cables](/services/network-infrastructure) to the rooms, TV and [intercom](/services/intercom-installation) lines, and prepare a place for the router. If you wish, we prepare lines for cameras, smart home devices and a future car charger. If the building has parking, it is worth thinking about an [EV charger](/services/ev-charger-installation) now."] },
       { heading: "What the price depends on", paragraphs: ["We visit the apartment, plan the points together and then prepare a price. It depends on the area, the number of electrical and low-voltage points, the wall material (concrete, block, brick), the type of ceiling, the contents of the board and whether you or we buy the materials."] },
       { heading: "Where we work", paragraphs: [areaText] },
     ],

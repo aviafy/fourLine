@@ -54,6 +54,17 @@
     <path d="M23 41l8 2m-8 3 8 2m-8 3 8 2"/>
     <ellipse cx="40" cy="51" rx="3" ry="4" fill="#a2c4ff"/>
   </symbol>
+  <symbol id="intercom-installation" viewBox="0 0 80 72">
+    <path fill="#dfebff" stroke="none" d="M6 55l34-12 33 12-35 14z"/>
+    <path fill="#a2c4ff" d="M21 10l10-5 30 8v44l-10 6-30-8z"/>
+    <path fill="#eff5ff" d="M21 10l10-5 30 8-10 6z"/>
+    <path fill="url(#ice)" d="M21 10l30 9v44l-30-8z"/>
+    <path fill="url(#blue)" d="M25 17l22 6.5v16L25 33z"/>
+    <circle cx="36" cy="26" r="3" fill="white"/>
+    <path fill="white" d="M30 33.5q1-5 6-3.5 5 1.5 6 7z"/>
+    <path d="M26 40l9 2.5m-9 1.5 9 2.5m-9 1.5 9 2.5"/>
+    <circle cx="43" cy="50" r="3.5" fill="#a2c4ff"/>
+  </symbol>
   <symbol id="cctv-installation" viewBox="0 0 80 72">
     <path fill="#e4eeff" stroke="none" d="M5 53l29-10 34 11-27 11z"/>
     <path fill="#87aefa" d="M10 32l8-3 8 4v21l-8 4-8-4z"/>

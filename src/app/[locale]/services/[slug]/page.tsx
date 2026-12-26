@@ -29,8 +29,8 @@ async function pageData(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const { locale, service } = await pageData(params);
-  return pageMetadata({ title: service.title, description: service.description, path: localPath(locale, `/services/${service.slug}`), image: service.image });
+  const { locale, site, service } = await pageData(params);
+  return pageMetadata({ title: service.title, description: service.description, path: localPath(locale, `/services/${service.slug}`), image: service.image ?? site.home.why.image });
 }
 
 export default async function LocalServicePage({ params }: Props) {
@@ -39,12 +39,12 @@ export default async function LocalServicePage({ params }: Props) {
   const contact = localPath(locale, "/contact");
   const priceTable = localPriceTable(locale, service.slug);
   const related = localProjects(locale).filter((project) => project.services.includes(service.slug)).slice(0, 2);
-  const pictured = related.find(({ origin, cover }) => origin === "voltnet" && cover?.src === service.image.src);
+  const pictured = related.find(({ origin, cover }) => origin === "voltnet" && cover && cover.src === service.image?.src);
   return (
     <>
       <LocalIntro locale={locale} items={[{ path: "/services", label: common.services }, { path, label: service.shortTitle }]}
         label={common.services} title={service.title} image={service.image}
-        visual={pictured && <ProjectPhoto locale={locale} image={service.image} project={pictured} />}
+        visual={pictured && service.image && <ProjectPhoto locale={locale} image={service.image} project={pictured} />}
         text={<ServiceOffer locale={locale} service={service} introduction={service.introduction} prices={priceTable} />} />
       <section className="section-pad"><div className="container detail-grid">
         <div><Label>{common.work}</Label><h2>{common.scope}</h2>

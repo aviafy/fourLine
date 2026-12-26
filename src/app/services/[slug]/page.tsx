@@ -9,6 +9,7 @@ import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, PageIntro, ProposalBanner, TextLink } from "@/components/shared";
 import { articlesForService } from "@/data/articles";
 import { businessSchema, company, serviceAreaSchema } from "@/data/company";
+import { imagery } from "@/data/images";
 import { publishedProjects } from "@/data/projects";
 import { networkCablingTitle, serviceBySlug, services } from "@/data/services";
 import { serviceContent } from "@/data/service-content";
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: Props) {
     title: content?.seoTitle ?? electrical?.title ?? network?.title ?? service.title,
     description: content?.seoDescription ?? electrical?.description ?? network?.description ?? service.summary,
     path: `/services/${slug}`,
-    image: service.image,
+    image: service.image ?? imagery.apartmentCeiling,
   });
 }
 
@@ -76,14 +77,14 @@ export default async function ServicePage({ params }: Props) {
   const related = publishedProjects.filter((project) => project.services.includes(slug)).slice(0, 2);
   const guides = articlesForService(slug);
   const others = services.filter((entry) => entry.slug !== slug).slice(0, 3);
-  const pictured = related.find(({ origin, cover }) => origin === "voltnet" && cover?.src === service.image.src);
+  const pictured = related.find(({ origin, cover }) => origin === "voltnet" && cover && cover.src === service.image?.src);
   return (
     <>
       <PageIntro items={[{ href: "/services", label: "მომსახურება" }, { href, label: network?.title ?? content?.breadcrumb ?? service.shortTitle }]}
         label="მომსახურება" title={electrical?.title ?? network?.title ?? content?.seoTitle ?? service.title}
         description={<ServiceOffer locale="ka" service={service} prices={content?.priceTable}
           introduction={electrical?.introduction ?? network?.introduction ?? service.introduction} />}
-        image={service.image} visual={projectPhoto ?? (pictured && <ProjectPhoto locale="ka" image={service.image} project={pictured} />)} />
+        image={service.image} visual={projectPhoto ?? (pictured && service.image && <ProjectPhoto locale="ka" image={service.image} project={pictured} />)} />
       <section className="section-pad">
         <div className="container detail-grid">
           <div><Label>სამონტაჟო სამუშაოები</Label><h2>სამუშაოს მოცულობა</h2>

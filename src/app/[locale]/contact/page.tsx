@@ -22,10 +22,10 @@ export default async function LocalContact({ params }: LocaleParams) {
           <Label>{company.name}</Label><h2 id="contact-details-title">{page.details}</h2>
           <address>
             <p><MapPin size={20} aria-hidden /><span><strong>{page.place}</strong><br />{page.area}</span></p>
-            {company.phones.map(({ label, number }) => (
+            {company.phones.map(({ label, number }, index) => (
               <span key={number} className="contact-phone">
                 <a href={`tel:${number}`}><Phone size={19} aria-hidden />{label}</a>
-                <a className="contact-messenger" href={whatsappUrl(number, whatsapp)} target="_blank" rel="noopener"><MessageCircle size={16} aria-hidden />WhatsApp</a>
+                {index === 0 && <a className="contact-messenger" href={whatsappUrl(number, whatsapp)} target="_blank" rel="noopener"><MessageCircle size={16} aria-hidden />WhatsApp</a>}
               </span>
             ))}
             {company.email && <a href={`mailto:${company.email}`}><Mail size={19} aria-hidden /><span>{company.email}</span></a>}

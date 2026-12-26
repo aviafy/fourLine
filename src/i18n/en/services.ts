@@ -1,4 +1,4 @@
-import { callOutContacts } from "@/data/company";
+import { callOutContacts, primaryPhone } from "@/data/company";
 import type { ServiceText } from "../types";
 
 const areaText = "We work in every district of Tbilisi: Vake, Saburtalo, Mtatsminda, Krtsanisi, Isani, Samgori, Didube, Chughureti, Nadzaladevi, Gldani, Tskneti and Okrokana, and also in and around Mtskheta: Zahesi, Tserovani, Saguramo and Natakhtari. Our team is based in Dighomi, so we get to Dighomi Massive, Dighomi 1–9, New Dighomi and Dighomi Chala the fastest.";
@@ -9,7 +9,7 @@ const contacts = callOutContacts("Hello! I need an electrician.");
 export const services: Record<string, ServiceText> = {
   "electrical-installation": {
     title: "Electrical installation in Tbilisi",
-    description: "Electrical installation and wiring in Tbilisi for apartments, houses, offices and new buildings: cable routes, power and lighting circuits, earthing. Call +995 544 557 444.",
+    description: `Electrical installation and wiring in Tbilisi for apartments, houses, offices and new buildings: cable routes, power and lighting circuits, earthing. Call ${primaryPhone.label}.`,
     shortTitle: "Electrical installation",
     summary: "Power and lighting circuits in residential and commercial buildings.",
     introduction: "We carry out electrical installation in residential and commercial buildings for homeowners, developers and general contractors in Tbilisi. We work to the agreed design.",
@@ -37,7 +37,7 @@ export const services: Record<string, ServiceText> = {
   },
   "electrician-call-out": {
     title: "Electrician call-out in Tbilisi",
-    description: "Electrician call-out in Tbilisi and Mtskheta from 100 ₾: sockets, switches, breakers, chandeliers, fuse boxes and power cuts. Every day 9:00–24:00. Call +995 544 557 444.",
+    description: `Electrician call-out in Tbilisi and Mtskheta from 100 ₾: sockets, switches, breakers, chandeliers, fuse boxes and power cuts. Every day 9:00–24:00. Call ${primaryPhone.label}.`,
     shortTitle: "Electrician call-out",
     summary: "An electrician for your apartment, house or office: sockets, breakers, chandelier replacement and power cuts. From 100 ₾, every day 9:00–24:00.",
     introduction: "We replace sockets and breakers, install lights and find out why the power keeps tripping.",

@@ -19,7 +19,7 @@ export const company: Company = {
   city: "თბილისი",
   country: "საქართველო",
   serviceArea: "თბილისი და მსხვილი პროექტები საქართველოს მასშტაბით",
-  phones: (phoneLabels?.length ? phoneLabels : ["+995 544 557 444", "+995 544 558 444"])
+  phones: (phoneLabels?.length ? phoneLabels : ["+995 544 55 84 44", "+995 544 557 444"])
     .map((label) => ({ label, number: label.replace(/[^+\d]/g, "") })),
   email: process.env.VOLTNET_EMAIL?.trim() || "info@voltnet.ge",
   facebook: "https://www.facebook.com/Voltnetelectrics",
@@ -29,6 +29,8 @@ export const company: Company = {
   logoPath: "/images/voltnet-wordmark.svg",
   description: "ელექტროსამონტაჟო სამუშაოები და სუსტი დენების სისტემები და ელექტრომობილის დამტენების მონტაჟი საცხოვრებელი და კომერციული ობიექტებისთვის თბილისში და საქართველოს მასშტაბით.",
 };
+
+export const primaryPhone = company.phones[0];
 
 /** schema.org address: no street, VoltNet has no office. Google requires it on every LocalBusiness item. */
 export const addressSchema = { "@type": "PostalAddress", addressLocality: "Tbilisi", addressRegion: "Tbilisi", addressCountry: "GE" };

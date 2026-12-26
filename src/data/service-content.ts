@@ -1,5 +1,5 @@
 import { apartmentPrices, apartmentPriceSummary } from "./apartment-prices";
-import { callOutContacts } from "@/data/company";
+import { callOutContacts, primaryPhone } from "@/data/company";
 // Long-form SEO content and FAQ for each service page.
 // Every statement here describes how VoltNet works; review prices, timelines and guarantees with the owners before adding any.
 
@@ -45,7 +45,7 @@ const contacts = callOutContacts("გამარჯობა! ელექტ�
 export const serviceContent: Record<string, ServiceContent> = {
   "electrical-installation": {
     seoTitle: "ელექტრო სამონტაჟო სამუშაოები თბილისში",
-    seoDescription: "ელექტრო სამონტაჟო სამუშაოები თბილისში: ელექტროგაყვანილობა, დენის გაყვანა და ელექტრომონტაჟი. ბინები, სახლები, ოფისები და ახალი შენობები. დაგვირეკეთ +995 544 557 444.",
+    seoDescription: `ელექტრო სამონტაჟო სამუშაოები თბილისში: ელექტროგაყვანილობა, დენის გაყვანა და ელექტრომონტაჟი. ბინები, სახლები, ოფისები და ახალი შენობები. დაგვირეკეთ ${primaryPhone.label}.`,
     audience: ["ახალი საცხოვრებელი და კომერციული შენობები", "ბინისა და სახლის სრული ელექტროგაყვანილობა რემონტის დროს", "ოფისები, მაღაზიები და რესტორნები", "ძველი გაყვანილობის შეცვლა"],
     sections: [
       {
@@ -141,7 +141,7 @@ export const serviceContent: Record<string, ServiceContent> = {
   "electrician-call-out": {
     startingPrice: 100,
     seoTitle: "ელექტრიკი გამოძახებით თბილისში",
-    seoDescription: "ელექტრიკი გამოძახებით თბილისსა და მცხეთაში 100 ₾-დან: როზეტი, ამომრთველი, ავტომატი, ჭაღის დაკიდება, ბოილერი და დენის გათიშვის მიზეზის პოვნა. ყოველდღე 9:00–24:00. დაგვირეკეთ +995 544 557 444.",
+    seoDescription: `ელექტრიკი გამოძახებით თბილისსა და მცხეთაში 100 ₾-დან: როზეტი, ამომრთველი, ავტომატი, ჭაღის დაკიდება, ბოილერი და დენის გათიშვის მიზეზის პოვნა. ყოველდღე 9:00–24:00. დაგვირეკეთ ${primaryPhone.label}.`,
     updated: "2026-12-25",
     aside: { title: "რა მოგვწეროთ გამოძახებამდე", text: "მოკლედ აღწერეთ პრობლემა, გამოგვიგზავნეთ ფარის ან დაზიანებული ადგილის ფოტო WhatsApp-ზე და მოგვწერეთ მისამართი. ასე წინასწარ გვეცოდინება, რა ხელსაწყო და მასალაა საჭირო." },
     audience: ["ბინები და კერძო სახლები", "გასაქირავებელი ბინები", "ოფისები და მაღაზიები", "კაფეები და რესტორნები"],

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, EvCharger, Plug } from "lucide-react";
+import { ArrowUpRight, Calculator, EvCharger, Plug } from "lucide-react";
+import { apartmentCalculatorPath } from "@/data/apartment-prices";
 import { dictionary } from "@/i18n";
 import { localPath, type Locale } from "@/i18n/config";
 
@@ -19,6 +20,14 @@ const georgian = {
 export function HomeOffers({ locale }: { locale: Locale }) {
   const { callOut, ev } = locale === "ka" ? georgian : dictionary(locale).site.home;
   const offers = [
+    ...(locale === "ka" ? [{
+      heading: "რა დაჯდება თქვენი ბინის ელექტროგაყვანილობა?",
+      text: "ნახეთ ხელობის საწყისი ფასი და მოითხოვეთ ინდივიდუალური შეთავაზება.",
+      more: "გამოთვალეთ ფასი",
+      path: apartmentCalculatorPath,
+      Icon: Calculator,
+      id: "calculator-band",
+    }] : []),
     { ...callOut, path: "/services/electrician-call-out", Icon: Plug, id: "call-out-band" },
     { ...ev, path: "/services/ev-charger-installation", Icon: EvCharger, id: "ev-band" },
   ];

@@ -72,6 +72,9 @@ export function ServiceOffer({ locale, service, introduction, prices }: {
         <strong>{locale === "ka" ? `${price} ₾-დან` : dictionary(locale).site.from(price)}</strong>
         <span>{terms[slug]}</span>
         <a href="#pricing">{text.details}<ArrowDown size={15} aria-hidden /></a>
+        {locale === "ka" && slug === "apartment-wiring" && <a href="#calculator">
+          გამოთვალეთ ფასი<ArrowDown size={15} aria-hidden />
+        </a>}
       </div>}
       <p>{introduction}</p>
       {phone && <div className={styles.actions}>

@@ -1,19 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ApartmentCalculator } from "@/components/apartment-calculator";
+import calculatorStyles from "@/components/apartment-calculator.module.css";
 import { ArticleGrid } from "@/components/article-card";
 import { ProjectCard } from "@/components/projects";
 import { RichText, plainText } from "@/components/rich-text";
 import { PriceTable, ProjectPhoto, ServiceContactBar, ServiceOffer } from "@/components/service-offer";
 import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, PageIntro, ProposalBanner, TextLink } from "@/components/shared";
+import { apartmentPriceBand, startingPrice } from "@/data/apartment-prices";
 import { articlesForService } from "@/data/articles";
-import { businessSchema, company, serviceAreaSchema } from "@/data/company";
+import { businessSchema, company, primaryPhone, serviceAreaSchema } from "@/data/company";
 import { imagery } from "@/data/images";
 import { publishedProjects } from "@/data/projects";
 import { networkCablingTitle, serviceBySlug, services } from "@/data/services";
 import { serviceContent } from "@/data/service-content";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { proposalDeliveryReady } from "@/lib/proposal-delivery";
 import styles from "./service.module.css";
 
 interface Props { params: Promise<{ slug: string }> }
@@ -76,6 +80,8 @@ export default async function ServicePage({ params }: Props) {
   const href = `/services/${slug}`;
   const related = publishedProjects.filter((project) => project.services.includes(slug)).slice(0, 2);
   const guides = articlesForService(slug);
+  const showCalculator = slug === "apartment-wiring" && Boolean(content?.priceTable);
+  const example = showCalculator ? apartmentPriceBand(70) : undefined;
   const others = services.filter((entry) => entry.slug !== slug).slice(0, 3);
   const pictured = related.find(({ origin, cover }) => origin === "voltnet" && cover && cover.src === service.image?.src);
   return (
@@ -98,9 +104,21 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
       {content && <section className={`section-pad ${styles.longform}`}>
+        {showCalculator && content.priceTable && <div className="container">
+          <PriceTable prices={content.priceTable} />
+          <section id="calculator" aria-labelledby="calculator-title" className={calculatorStyles.section}>
+            <h2 id="calculator-title">ბინის ელექტროგაყვანილობის ფასის კალკულატორი</h2>
+            <p>მიუთითეთ ფართობი და ბინის მდგომარეობა. საწყისი ფასები ვრცელდება 40–120 მ² თეთრ კარკასზე თბილისსა და მცხეთაში.</p>
+            <ApartmentCalculator deliveryReady={proposalDeliveryReady()} phone={primaryPhone?.number} />
+            {example && <p className={calculatorStyles.example}>
+              70 მ² თეთრ კარკასში ხელობა მინიმალური პაკეტით {startingPrice(example.basic)} იწყება,
+              კომფორტული პაკეტით კი {startingPrice(example.comfort)}.
+            </p>}
+          </section>
+        </div>}
         <div className="container detail-grid">
           <div>
-            {content.priceTable && <PriceTable prices={content.priceTable} />}
+            {!showCalculator && content.priceTable && <PriceTable prices={content.priceTable} />}
             {content.sections.map((section) => (
               <div id={section.id} key={section.heading} className={styles.block}>
                 <h2>{section.heading}</h2>

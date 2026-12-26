@@ -118,6 +118,7 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .offer-band h2 { font-size: 1.35rem; margin: 0 0 .35rem; color: #fff; }
 .offer-band p { margin: 0; color: #c9d6ea; }
 .call-out-band { background: #16356b; }
+.calculator-band { background: #1748bc; }
 .offer-band-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.1); flex: none; }
 @media (max-width: 700px) {
   .offer-band { padding-block: 22px 12px; }

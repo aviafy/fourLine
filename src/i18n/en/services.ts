@@ -278,7 +278,7 @@ export const services: Record<string, ServiceText> = {
   },
   "generator-installation": {
     title: "Generator installation in Tbilisi: ATS and connection",
-    description: `Generator connection for homes, shops and offices in Tbilisi and Mtskheta: automatic start (ATS), backup circuits in the board, single and three-phase. Call ${primaryPhone.label}.`,
+    description: `Generator connection with automatic start (ATS) from 1,500 ₾ in Tbilisi and Mtskheta: homes, shops, offices. Backup circuits, single and three-phase. Call ${primaryPhone.label}.`,
     shortTitle: "Generators and ATS",
     summary: "Generator connection and automatic start (ATS) for homes, shops, offices and factories.",
     introduction: "We connect a generator to your distribution board and set up automatic start (ATS). In a power cut, the circuits you need keep running.",
@@ -297,7 +297,7 @@ export const services: Record<string, ServiceText> = {
         "A generator must not be connected to the house wiring without a transfer switch. Current can flow out to the street line and endanger the electricians working on it, and the generator can be damaged when the grid returns. An ATS or a manual switch always keeps the grid and the generator apart.",
         "The generator has to stand outdoors or in a purpose-built, well-ventilated room: the exhaust gas is deadly." ] },
       { heading: "A generator, a UPS or both", paragraphs: ["A generator suits long cuts and large loads, but it takes a few seconds to start. A computer, server or camera will switch off in that time unless a [UPS](/services/backup-power) protects it. If the load is small and cuts last a few hours, an [inverter with batteries](/services/backup-power) may suit you better."] },
-      { heading: "What the price depends on", paragraphs: ["The price depends on the generator's power, single-phase or three-phase supply, the type of switch, the cable length and the number of backup circuits in the board.", `Call or message us: ${callOutContacts("Hello! I need a generator connected.")}.`] },
+      { id: "pricing", heading: "What generator connection costs", paragraphs: ["Connecting a generator with an ATS starts at an indicative 1,500 ₾. This is labour only, excluding VAT. The generator, ATS, cable and other materials are extra.", "The exact price depends on the generator's power, single-phase or three-phase supply, the type of switch, the cable length and the number of backup circuits in the board.", `Call or message us: ${callOutContacts("Hello! I need a generator connected.")}.`] },
       { heading: "Where we work", paragraphs: [areaText] },
     ],
     photos: [{ src: "/images/work/generator-mccb.webp", alt: "Generator output circuit breaker and current transformers", caption: "Connecting a generator: circuit breaker and current transformers" }],
@@ -311,7 +311,7 @@ export const services: Record<string, ServiceText> = {
   },
   "backup-power": {
     title: "UPS and inverter installation in Tbilisi",
-    description: `Uninterruptible power supplies (UPS) and battery inverters for homes, offices and shops in Tbilisi and Mtskheta: sizing, installation and connection to the board. Call ${primaryPhone.label}.`,
+    description: `UPS installation from 100 ₾ and battery inverters for homes, offices and shops in Tbilisi and Mtskheta. Call ${primaryPhone.label}.`,
     shortTitle: "UPS and inverters",
     summary: "Uninterruptible power supplies (UPS) and battery inverters for homes, offices and shops.",
     introduction: "We install UPS units and battery inverters so that the boiler, internet, computers, cameras and till keep running in a power cut.",
@@ -327,7 +327,7 @@ export const services: Record<string, ServiceText> = {
       { heading: "How we work", paragraphs: [
         "First we establish what has to run and for how long, and calculate the power and battery capacity. Then we separate the backup circuits in the board, install the UPS or inverter, connect the batteries and test the switchover with a real power-off.",
         "Usually only the important load stays on the backup line. That makes the system cheaper and the battery lasts longer." ] },
-      { heading: "What the price depends on", paragraphs: ["The price depends on the power of the load, how long it has to run, the type and capacity of the batteries and the number of backup circuits in the board.", `Call or message us: ${callOutContacts("Hello! I need a UPS or an inverter installed.")}.`] },
+      { id: "pricing", heading: "What UPS and inverter installation costs", paragraphs: ["UPS installation starts at an indicative 100 ₾. This is labour only: the UPS itself, cable and other materials are extra. We price battery inverters and backup circuits in the board after seeing the site.", "The exact price depends on the power of the load, how long it has to run, the type and capacity of the batteries and the number of backup circuits in the board.", `Call or message us: ${callOutContacts("Hello! I need a UPS or an inverter installed.")}.`] },
       { heading: "Where we work", paragraphs: [areaText] },
     ],
     faq: [
@@ -357,7 +357,7 @@ export const services: Record<string, ServiceText> = {
       { heading: "What happens to the surplus energy", paragraphs: [
         "You apply for the grid connection at your distribution company. New small plants are moving from the earlier net metering to net billing: the energy you send to the grid is no longer deducted from your use, and you are paid for it separately.",
         "A system therefore pays off better when you use the energy during the day, for example for appliances, air conditioning or [charging an electric car](/services/ev-charger-installation). The rules are changing, so check the current terms and price with your distribution company before applying." ] },
-      { heading: "What the price depends on", paragraphs: ["The price depends on the number of panels, the type of roof, the inverter, the battery, the cable length and the condition of the distribution board.", `Call or message us: ${callOutContacts("Hello! I would like solar panels installed.")}.`] },
+      { id: "pricing", heading: "What solar panel installation costs", paragraphs: ["We give the price of a solar installation after inspecting the site. It depends on the number of panels, the type of roof, the inverter, the battery, the cable length and the condition of the distribution board.", `Call or message us: ${callOutContacts("Hello! I would like solar panels installed.")}.`] },
       { heading: "Where we work", paragraphs: [areaText] },
     ],
     faq: [

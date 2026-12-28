@@ -16,6 +16,8 @@ const copy = {
     "ev-charger-installation": "სახლში სტანდარტული მონტაჟი. დამტენი და მასალები ცალკე ითვლება.",
     "apartment-wiring": "40–60 მ² ბინის მინიმალური პაკეტი. მასალები ცალკე ითვლება.",
     "cctv-installation": "ერთი კამერის მონტაჟი. კამერა, ჩამწერი და კაბელი ცალკე ითვლება.",
+    "generator-installation": "გენერატორის მიერთება ATS-ით, საორიენტაციო ფასი. მოწყობილობა, მასალები და დღგ ცალკე ითვლება.",
+    "backup-power": "UPS-ის მონტაჟი, საორიენტაციო ფასი. UPS და მასალები ცალკე ითვლება.",
   },
   en: {
     details: "Pricing details", message: "Hello! I’d like to ask about",
@@ -23,6 +25,8 @@ const copy = {
     "ev-charger-installation": "Standard home installation. Charger and materials are extra.",
     "apartment-wiring": "Basic wiring for a 40–60 m² apartment. Materials are extra.",
     "cctv-installation": "Installation of one camera. Camera, recorder and cable are extra.",
+    "generator-installation": "Generator connection with an ATS, indicative price. Equipment, materials and VAT are extra.",
+    "backup-power": "UPS installation, indicative price. The UPS and materials are extra.",
   },
   ru: {
     details: "Подробнее о цене", message: "Здравствуйте! Меня интересует",
@@ -30,6 +34,8 @@ const copy = {
     "ev-charger-installation": "Стандартный монтаж дома. Станция и материалы оплачиваются отдельно.",
     "apartment-wiring": "Базовая проводка для квартиры 40–60 м². Материалы оплачиваются отдельно.",
     "cctv-installation": "Монтаж одной камеры. Камера, регистратор и кабель оплачиваются отдельно.",
+    "generator-installation": "Подключение генератора с АВР, ориентировочная цена. Оборудование, материалы и НДС оплачиваются отдельно.",
+    "backup-power": "Монтаж ИБП, ориентировочная цена. ИБП и материалы оплачиваются отдельно.",
   },
 };
 

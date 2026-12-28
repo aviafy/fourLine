@@ -63,7 +63,7 @@ export const projects: Project[] = [
     buildingType: "საგანმანათლებლო დაწესებულება",
     location: "ბათუმი, დემეტრე თავდადებულის ქუჩა №61",
     overview: "ბათუმის №21 საჯარო სკოლის ახალ შენობაში შესრულდა სრული ელექტროსამონტაჟო სამუშაოები და მოეწყო საკომუნიკაციო და უსაფრთხოების სისტემები. სამუშაოების დასრულების შემდეგ ობიექტი 112-მა ჩაიბარა.",
-    services: ["electrical-installation", "distribution-panels", "fire-safety", "low-voltage", "network-infrastructure", "complete-building-systems"],
+    services: ["electrical-installation", "distribution-panels", "fire-safety", "low-voltage", "network-infrastructure", "generator-installation", "complete-building-systems"],
     scope: [
       "შენობის სრული ელექტრომონტაჟი და ვენტილაციის მართვის ფარების აწყობა.",
       "ლიფტის შახტსა და კიბის უჯრედში ჰაერის დაწნევის ვენტილატორების მოწყობა.",

@@ -9,12 +9,12 @@ import { serviceContent } from "./service-content";
 const pageDates: Record<string, string> = {
   "/": "2026-12-26",
   "/about": "2026-12-26",
-  "/services": "2026-12-26",
+  "/services": "2026-12-28",
   "/shop": "2026-12-11",
   "/vacancies": "2026-12-24",
   "/contact": "2026-12-25",
-  "/projects": "2026-12-25",
-  "/projects/batumi-school-21": "2026-11-20",
+  "/projects": "2026-12-28",
+  "/projects/batumi-school-21": "2026-12-28",
   "/projects/tbilisi-school-218": "2026-11-20",
   "/projects/ev-charger-vashlijvari": "2026-12-23",
   "/services/electrical-installation": "2026-12-22",
@@ -22,7 +22,6 @@ const pageDates: Record<string, string> = {
   "/services/fire-safety": "2026-12-10",
   "/services/low-voltage": "2026-12-26",
   "/services/ev-charger-installation": "2026-12-25",
-  "/services/backup-power": "2026-12-25",
   "/services/network-infrastructure": "2026-12-10",
   "/services/complete-building-systems": "2026-12-10",
 };

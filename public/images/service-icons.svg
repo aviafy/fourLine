@@ -118,6 +118,26 @@
     <path fill="url(#blue)" d="M33 29l-12 12 9 2-1 11 12-15-8-2 3-8zM19 16v-6l5-3 9 3v6l-5 3zm26 7v-6l5-3 9 3v6l-5 3z"/>
     <path d="M59 39l8-4m-8 10 8-4m-8 10 8-4"/>
   </symbol>
+  <symbol id="generator-installation" viewBox="0 0 80 72">
+    <path fill="#deebff" stroke="none" d="M4 54l28-12 44 12-31 14z"/>
+    <path fill="#94baff" d="M10 26l16-8 44 12v24l-16 8-44-12z"/>
+    <path fill="url(#ice)" d="M10 26l44 12v24L10 50z"/>
+    <path fill="white" d="M10 26l16-8 44 12-16 8z"/>
+    <path fill="url(#blue)" d="M16 33l17 4.6v14L16 47z"/>
+    <path stroke="white" d="M19 38l11 3m-11 1 11 3m-11 1 11 3"/>
+    <circle cx="44" cy="48" r="5.5" fill="white"/>
+    <path d="M44 48l2.5-3M60 43l5-2.5m-5 6.5 5-2.5m-5 6.5 5-2.5"/>
+    <path fill="#a2c4ff" d="M56 27V13l4-2 4 2v14l-4 2z"/>
+  </symbol>
+  <symbol id="solar-panels" viewBox="0 0 80 72">
+    <path fill="#deebff" stroke="none" d="M4 56l34-11 38 11-33 13z"/>
+    <circle cx="62" cy="14" r="7" fill="url(#ice)"/>
+    <path d="M62 2v2m0 20v2M50 14h2m20 0h2M53.5 5.5l1.5 1.5m14 14 1.5 1.5M70.5 5.5 69 7"/>
+    <path fill="#94baff" d="M35 47l6-2v15l-6 2zm18-1 5-2v13l-5 2z"/>
+    <path fill="#94baff" d="M6 45l54 8 14-24v4L61 58 6 49z"/>
+    <path fill="url(#blue)" d="M6 45l17-24 51 8-14 24z"/>
+    <path stroke="white" d="M23 47.5l15-24m3 26.7 15-24M12 37l54 8M17.5 29l53 8"/>
+  </symbol>
   <symbol id="complete-building-systems" viewBox="0 0 80 72">
     <path fill="#deebff" stroke="none" d="M5 53l30-12 42 13-31 14z"/>
     <path fill="#93baff" d="M15 12l20-8 25 7v44L40 65 15 57z"/>

@@ -31,7 +31,7 @@ const groups = [
   },
   {
     label: { ka: "ენერგია და ინფრასტრუქტურა", en: "Power and infrastructure", ru: "Энергия и инфраструктура" },
-    slugs: ["ev-charger-installation", "backup-power", "complete-building-systems"],
+    slugs: ["ev-charger-installation", "solar-panels", "generator-installation", "backup-power", "complete-building-systems"],
   },
 ];
 const labels = {

@@ -64,6 +64,7 @@ export const site: SiteText = {
       { heading: "Which service do you need?", paragraphs: [
         "Bought a white-frame or black-frame apartment and starting the renovation? Begin with [new apartment wiring](/services/apartment-wiring), where you will find the list of work and indicative prices.",
         "Do you drive an electric car? We install [chargers](/services/ev-charger-installation) in private houses, building parking and businesses. If a socket, breaker or light has failed, [call an electrician](/services/electrician-call-out).",
+        "Frequent power cuts? For large loads and long cuts we connect a [generator](/services/generator-installation); for the boiler, internet and computers we install a [UPS or inverter](/services/backup-power). We also install [solar panels](/services/solar-panels).",
         "An office, shop or building under construction often needs electrical installation, a [fire alarm](/services/fire-safety), [cameras](/services/cctv-installation) and a [network](/services/network-infrastructure) at the same time. On such sites we do everything as [one package](/services/complete-building-systems).",
       ] },
       { heading: "Why one team is convenient", paragraphs: [
@@ -80,7 +81,7 @@ export const site: SiteText = {
       { heading: "The work in these projects", paragraphs: ["Two of the projects are public schools and one is an electric car charger in Tbilisi. The new building of Batumi School No. 21 received its complete electrical installation, ventilation control panels and an automatic transfer switch (ATS) for the generator. Tbilisi School No. 218 received metal cable trays, a fire detector circuit, CCTV and an internet network. In Vashlijvari we replaced an old car charger with a [new three-phase one](/services/ev-charger-installation)."] },
       { heading: "Experience we bring to your site", paragraphs: [
         "In a school many systems work in one building at the same time, so the cable routes, boards and order of installation have to be planned in advance. We take the same approach in apartments, offices and commercial spaces.",
-        "If you need similar work, see [complete building systems](/services/complete-building-systems), [fire alarms](/services/fire-safety) and [backup power](/services/backup-power), or [contact us](/contact) and tell us about your site.",
+        "If you need similar work, see [complete building systems](/services/complete-building-systems), [fire alarms](/services/fire-safety) and [generator connection](/services/generator-installation), or [contact us](/contact) and tell us about your site.",
       ] },
     ],
   },

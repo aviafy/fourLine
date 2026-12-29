@@ -28,11 +28,19 @@ export const site: SiteText = {
   home: {
     title: "Electrician and electrical installation company in Tbilisi | VoltNet",
     description: "Electrical and low-voltage installation in Tbilisi: wiring, EV chargers, network cabling, fire alarms and CCTV for homes, offices and construction projects.",
-    headline: ["Electrical and", "low-voltage systems"], lead: "Installation for construction and renovation projects",
+    headline: ["Electrical and", "low-voltage systems"], lead: "Electric car chargers, solar panels, backup power, UPS, generators, wiring for newly built apartments and lighting in Tbilisi and Mtskheta.",
     hero: { src: "/images/projects/batumi-school-21/ceiling-installation.webp", alt: "Ceiling lighting and a ventilation duct during installation at Batumi Public School No. 21", caption: "Batumi School No. 21, the founders' earlier project" },
-    tiles: { "electrical-installation": "Electrical wiring and installation", "fire-safety": "Fire alarm systems", "network-infrastructure": "Internet and computer network cabling", "cctv-installation": "CCTV and security systems" },
-    callOut: { heading: "Electrician call-out in Tbilisi", text: "Sockets, breakers, chandeliers and power cuts. From 100 ₾, every day 9:00–24:00.", more: "Call an electrician" },
-    ev: { heading: "EV charger installation", text: "At home, in building parking and for business. All brands, Type 2 and GB/T. Installation from 250 ₾.", more: "Learn more" },
+    services: {
+      cards: [
+        { slug: "ev-charger-installation", title: "EV chargers", text: "At home, in apartment buildings and for business. All brands, Type 2 and GB/T. From 250 ₾." },
+        { slug: "solar-panels", title: "Solar panels", text: "Roof mounting, inverter, battery and connection." },
+        { slug: "backup-power", title: "Backup power", text: "[Generator with an automatic transfer switch (ATS)](/services/generator-installation), UPS and inverter." },
+        { slug: "cctv-installation", title: "CCTV and security", text: "Cameras you can view on your phone, intercom and access control." },
+        { slug: "apartment-wiring", title: "Full white-frame wiring", text: "Wiring, distribution board and low-voltage systems together. From 1200 ₾." },
+        { slug: "fire-safety", title: "Fire alarm and networks", text: "For buildings and businesses." },
+      ],
+      smallJobs: "Electrician: diagnostics and quick repairs: power cuts, breakers, sockets, chandeliers. From 100 ₾, every day 9:00–24:00.",
+    },
     intro: { heading: "Electrical systems for modern buildings", text: "We work with homeowners, developers and general contractors in Tbilisi. We take on large projects across Georgia.", link: "Meet VoltNet" },
     portfolio: { label: "Portfolio", heading: "Selected projects" },
     why: { label: "Working together", heading: "Why VoltNet",

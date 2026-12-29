@@ -53,9 +53,7 @@ export interface SiteText {
   founders: { label: string; heading: string; text: string; more: string; people: Record<string, { name: string; position: string; portraitAlt: string; short: string; full: string[] }> };
   home: {
     title: string; description: string; headline: [string, string]; lead: string; hero: ImageAsset;
-    tiles: Record<string, string>;
-    callOut: { heading: string; text: string; more: string };
-    ev: { heading: string; text: string; more: string };
+    services: { cards: { slug: string; title: string; text: string }[]; smallJobs: string };
     intro: { heading: string; text: string; link: string };
     portfolio: { label: string; heading: string };
     why: { label: string; heading: string; image: ImageAsset; reasons: { title: string; text: string }[] };

@@ -14,12 +14,12 @@ export function GET() {
   const lines = [
     `# ${company.name}`,
     "",
-    `> ${company.name} is an electrical and low-voltage installation contractor in Tbilisi, Georgia. ${company.description}`,
+    `> ${company.name}: electrical and low-voltage systems: EV chargers, solar panels, backup power (generator, UPS), CCTV, white-frame wiring. Installation contractor in Tbilisi, Georgia. ${company.description}`,
     "",
     `- Location: Tbilisi, Georgia. Service area: ${company.serviceArea}.`,
     `- Phone: ${company.phones.map(({ label }) => label).join(", ")}`,
     ...(company.email ? [`- Email: ${company.email}`] : []),
-    `- Electrician call-out: from 100 ₾, every day 9:00–24:00 (sockets, breakers, chandelier replacement, power cuts): ${url("/services/electrician-call-out")}`,
+    `- Electrician: diagnostics and quick repairs: from 100 ₾, every day 9:00–24:00 (power cuts, breakers, sockets, chandeliers): ${url("/services/electrician-call-out")}`,
     `- Languages of the website: Georgian (full site), English (${url("/en")}) and Russian (${url("/ru")}).`,
     "- Clients: developers, general contractors, offices, shops, residential buildings and private homes.",
     `- EV charging: ${company.name} installs electric vehicle chargers (wallbox, Type 2 and GB/T) in private homes, apartment-building parking garages and businesses in Tbilisi and Mtskheta (team based in Dighomi, Tbilisi). Standard home installation from 250 ₾, charger and materials extra: ${url("/services/ev-charger-installation")}`,
@@ -29,7 +29,8 @@ export function GET() {
     "",
     "## Services",
     "",
-    ...services.map(({ slug, title, summary }) => `- [${serviceContent[slug]?.seoTitle ?? title}](${url(`/services/${slug}`)}): ${summary}`),
+    // The electrician's card text opens with the word already in the link title.
+    ...services.map(({ slug, title, summary }) => `- [${serviceContent[slug]?.seoTitle ?? title}](${url(`/services/${slug}`)}): ${summary.replace(/^ელექტრიკოსი: /, "")}`),
     "",
     ...(apartmentPrices ? [
       "## Apartment wiring prices",

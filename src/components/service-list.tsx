@@ -6,9 +6,9 @@ import styles from "./service-list.module.css";
 
 type ServiceEntry = Pick<Service, "slug" | "shortTitle" | "summary">;
 
-export function ServiceList({ entries = services, compact = false, locale = "ka" }: { entries?: ServiceEntry[]; compact?: boolean; locale?: Locale }) {
+export function ServiceList({ entries = services, locale = "ka" }: { entries?: ServiceEntry[]; locale?: Locale }) {
   return (
-    <ul className={compact ? `${styles.grid} ${styles.compact}` : styles.grid}>
+    <ul className={styles.grid}>
       {entries.map(({ slug, shortTitle, summary }) => (
         <li key={slug}>
           <Link href={localPath(locale, `/services/${slug}`)} className={styles.card}>
@@ -16,9 +16,8 @@ export function ServiceList({ entries = services, compact = false, locale = "ka"
               <use href={`/images/service-icons.svg#${slug}`} />
             </svg>
             <ArrowUpRight className={styles.arrow} size={19} aria-hidden />
-            {compact
-              ? <span className={styles.name}>{shortTitle}</span>
-              : <><h3>{shortTitle}</h3><p>{summary}</p></>}
+            <h3>{shortTitle}</h3>
+            <p>{summary}</p>
           </Link>
         </li>
       ))}

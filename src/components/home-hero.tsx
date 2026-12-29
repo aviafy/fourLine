@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { company, whatsappUrl } from "@/data/company";
 import { imagery } from "@/data/images";
 import { localPath, ui, type Locale } from "@/i18n/config";
@@ -9,17 +9,17 @@ import styles from "./home-hero.module.css";
 const copy = {
   ka: {
     alt: imagery.hero.alt, caption: "საილუსტრაციო ვიზუალი",
-    services: "მომსახურება", projects: "პროექტები",
+    discuss: "პროექტის განხილვა", services: "სერვისები",
     network: "ქსელები", lighting: "განათება", panels: "ელექტროფარები",
   },
   en: {
     alt: "Cutaway of a modern building showing electrical wiring and cable trays", caption: "Illustration",
-    services: "Services", projects: "Projects",
+    discuss: "Discuss a project", services: "Services",
     network: "Networks", lighting: "Lighting", panels: "Distribution boards",
   },
   ru: {
     alt: "Современное здание в разрезе с электропроводкой и кабельными лотками", caption: "Иллюстрация",
-    services: "Услуги", projects: "Проекты",
+    discuss: "Обсудить проект", services: "Услуги",
     network: "Сети", lighting: "Освещение", panels: "Электрощиты",
   },
 };
@@ -43,17 +43,14 @@ export function HomeHero({ locale, headline, lead }: {
           <span className={styles.tagline} lang="en">Electrical &amp; low voltage systems</span>
           <h1>{headline[0]} <span>{headline[1]}</span></h1>
           <p>{lead}</p>
-          {phone && (
-            <div className={styles.contact}>
-              <a className="button button-accent" href={`tel:${phone.number}`}><Phone size={18} aria-hidden />{phone.label}</a>
+          <div className={styles.actions}>
+            <Link className="button button-accent" href={localPath(locale, "/contact#proposal")}>{text.discuss}<ArrowUpRight size={17} aria-hidden /></Link>
+            {phone && (
               <a className="button button-glass" href={whatsappUrl(phone.number, ui[locale].greeting)} target="_blank" rel="noopener">
                 <MessageCircle size={18} aria-hidden />WhatsApp
               </a>
-            </div>
-          )}
-          <div className={styles.browse}>
-            <Link className="button button-accent" href={localPath(locale, "/services")}>{text.services}<ArrowUpRight size={17} aria-hidden /></Link>
-            <Link className="button button-glass" href={localPath(locale, "/projects")}>{text.projects}<ArrowUpRight size={17} aria-hidden /></Link>
+            )}
+            <Link className="button button-glass" href={localPath(locale, "/services")}>{text.services}<ArrowUpRight size={17} aria-hidden /></Link>
           </div>
         </div>
       </div>

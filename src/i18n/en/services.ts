@@ -28,7 +28,7 @@ export const services: Record<string, ServiceText> = {
     ],
     faq: [
       { question: "Do you work in private apartments and houses?", answer: "Yes. We wire new buildings as well as apartments and houses, including replacing old wiring during renovation." },
-      { question: "Do you take small jobs?", answer: "Yes. To replace a socket, breaker or light, see [electrician call-out](/services/electrician-call-out)." },
+      { question: "Do you take small jobs?", answer: "Yes. To replace a socket, breaker or light, see [diagnostics and repairs](/services/electrician-call-out)." },
       { question: "What do you need to calculate a price?", answer: "The address, the floor area, a drawing or the approximate number of electrical points, and the date you have in mind. If needed, we visit the site." },
       { question: "Do you buy the materials?", answer: "Either way works: you supply the materials or VoltNet does. We agree this before the work begins." },
       { question: "Which cities do you work in?", answer: "Mostly Tbilisi. For large projects we also work in other cities in Georgia, for example Batumi." },
@@ -36,9 +36,9 @@ export const services: Record<string, ServiceText> = {
     ],
   },
   "electrician-call-out": {
-    title: "Electrician call-out in Tbilisi",
-    description: `Electrician call-out in Tbilisi and Mtskheta from 100 ₾: sockets, switches, breakers, chandeliers, fuse boxes and power cuts. Every day 9:00–24:00. Call ${primaryPhone.label}.`,
-    shortTitle: "Electrician call-out",
+    title: "Electrician in Tbilisi: diagnostics and quick repairs",
+    description: "Electrician in Tbilisi and Mtskheta from 100 ₾: finding the cause of power cuts, breakers, sockets, chandeliers. Every day 9:00–24:00.",
+    shortTitle: "Diagnostics and repairs",
     summary: "An electrician for your apartment, house or office: sockets, breakers, chandelier replacement and power cuts. From 100 ₾, every day 9:00–24:00.",
     introduction: "We replace sockets and breakers, install lights and find out why the power keeps tripping.",
     scope: ["Replacing and adding sockets and switches", "Replacing breakers and residual current protection", "Replacing and hanging chandeliers, fitting lights", "Connecting household appliances", "Finding and repairing the cause of a power trip"],

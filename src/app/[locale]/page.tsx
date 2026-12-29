@@ -1,12 +1,10 @@
-import { HomeOffers } from "@/components/home-offers";
+import { HomeServices } from "@/components/home-services";
 import { LocalBanner, LocalFounders, LocalProjectCard } from "@/components/localized";
 import { Partners } from "@/components/partners";
 import { HomeHero } from "@/components/home-hero";
-import serviceStyles from "@/components/service-list.module.css";
-import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, Photo, TextLink } from "@/components/shared";
 import { company } from "@/data/company";
-import { localProjects, localServices } from "@/i18n";
+import { localProjects } from "@/i18n";
 import { localPath } from "@/i18n/config";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { pageLocale, type LocaleParams } from "./locale";
@@ -19,18 +17,12 @@ export async function generateMetadata({ params }: LocaleParams) {
 export default async function LocalHome({ params }: LocaleParams) {
   const { locale, site } = await pageLocale(params);
   const { home, common } = site;
-  const services = localServices(locale);
-  const tiles = Object.entries(home.tiles).flatMap(([slug, shortTitle]) => {
-    const service = services.find((entry) => entry.slug === slug);
-    return service ? [{ ...service, shortTitle }] : [];
-  });
   const projects = localProjects(locale).filter(({ featured }) => featured).slice(0, 3);
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: company.name, url: absoluteUrl(localPath(locale, "/")), inLanguage: locale }} />
       <HomeHero locale={locale} headline={home.headline} lead={home.lead} />
-      <section className={`services-home ${serviceStyles.home}`} aria-label={common.services}><div className="container"><ServiceList entries={tiles} locale={locale} compact /></div></section>
-      <HomeOffers locale={locale} />
+      <HomeServices locale={locale} label={common.services} />
 
       <section className="intro section-pad"><div className="container intro-grid">
         <div><Label>{common.about}</Label></div>

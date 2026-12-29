@@ -112,22 +112,6 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   background: #0c1320de; color: #fff; padding: 5px 10px; font-size: .64rem; line-height: 1.6;
 }
 
-.offer-band { background: var(--navy); color: #fff; padding-block: 1.75rem; }
-.offer-band-inner { display: flex; align-items: center; gap: 1.25rem; }
-.offer-band-inner > div { flex: 1; }
-.offer-band h2 { font-size: 1.35rem; margin: 0 0 .35rem; color: #fff; }
-.offer-band p { margin: 0; color: #c9d6ea; }
-.call-out-band { background: #16356b; }
-.calculator-band { background: #1748bc; }
-.offer-band-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.1); flex: none; }
-@media (max-width: 700px) {
-  .offer-band { padding-block: 22px 12px; }
-  .offer-band-inner { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .offer-band-icon { display: none; }
-  .offer-band h2 { font-size: 1.15rem; text-wrap: balance; }
-  .offer-band p { font-size: .9375rem; text-wrap: pretty; }
-  .offer-band .button { min-height: 44px; padding: 10px 0; gap: 10px; }
-}
 .founders-section .section-label, .proposal-banner .section-label { color: var(--blue-light); }
 .founders-section .section-label > span, .proposal-banner .section-label > span { background: var(--blue-light); }
 

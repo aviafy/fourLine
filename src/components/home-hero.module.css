@@ -57,10 +57,9 @@
   max-width: 510px;
   text-wrap: balance;
 }
-.contact, .browse { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .copy a { gap: 11px; padding-inline: 24px; font-size: .92rem; }
-.contact a:first-child { box-shadow: 0 6px 32px #1449e340; }
-.copy:has(.contact) .browse { display: none; }
+.actions a:first-child { box-shadow: 0 6px 32px #1449e340; }
 
 /* Keep the illustrated controls locked to the building's original coordinates. */
 .drawing {
@@ -159,9 +158,7 @@
   .tagline { font-size: clamp(.56rem, 2.46vw, .72rem); letter-spacing: .105em; gap: 9px; }
   .tagline::before { width: 22px; }
   .copy p { font-size: clamp(.91rem, 3.8vw, 1.1rem); }
-  .contact { display: none; }
-  .copy:has(.contact) .browse { display: flex; }
-  .browse { margin-top: 22px; gap: 10px; }
+  .actions { margin-top: 22px; gap: 10px; }
   .copy a { min-height: 46px; padding: 11px clamp(10px, 4vw, 19px); font-size: clamp(.75rem, 3.4vw, .89rem); gap: 8px; }
   .drawing {
     height: auto;

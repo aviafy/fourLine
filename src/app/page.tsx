@@ -1,33 +1,17 @@
-import { HomeOffers } from "@/components/home-offers";
+import { HomeServices } from "@/components/home-services";
 import { Founders } from "@/components/founders";
 import { Partners } from "@/components/partners";
 import { ProjectCard } from "@/components/projects";
 import { HomeHero } from "@/components/home-hero";
-import serviceStyles from "@/components/service-list.module.css";
-import { ServiceList } from "@/components/service-list";
 import { JsonLd, Label, Photo, ProposalBanner, TextLink } from "@/components/shared";
 import { company, siteUrl } from "@/data/company";
 import { imagery } from "@/data/images";
 import { processSteps } from "@/data/process";
 import { isPublishedProject, projects, publishedProjects } from "@/data/projects";
-import { networkCablingTitle, serviceBySlug } from "@/data/services";
 import { pageMetadata } from "@/lib/seo";
 
-const headlineStart = "ელექტროობა და";
-const headlineEnd = "სუსტი დენები";
-
-const homeServices = [
-  ["electrical-installation", "ელექტროგაყვანილობა და ელექტრომონტაჟი"],
-  ["fire-safety", "სახანძრო სიგნალიზაციის სისტემები"],
-  ["network-infrastructure", networkCablingTitle],
-  ["cctv-installation", "ვიდეომეთვალყურეობისა და უსაფრთხოების სისტემები"],
-].flatMap(([slug, shortTitle]) => {
-  const service = serviceBySlug.get(slug);
-  return service ? [{ ...service, shortTitle }] : [];
-});
-
 export const metadata = pageMetadata({
-  title: `ელექტრო და სუსტი დენების სისტემების მონტაჟი | ${company.name}`,
+  title: `ელექტროობა და სუსტი დენები თბილისში | ${company.name}`,
   description: "თბილისში სამშენებლო და სარეაბილიტაციო პროექტებისთვის ვასრულებთ ელექტრომონტაჟს, ქსელების კაბელირებას, სახანძრო სიგნალიზაციისა და ვიდეომეთვალყურეობის სისტემების მონტაჟს.",
   path: "/",
 });
@@ -46,16 +30,10 @@ export default function Home() {
         url: siteUrl.href,
         inLanguage: "ka",
       }} />
-      <HomeHero locale="ka" headline={[headlineStart, headlineEnd]}
-        lead="სისტემების მონტაჟი სამშენებლო და სარეაბილიტაციო პროექტებისთვის" />
+      <HomeHero locale="ka" headline={["ელექტროობა და", "სუსტი დენები"]}
+        lead="ელექტრომანქანის დამტენები, მზის პანელები, სარეზერვო კვება, UPS, გენერატორები, ახალაშენებული ბინის ელექტროობა, განათება თბილისსა და მცხეთაში." />
 
-      <section className={`services-home ${serviceStyles.home}`} aria-label="მომსახურება">
-        <div className="container">
-          <ServiceList entries={homeServices} compact />
-        </div>
-      </section>
-
-      <HomeOffers locale={"ka"} />
+      <HomeServices locale="ka" label="მომსახურება" />
 
       <section className="intro section-pad" id="intro">
         <div className="container intro-grid">

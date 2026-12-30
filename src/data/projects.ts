@@ -34,6 +34,27 @@ export const projectOrigins: Record<ProjectOrigin, { label: string; description:
 
 export const projects: Project[] = [
   {
+    slug: "ev-charger-tbilisi",
+    name: "ელექტრომობილის დამტენი კედლის ყუთში, თბილისი",
+    origin: "voltnet",
+    status: "published",
+    location: "თბილისი",
+    overview: "EV დამტენის მონტაჟი თბილისში, დეკემბერი 2026. EVDANCE დამტენი 32A-ზე, კედელზე დაცულ, ჩასაკეტ ყუთში, ცალკე ავტომატითა და სამრეწველო როზეტით.",
+    services: ["ev-charger-installation"],
+    scope: [
+      "EVDANCE დამტენის მონტაჟი კედელზე, ჩასაკეტ ყუთში.",
+      "ცალკე ავტომატისა და სამრეწველო როზეტის დაყენება.",
+      "დამტენის ჩართვა 32A-ზე.",
+    ],
+    systems: ["ელექტრომობილის დამტენი EVDANCE, 32A"],
+    cover: { src: "/images/projects/ev-charger-tbilisi/box-wall.webp", alt: "EVDANCE-ის ელექტრომობილის დამტენი კედელზე დამაგრებულ ღია ყუთში, თბილისი", position: "center 48%" },
+    gallery: [
+      { src: "/images/projects/ev-charger-tbilisi/box-wall.webp", alt: "EVDANCE-ის ელექტრომობილის დამტენი კედელზე დამაგრებულ ღია ყუთში, თბილისი", position: "center 48%" },
+      { src: "/images/projects/ev-charger-tbilisi/box-open.webp", alt: "EVDANCE-ის დამტენი ღია ყუთში: ეკრანზე 32A, გვერდით ავტომატი და ლურჯი სამრეწველო როზეტი", position: "center 40%" },
+      { src: "/images/projects/ev-charger-tbilisi/box-blue.webp", alt: "ჩართული EVDANCE დამტენი ლურჯი განათებით, ავტომატი და სამრეწველო როზეტი ყუთში", position: "center 38%" },
+    ],
+  },
+  {
     slug: "ev-charger-vashlijvari",
     name: "ელექტრომობილის დამტენი ვაშლიჯვარში",
     origin: "voltnet",

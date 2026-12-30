@@ -13,7 +13,8 @@ const pageDates: Record<string, string> = {
   "/shop": "2026-12-11",
   "/vacancies": "2026-12-24",
   "/contact": "2026-12-25",
-  "/projects": "2026-12-28",
+  "/projects": "2026-12-30",
+  "/projects/ev-charger-tbilisi": "2026-12-30",
   "/projects/batumi-school-21": "2026-12-28",
   "/projects/tbilisi-school-218": "2026-11-20",
   "/projects/ev-charger-vashlijvari": "2026-12-23",
@@ -21,7 +22,7 @@ const pageDates: Record<string, string> = {
   "/services/distribution-panels": "2026-12-10",
   "/services/fire-safety": "2026-12-10",
   "/services/low-voltage": "2026-12-26",
-  "/services/ev-charger-installation": "2026-12-25",
+  "/services/ev-charger-installation": "2026-12-30",
   "/services/network-infrastructure": "2026-12-10",
   "/services/complete-building-systems": "2026-12-10",
 };

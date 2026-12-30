@@ -224,8 +224,13 @@ export const services: Record<string, ServiceText> = {
       { heading: "Chargers for business", paragraphs: ["In offices, hotels, restaurants and shops we install several chargers for staff, guests and company cars. With several chargers we plan load sharing so the site's supply is not overloaded."] },
       { heading: "Where we install chargers", paragraphs: [areaText] },
     ],
-    work: { heading: "Our work: Vashlijvari, Tbilisi", text: "The old charger charged the car poorly and overheated, so we replaced it with a better-quality three-phase EVDANCE charger. The metal cabinet was already on site, and we fitted the new charger inside it. See the [project page](/projects/ev-charger-vashlijvari)." },
-    photos: [{ src: "/images/projects/ev-charger-vashlijvari/charger.webp", alt: "Charger display showing 32 amps and the voltage of three phases", caption: "The charger is on: 32 A, all three phases" }],
+    work: { heading: "Our work in Tbilisi", text: "In December 2026 we installed an EVDANCE charger in a [lockable wall box](/projects/ev-charger-tbilisi). In Vashlijvari the old charger charged the car poorly and overheated, so we replaced it with a better-quality three-phase EVDANCE charger. The metal cabinet was already on site, and we fitted the new charger inside it. See the [Vashlijvari project page](/projects/ev-charger-vashlijvari)." },
+    photos: [
+      { src: "/images/projects/ev-charger-tbilisi/box-open.webp", alt: "EVDANCE charger in the open box: 32A on the display, with a breaker and a blue industrial socket beside it", caption: "EV charger installation in Tbilisi, December 2026. EVDANCE charger at 32A in a lockable weatherproof wall box with its own breaker and an industrial socket." },
+      { src: "/images/projects/ev-charger-tbilisi/box-wall.webp", alt: "EVDANCE electric car charger in an open wall-mounted box, Tbilisi", caption: "The box on the building wall" },
+      { src: "/images/projects/ev-charger-tbilisi/box-blue.webp", alt: "EVDANCE charger switched on with a blue light, with the breaker and industrial socket in the box", caption: "The charger switched on" },
+      { src: "/images/projects/ev-charger-vashlijvari/charger.webp", alt: "Charger display showing 32 amps and the voltage of three phases", caption: "Vashlijvari: 32 A, all three phases" },
+    ],
     faq: [
       { question: "Which cars do you install chargers for?", answer: "Electric cars and plug-in hybrids of any brand (Tesla, BYD, Zeekr, Volkswagen, Hyundai, Kia and others), with either the European (Type 2) or the Chinese (GB/T) connector." },
       { question: "Can I charge the car from an ordinary socket?", answer: "You can, but it is slow, and under a long load an old socket and wiring can overheat. For regular charging a wallbox on its own circuit with its own protection is better." },

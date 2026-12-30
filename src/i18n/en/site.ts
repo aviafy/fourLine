@@ -86,7 +86,7 @@ export const site: SiteText = {
     title: "Projects and experience", description: "Completed electrical installation work, installed engineering systems and photos from the sites.",
     label: "Portfolio", heading: "Projects and experience", introduction: "Completed electrical installation work and engineering systems.",
     sections: [
-      { heading: "The work in these projects", paragraphs: ["Two of the projects are public schools and one is an electric car charger in Tbilisi. The new building of Batumi School No. 21 received its complete electrical installation, ventilation control panels and an automatic transfer switch (ATS) for the generator. Tbilisi School No. 218 received metal cable trays, a fire detector circuit, CCTV and an internet network. In Vashlijvari we replaced an old car charger with a [new three-phase one](/services/ev-charger-installation)."] },
+      { heading: "The work in these projects", paragraphs: ["Two of the projects are public schools and two are electric car chargers in Tbilisi. The new building of Batumi School No. 21 received its complete electrical installation, ventilation control panels and an automatic transfer switch (ATS) for the generator. Tbilisi School No. 218 received metal cable trays, a fire detector circuit, CCTV and an internet network. In Vashlijvari we replaced an old car charger with a [new three-phase one](/services/ev-charger-installation). In another job in Tbilisi we installed a charger [in a lockable wall box](/projects/ev-charger-tbilisi)."] },
       { heading: "Experience we bring to your site", paragraphs: [
         "In a school many systems work in one building at the same time, so the cable routes, boards and order of installation have to be planned in advance. We take the same approach in apartments, offices and commercial spaces.",
         "If you need similar work, see [complete building systems](/services/complete-building-systems), [fire alarms](/services/fire-safety) and [generator connection](/services/generator-installation), or [contact us](/contact) and tell us about your site.",
@@ -103,6 +103,7 @@ export const site: SiteText = {
 const batumi = "/images/projects/batumi-school-21";
 const tbilisi = "/images/projects/tbilisi-school-218";
 const vashlijvari = "/images/projects/ev-charger-vashlijvari";
+const tbilisiCharger = "/images/projects/ev-charger-tbilisi";
 
 export const projects: Record<string, ProjectText> = {
   "batumi-school-21": {
@@ -132,6 +133,18 @@ export const projects: Record<string, ProjectText> = {
       { src: `${tbilisi}/ceiling-cable-route.webp`, alt: "Cable route along a concrete ceiling above a window", position: "center 32%" },
       { src: `${tbilisi}/equipment-cabinet.webp`, alt: "Open cabinet with installed equipment and cables" },
       { src: `${tbilisi}/breaker-connections.webp`, alt: "Close view of cables connected to a circuit breaker" },
+    ],
+  },
+  "ev-charger-tbilisi": {
+    name: "EV charger in a wall box, Tbilisi", location: "Tbilisi",
+    overview: "EV charger installation in Tbilisi, December 2026. EVDANCE charger at 32A in a lockable weatherproof wall box with its own breaker and an industrial socket.",
+    scope: ["Installing an EVDANCE charger on the wall in a lockable box.", "Fitting its own breaker and an industrial socket.", "Switching on the charger at 32A."],
+    systems: ["EVDANCE electric car charger, 32A"],
+    cover: { src: `${tbilisiCharger}/box-wall.webp`, alt: "EVDANCE electric car charger in an open wall-mounted box, Tbilisi", position: "center 48%" },
+    gallery: [
+      { src: `${tbilisiCharger}/box-wall.webp`, alt: "EVDANCE electric car charger in an open wall-mounted box, Tbilisi", position: "center 48%" },
+      { src: `${tbilisiCharger}/box-open.webp`, alt: "EVDANCE charger in the open box: 32A on the display, with a breaker and a blue industrial socket beside it", position: "center 40%" },
+      { src: `${tbilisiCharger}/box-blue.webp`, alt: "EVDANCE charger switched on with a blue light, with the breaker and industrial socket in the box", position: "center 38%" },
     ],
   },
   "ev-charger-vashlijvari": {

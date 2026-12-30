@@ -19,7 +19,7 @@ export const company: Company = {
   city: "თბილისი",
   country: "საქართველო",
   serviceArea: "თბილისი და მსხვილი პროექტები საქართველოს მასშტაბით",
-  phones: (phoneLabels?.length ? phoneLabels : ["+995 544 55 84 44", "+995 544 557 444"])
+  phones: (phoneLabels?.length ? phoneLabels : ["+995 544 55 84 44"])
     .map((label) => ({ label, number: label.replace(/[^+\d]/g, "") })),
   email: process.env.VOLTNET_EMAIL?.trim() || "info@voltnet.ge",
   facebook: "https://www.facebook.com/Voltnetelectrics",

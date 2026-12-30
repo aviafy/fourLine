@@ -42,7 +42,7 @@ On `/contact` the email form (name, phone, short description) appears only when 
 1. Verify a sending domain in [Resend](https://resend.com/docs/dashboard/domains/introduction).
 2. Set `RESEND_API_KEY`, `PROPOSAL_FROM_EMAIL` from the verified domain, and `PROPOSAL_TO_EMAIL` for the inquiry inbox in the server environment.
 3. Optionally set `NEXT_PUBLIC_GA_ID` to load Google Analytics 4. Clicks on phone, WhatsApp, Viber and e-mail links are sent as `phone_click`, `whatsapp_click`, `viber_click` and `email_click`; a delivered form sends `generate_lead`.
-4. Set `VOLTNET_EMAIL` to enable the public email link. Use `VOLTNET_PHONE` to override the default numbers with a comma-separated list.
+4. Set `VOLTNET_EMAIL` to enable the public email link. Use `VOLTNET_PHONE` to override the default number with a comma-separated list.
 5. Rebuild with the production configuration, submit an inquiry, and verify it arrives in the inbox.
 
 The POST handler validates the request with Zod, checks the request origin, limits the body size, and uses a honeypot, per-instance rate limiting and an idempotency key. The UI reports acceptance only after the provider returns a message ID. API keys are read exclusively on the server. Set `PROPOSAL_TRUSTED_IP_HEADER` only if your ingress overwrites that header with the verified client IP. Apply a shared edge rate limit to `POST /api/proposal` on multi-instance hosts if a uniform quota is needed.

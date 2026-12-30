@@ -26,7 +26,7 @@ export default function PrivacyPage() {
           <h2>კონტაქტი</h2>
           {company.email ? <p>მონაცემების დამუშავების შესახებ შეგიძლიათ მოგვწეროთ ელფოსტაზე <a className="underline" href={`mailto:${company.email}`}>{company.email}</a>.</p>
             : <p>მონაცემების დამუშავებისთვის პასუხისმგებელი პირის საკონტაქტო ინფორმაცია დაემატება.</p>}
-          <TextLink href="/contact#proposal">საკონტაქტო ნომრები</TextLink>
+          <TextLink href="/contact#proposal">საკონტაქტო ინფორმაცია</TextLink>
         </div>
       </section>
     </>

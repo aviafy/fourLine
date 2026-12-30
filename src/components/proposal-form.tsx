@@ -23,7 +23,7 @@ const messages: Record<string, string> = {
   network: "კავშირი შეწყდა. სცადეთ ხელახლა.",
 };
 
-export function ProposalForm({ summary }: { summary?: string }) {
+export function ProposalForm() {
   const formId = useId();
   const [fields, setFields] = useState<ProposalErrors>({});
   const [status, setStatus] = useState("");
@@ -48,9 +48,7 @@ export function ProposalForm({ summary }: { summary?: string }) {
     setFields({});
     setStatus("");
 
-    const comment = typeof values.description === "string" ? values.description.trim() : "";
-    const description = summary ? [summary, comment].filter(Boolean).join("\n\n") : comment;
-    const result = proposalSchema.safeParse({ ...values, description, privacy: values.privacy === "on" });
+    const result = proposalSchema.safeParse({ ...values, privacy: values.privacy === "on" });
     if (!result.success) {
       showErrors(form, z.flattenError(result.error).fieldErrors);
       setStatus("validation");
@@ -72,7 +70,7 @@ export function ProposalForm({ summary }: { summary?: string }) {
         form.reset();
         lastRequest.current = null;
         setStatus("accepted");
-        trackEvent("generate_lead", summary ? { method: "form", source: "apartment_calculator" } : { method: "form" });
+        trackEvent("generate_lead", { method: "form" });
       } else {
         if (body.fields) showErrors(form, body.fields);
         setStatus(body.code || "invalid");
@@ -87,14 +85,14 @@ export function ProposalForm({ summary }: { summary?: string }) {
 
   function fieldProps(name: keyof Proposal) {
     const id = `${formId}-${name}`;
-    return { id, name, required: name !== "description" || !summary, "aria-invalid": fields[name]?.length ? true : undefined,
+    return { id, name, required: true, "aria-invalid": fields[name]?.length ? true : undefined,
       "aria-describedby": fields[name]?.length ? `${id}-error` : undefined };
   }
 
   function field(name: keyof Proposal, control: ReactNode, wide = false) {
     return (
       <div className={`form-field ${wide ? "full-field" : ""}`} key={name}>
-        <label htmlFor={`${formId}-${name}`}>{name === "description" && summary ? "დამატებითი კომენტარი (არასავალდებულო)" : proposalLabels[name]}</label>
+        <label htmlFor={`${formId}-${name}`}>{proposalLabels[name]}</label>
         {control}
         {fields[name]?.[0] && <p id={`${formId}-${name}-error`} className="field-error">{fields[name][0]}</p>}
       </div>
@@ -106,9 +104,8 @@ export function ProposalForm({ summary }: { summary?: string }) {
       <noscript><p className="form-preview">ფორმის შესავსებად ჩართეთ JavaScript.</p></noscript>
       <div className="form-grid">
         {textFields.map(({ name, type, autoComplete, maxLength }) => field(name, <input {...fieldProps(name)} type={type} autoComplete={autoComplete} maxLength={maxLength} />))}
-        {field("description", <textarea {...fieldProps("description")} rows={summary ? 3 : 4}
-          maxLength={summary ? 2000 : 3000}
-          placeholder={summary ? "მაგ. უბანი ან სამუშაოს სასურველი ვადა" : "მაგ.: ბინის ელექტროგაყვანილობა, 80 მ², ვაკე"} />, true)}
+        {field("description", <textarea {...fieldProps("description")} rows={4} maxLength={3000}
+          placeholder="მაგ.: ბინის ელექტროგაყვანილობა, 80 მ², ვაკე" />, true)}
       </div>
       <div hidden><label htmlFor={`${formId}-website`}>ვებსაიტი</label><input id={`${formId}-website`} name="website" tabIndex={-1} autoComplete="off" /></div>
       <div className="privacy-field">

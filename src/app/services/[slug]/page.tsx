@@ -108,8 +108,8 @@ export default async function ServicePage({ params }: Props) {
           <PriceTable prices={content.priceTable} />
           <section id="calculator" aria-labelledby="calculator-title" className={calculatorStyles.section}>
             <h2 id="calculator-title">ბინის ელექტროგაყვანილობის ფასის კალკულატორი</h2>
-            <p>მიუთითეთ ფართობი და ბინის მდგომარეობა. საწყისი ფასები ვრცელდება 40–120 მ² თეთრ კარკასზე თბილისსა და მცხეთაში.</p>
-            <ApartmentCalculator deliveryReady={proposalDeliveryReady()} phone={primaryPhone?.number} />
+            <p>აირჩიეთ ბინის ფართი, მდგომარეობა და პაკეტი. კალკულატორი ცალკე გაჩვენებთ ხელობისა და მასალის მიახლოებით ფასს.</p>
+            <ApartmentCalculator deliveryReady={proposalDeliveryReady()} phone={primaryPhone} />
             {example && <p className={calculatorStyles.example}>
               70 მ² თეთრ კარკასში ხელობა მინიმალური პაკეტით {startingPrice(example.basic)} იწყება,
               კომფორტული პაკეტით კი {startingPrice(example.comfort)}.

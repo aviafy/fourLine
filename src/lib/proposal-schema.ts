@@ -13,5 +13,9 @@ export const proposalSchema = z.object({
   privacy: z.literal(true, { error: "მონიშნეთ კონფიდენციალურობის პირობებზე თანხმობა." }),
 });
 
+/** The apartment calculator asks only for a number and says next to the field what it is used for. */
+export const calculatorRequestSchema = proposalSchema.pick({ phone: true, description: true });
+
+export type CalculatorRequest = z.infer<typeof calculatorRequestSchema>;
 export type Proposal = z.infer<typeof proposalSchema>;
 export type ProposalErrors = Partial<Record<keyof Proposal, string[]>>;

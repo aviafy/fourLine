@@ -1,5 +1,5 @@
 import { proposalLabels } from "@/data/proposal";
-import type { Proposal } from "./proposal-schema";
+import type { CalculatorRequest, Proposal } from "./proposal-schema";
 
 function deliveryConfig() {
   const apiKey = process.env.RESEND_API_KEY?.trim();
@@ -12,13 +12,14 @@ export function proposalDeliveryReady() {
   return Boolean(deliveryConfig());
 }
 
-export async function deliverProposal(proposal: Proposal, idempotencyKey: string) {
+export async function deliverProposal(proposal: Proposal | CalculatorRequest, idempotencyKey: string) {
   const config = deliveryConfig();
   if (!config) return "unconfigured";
 
-  const { name, phone, description } = proposal;
+  const { phone, description } = proposal;
+  const name = "name" in proposal ? proposal.name : undefined;
   const text = [
-    `${proposalLabels.name}: ${name}`,
+    name ? `${proposalLabels.name}: ${name}` : "ბინის ფასის კალკულატორი",
     `${proposalLabels.phone}: ${phone}`,
     "",
     description,
@@ -36,7 +37,7 @@ export async function deliverProposal(proposal: Proposal, idempotencyKey: string
       },
       body: JSON.stringify({
         from: config.from, to: [config.to],
-        subject: `VoltNet — ახალი მოთხოვნა: ${name}, ${phone}`, text,
+        subject: name ? `VoltNet — ახალი მოთხოვნა: ${name}, ${phone}` : `VoltNet — კალკულატორი: ${phone}`, text,
       }),
     });
     if (response.ok) {

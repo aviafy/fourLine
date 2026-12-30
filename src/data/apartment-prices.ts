@@ -5,8 +5,7 @@ export const apartmentPriceBands = [
   { maxArea: 120, label: "80 მ²-ზე მეტი, 120 მ²-ის ჩათვლით", basic: 2100, comfort: 3700 },
 ];
 
-export const minimumApartmentArea = 40;
-export const maximumApartmentArea = apartmentPriceBands.at(-1)!.maxArea;
+const minimumApartmentArea = 40;
 export const apartmentCalculatorPath = "/services/apartment-wiring#calculator";
 
 export function startingPrice(amount: number) {

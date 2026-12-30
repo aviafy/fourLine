@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import { siteUrl } from "@/data/company";
 import { deliverProposal, proposalDeliveryReady } from "@/lib/proposal-delivery";
-import { proposalSchema } from "@/lib/proposal-schema";
+import { calculatorRequestSchema, proposalSchema } from "@/lib/proposal-schema";
 
 const windowMs = 15 * 60 * 1000;
 const bodyLimit = 24 * 1024;
@@ -75,10 +75,12 @@ export async function POST(request: Request) {
   const envelope = z.object({
     requestId: z.uuid(),
     website: z.literal(""),
+    source: z.literal("apartment_calculator").optional(),
     proposal: z.unknown(),
   }).safeParse(body.data);
   if (!envelope.success) return json({ code: "invalid" }, 400);
-  const proposal = proposalSchema.safeParse(envelope.data.proposal);
+  const schema = envelope.data.source ? calculatorRequestSchema : proposalSchema;
+  const proposal = schema.safeParse(envelope.data.proposal);
   if (!proposal.success) return json({ code: "validation", fields: z.flattenError(proposal.error).fieldErrors }, 422);
   if (!proposalDeliveryReady()) return json({ code: "unconfigured" }, 503);
 
